@@ -8,7 +8,7 @@ const inline=s=>s.replace(/assets\/[\w./-]+\.(svg|jpg|png|webp|woff2)/g,(f,e)=>'
 const licenses=fs.readdirSync('assets').filter(f=>f.endsWith('.license')).map(f=>'/*'+read('assets/'+f)+'*/').join('\n');
 validate(read('index.html'));
 const html=read('index.html')
-.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>'+licenses+inline(read(f))+'</style>')
+.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>'+licenses+inline(read(f.split("?")[0]))+'</style>')
 .replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>'+inline(read(f)).replace(/<\/script/gi,'<\\/script')+'</script>');
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/no-clue.html',html);

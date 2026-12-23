@@ -198,8 +198,9 @@ button,input,select{font:inherit;color:inherit;background:none;border:0;padding:
 header,footer,.flex,.row,.tools,.hero,.bar{display:flex;align-items:center;gap:12px}header{padding:26px 0 24px}.logo,h1,h2,h3,.tile,.row,.number,.big,.btn,.label{font-family:Geist,Arial,sans-serif;font-weight:bold;letter-spacing:-.045em}
 .logo{margin-right:auto;font-size:33px;letter-spacing:-.08em;line-height:1;transform:scaleX(1.12);transform-origin:left;-webkit-text-stroke:1px}
 .pink,.logo span,h1 span,footer b,.number{color:var(--pink)}.icon{font-size:24px;min-width:32px;text-align:center}.icon:hover{transform:rotate(15deg)}
-html{scrollbar-gutter:stable;scroll-padding-top:calc(44px + clamp(10px,2.4svh,22px) + clamp(6px,1.35svh,14px))}
-body>header{position:sticky;top:0;z-index:10;background:var(--paper);padding-block:clamp(10px,2.4svh,22px) clamp(6px,1.35svh,14px)}
+html{--head-top:clamp(10px,2.4svh,22px);--head-bottom:clamp(6px,1.35svh,14px);--head-height:calc(36px + var(--head-top) + var(--head-bottom));scrollbar-gutter:stable;scroll-padding-top:calc(var(--head-height) + 8px)}
+html:has(.quiz){scroll-padding-top:calc(var(--head-height) + 68px)}
+body>header{position:sticky;top:0;z-index:10;background:var(--paper);padding-block:var(--head-top) var(--head-bottom);height:var(--head-height)}
 .hero{justify-content:space-between;margin:clamp(9px,2svh,22px) 0 clamp(18px,3.8svh,36px)}
 h1{font-size:clamp(31px,min(7.4vw,10.5svh),78px);line-height:.94;letter-spacing:-.052em;margin:0;transform:scaleX(1.11);transform-origin:left;-webkit-text-stroke:.035em}
 .hero img{width:clamp(76px,min(24vw,29svh),230px);animation:float 12s ease-in-out infinite alternate}
@@ -299,8 +300,8 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 }
 
 
-.quiz .strip{position:relative;overflow-x:auto;overflow-y:hidden;padding:1px 0 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.quiz .strip .chip{height:40px;line-height:16px;border-radius:3px}
+.quiz .strip{position:sticky;top:var(--head-height);z-index:9;background:var(--paper);overflow-x:auto;overflow-y:hidden;padding:1px 0 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.quiz .strip .chip{height:36px;line-height:15px;border-radius:3px}
 .quiz .strip .Unanswered{color:var(--hint)}
 .quiz .strip .chip:focus-visible{outline-offset:-2px}
 .quiz .reading{margin-top:clamp(14px,2.5svh,28px)}
