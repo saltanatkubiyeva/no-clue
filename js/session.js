@@ -58,8 +58,7 @@ function check(reveal=false){
  let id=current(),r=state(id);
  if(exam()||s.done||r.status||!reveal&&!ready(bank[id],r))return;
  grade(id,reveal);render(true);
- let note=app.querySelector('.note');
- if(note&&note.getBoundingClientRect().top>innerHeight-90)note.scrollIntoView({block:'nearest'})
+
 }
 function resetOne(){if(!s.done){delete s.answers[current()];render(true)}}
 function bookmark(){let h=rec(current());h.star=!h.star;render(true)}

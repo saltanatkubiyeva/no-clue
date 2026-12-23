@@ -7,6 +7,7 @@ window.addEventListener('resize',()=>{
  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
 });
 function render(stay=false,fields=stay?readFields():{}){
+ const preservedY=stay&&page==='quiz'?window.scrollY:null;
  document.documentElement.classList.toggle('dark',db.dark);
  $('sun').setAttribute('aria-checked',String(db.dark));
  $('sun').title=db.dark?'Switch to light mode':'Switch to dark mode';
@@ -23,6 +24,7 @@ function render(stay=false,fields=stay?readFields():{}){
   strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
  }
  if(!stay)window.scrollTo(0,0);
+ else if(preservedY!==null)window.scrollTo(0,preservedY);
  save()
 }
 document.addEventListener('keydown',e=>{
