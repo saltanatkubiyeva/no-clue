@@ -1,4 +1,4 @@
-﻿// Choose once per graded attempt. Rendering a saved question never draws again.
+// Choose once per graded attempt. Rendering a saved question never draws again.
 const reactions = (() => {
  const lines = {
   right: ["okay, we know things.", "look at you go.", "that's the one.", "brain cells connected.", "maybe we do have a clue."],
@@ -35,11 +35,15 @@ const reactions = (() => {
   }
   return fresh;
  }
- function restore(session,records){
+ function restore(session,records,stopBefore){
   const run={hits:0,misses:0,seen:[]};
-  Object.entries(records).flatMap(([id,h])=>h.history
-   .filter(a=>a.session===session.uid).map(a=>({id,...a})))
-   .sort((a,b)=>a.date-b.date).forEach(a=>advance(run,a.id,a.status));
+  const attempts=Object.entries(records).flatMap(([id,h])=>(h.history||[])
+   .filter(a=>a.session===session.uid).map(a=>({id,attempt:a})))
+   .sort((a,b)=>a.attempt.date-b.attempt.date);
+  for(const {id,attempt} of attempts){
+   if(attempt===stopBefore)break;
+   advance(run,id,attempt.status);
+  }
   return run;
  }
  function choose(progress,key,special){
@@ -52,7 +56,7 @@ const reactions = (() => {
   progress.recentLines=[line,...recent.slice(0,2)];
   return line;
  }
- function assign(session,progress,id,answer){
+ function assign(session,progress,id,answer,previous=progress.records[id]?.last){
   if(session.mode==='Exam')return;
   const run=session.run??=restore(session,progress.records);
   const {hits,misses:errors}=run;
@@ -67,9 +71,24 @@ const reactions = (() => {
    case 'Correct':
     if(errors>=2)return draw('back');
     if(fresh&&milestones[run.hits])return draw('rolling',milestones[run.hits]);
-    if(progress.records[id]?.last==='Incorrect')return draw('fixed');
+    if(previous==='Incorrect')return draw('fixed');
     return draw(run.hits>=3?'rolling':'right');
   }
+ }
+ // Backfill on first view. Replay into temporary state, never the live run.
+ function savedLine(session,progress,id,answer){
+  if(!answer.status||answer.line!=null)return answer.line;
+  if(session.mode==='Exam'&&!session.done)return;
+  const history=progress.records[id]?.history||[];
+  const index=history.findLastIndex(a=>a.session===session.uid);
+  const previous=session.mode==='Exam'?undefined:history[index-1]?.status;
+  const run=index<0||session.mode==='Exam'
+   ?{hits:0,misses:0,seen:[]}
+   :restore(session,progress.records,history[index]);
+  // Exams are graded in bulk, so their order cannot establish a streak.
+  answer.line=assign({run},progress,id,answer,previous??null);
+  if(!answer.line&&answer.status==='Assisted')answer.line=lines.assisted[0];
+  return answer.line;
  }
  function result(n,total){
   if(n===total)return 'academic comeback confirmed.';
@@ -83,5 +102,5 @@ const reactions = (() => {
   if(pct>=30)return 'academic comeback pending...';
   return 'the comeback needs a comeback.';
  }
- return {assign,result};
+ return {assign,savedLine,result};
 })();
