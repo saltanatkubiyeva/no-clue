@@ -57,7 +57,7 @@ function feedback(q,r){
  const format=text=>esc(text).replace(/\*\*([^*]+)\*\*|\b([A-Z][A-Z0-9-]{1,})\b/g,(_,name,abbr)=>`<strong>${name||abbr}</strong>`);
  const reason=`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
  return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}${reason}
- ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
+ ${q.p&&q.im.length?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){
  const end=j+1===total;

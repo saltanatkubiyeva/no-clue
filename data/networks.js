@@ -2992,23 +2992,21 @@ const networks = [
       "PKI"
     ],
     "a": [
-      0,
       1,
+      0,
       2
     ],
-    "im": [
-      "assets/127-0.jpg"
-    ],
+    "im": [],
     "e": "",
     "pre": [],
     "p": [
       "used to assure the authenticity and integrity of software code",
-      "used to authenticate and verify that a user who is sending a message is who they claim to be",
+      "used to bind a sender’s identity to their public key",
       "used to support large-scale distribution and identification of public encryption keys"
     ],
     "t": "Digital trust",
     "u": "Certificates",
-    "ru": "В ключе роли сертификата и подписи упрощены. При проверке программы они работают вместе.\n- **Digital certificates** подтверждают, кому принадлежит открытый ключ издателя.\n- **Digital signatures** позволяют проверить этим ключом подпись издателя и убедиться, что файл не изменился.\n- **PKI** объединяет службы и правила, по которым сертификаты выдают, проверяют и отзывают.",
+    "ru": "**Digital signatures** позволяют проверить, кто подписал код и менялся ли он после подписания.\n- **Digital certificates** связывают открытый ключ с его владельцем. Этим ключом получатель проверяет подпись отправителя.\n- **PKI** — система, которая обеспечивает выдачу, проверку и отзыв сертификатов и распространение открытых ключей.",
     "id": "ns-127"
   },
   {

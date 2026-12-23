@@ -19,6 +19,34 @@ function save(){
  catch{document.querySelector('#warning').hidden=false}
 }
 let subject,bank,ids,records,progress,s;
+// Regrade the corrected certificate/signature pairs once, preserving selections.
+function migrateTrustPairs(){
+ const id='ns-127',q=bank[id],h=records[id];
+ if(!q||progress.trustPairsFixed)return;
+ progress.trustPairsFixed=true;
+ if(!h?.history?.length)return;
+ const revealed=new Set(),attempts=new Map();
+ for(const a of h.history){
+  if(a.status==='Revealed')revealed.add(a.session);
+  else if(Array.isArray(a.answer)){
+   const ok=q.a.every((v,i)=>a.answer[i]===v);
+   a.status=ok?(revealed.has(a.session)?'Assisted':'Correct'):'Incorrect';
+  }
+  attempts.set(a.session,a);
+ }
+ const graded=h.history.filter(a=>['Incorrect','Correct'].includes(a.status));
+ h.first=graded[0];h.independent=graded.at(-1);
+ h.errors=graded.filter(a=>a.status==='Incorrect').length;
+ h.last=h.history.at(-1).status;h.mastered=h.last==='Correct';
+ for(const session of Object.values(progress.sessions)){
+  const r=session.answers?.[id],a=attempts.get(session.uid);
+  if(r?.status&&a&&r.status!==a.status){r.status=a.status;delete r.line}
+ }
+ for(const result of progress.results){
+  const a=attempts.get(result.uid);
+  if(a&&result.scores?.[id]&&result.scores[id]!=='Unanswered')result.scores[id]=a.status;
+ }
+}
 function useSubject(id){
  subject=subjects.find(a=>a.id===id&&a.questions.length)||subjects[0];
  db.active=subject.id;
@@ -28,6 +56,7 @@ function useSubject(id){
  records=progress.records??={};
  progress.results??=[];
  progress.sessions??={};
+ migrateTrustPairs();
  progress.active??='study';
  // Reconcile new and retired questions without dropping their history.
  for(const [key,r] of Object.entries(progress.sessions)){
