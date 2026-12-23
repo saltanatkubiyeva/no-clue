@@ -360,6 +360,8 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 
 /* Telegram iOS resizes its embedded web view as browser controls move. */
 html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(--head-height)}html.telegram-ios body>header{position:fixed;top:var(--visual-top,0px);left:0;right:0;margin:0 auto;max-width:1136px;padding-inline:clamp(16px,3.2vw,34px);width:100%}html.telegram-ios body>header::before{content:"";position:absolute;inset:-96px 0 100%;background:var(--paper);pointer-events:none}html.telegram-ios .sticky-index{top:calc(var(--head-height) + var(--visual-top,0px))}
+
+.note .comparisons{padding-left:1.3em;margin:12px 0 0}.comparisons li+li{margin-top:6px}.comparisons li::marker{color:var(--hint)}
 </style></head>
 <body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
@@ -386,7 +388,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Security goals",
-    "ru": "Страница содержит данные с ограниченным доступом. Проверка личности помогает обеспечить confidentiality — видеть их могут только допущенные пользователи. Integrity касается изменений, availability — доступности сервиса.",
+    "ru": "**Confidentiality** означает, что страницу с закрытыми данными могут читать только пользователи с разрешённым доступом. **Integrity** касается изменений данных, а **availability** — возможности открыть страницу, когда она нужна.",
     "id": "ns-70"
   },
   {
@@ -421,7 +423,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Security foundations",
     "u": "Security goals",
-    "ru": "Assets — то, что защищают. Threat — возможная опасность, vulnerability — слабое место, exploit — механизм его использования. Mitigation уменьшает последствия или вероятность, risk отражает сочетание вероятности и ущерба.",
+    "ru": "**Vulnerability** — слабое место системы, а **exploit** — способ или средство, которое позволяет им воспользоваться.\n- **Assets** — данные, устройства и другие ресурсы, которые нужно защитить.\n- **Threat** — потенциальная причина ущерба.\n- **Mitigation** снижает вероятность ущерба или его размер.\n- **Risk** учитывает и вероятность события, и тяжесть его последствий.",
     "id": "ns-121"
   },
   {
@@ -441,7 +443,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Security goals",
-    "ru": "Nonrepudiation означает возможность доказать происхождение заказа при споре. Подпись связывает конкретное содержимое с ключом отправителя. Одна конфиденциальность скрывает текст, но не подтверждает авторство.",
+    "ru": "**Nonrepudiation** позволяет доказать, что заказ отправил конкретный клиент, даже если позже он это отрицает. Цифровая подпись связывает содержание заказа с ключом клиента.\n- **Authentication** проверяет личность клиента при входе.\n- **Integrity** позволяет обнаружить изменения заказа.\n- **Confidentiality** скрывает его содержание от посторонних.",
     "id": "ns-126"
   },
   {
@@ -461,7 +463,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Acceptable Use Policy (AUP) определяет допустимые действия. Сначала нужно явно закрепить новое ограничение и ознакомить пользователей с изменением, чтобы правило можно было последовательно применять.",
+    "ru": "**Acceptable Use Policy (AUP)** определяет, какие сайты сотрудникам разрешено посещать. Сначала администратор вносит новое ограничение в AUP и знакомит сотрудников с ним под подпись. Блокировка сайта сама по себе не сообщает сотрудникам о новом правиле.",
     "id": "ns-60"
   },
   {
@@ -485,7 +487,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Bring Your Own Device (BYOD) требует определить допустимые действия, уровень сетевого доступа и защиту личных данных. Владение устройством само по себе не даёт прав на внутренние ресурсы.",
+    "ru": "Политика **BYOD** определяет, что сотрудник вправе делать с личного устройства, какие ресурсы компании ему доступны и как компания защищает его личные данные.",
     "id": "ns-102"
   },
   {
@@ -508,7 +510,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Обновления закрывают известные уязвимости личного устройства. Отключение Wi-Fi вне сеансов уменьшает риск нежелательного подключения к беспроводным сетям.",
+    "ru": "**Обновления ОС и приложений** устраняют известные уязвимости личного устройства. Если включать **Wi-Fi** только на время использования, устройство не будет автоматически подключаться к нежелательным сетям в остальное время.",
     "id": "ns-108"
   },
   {
@@ -528,7 +530,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Posture assessment проверяет состояние конечного устройства по политике, например наличие обновлений. Authentication устанавливает личность пользователя, authorization определяет допустимые ресурсы.",
+    "ru": "**Posture assessment** проверяет, соответствует ли устройство требованиям безопасности, например установлены ли обновления. Если проверка выявляет нарушения, **quarantine** ограничивает доступ к сети, а **remediation** устраняет нарушения.",
     "id": "ns-124"
   },
   {
@@ -550,7 +552,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Denylisting запрещает известные нежелательные программы или ресурсы. Data Loss Prevention (DLP) контролирует передачу чувствительных данных с устройства. Эти меры работают и за пределами корпоративной сети.",
+    "ru": "**Denylisting** блокирует программы и ресурсы из списка запрещённых. **DLP** контролирует, какие конфиденциальные данные пользователь передаёт с устройства. Оба механизма можно применять на самом устройстве за пределами офиса.",
     "id": "ns-11"
   },
   {
@@ -570,7 +572,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Security foundations",
     "u": "Policy & devices",
-    "ru": "Shredding физически уничтожает бумажные копии. Шифрование файлов и очистка диска не защищают текст, уже напечатанный на бумаге.",
+    "ru": "**Shredding** уничтожает бумажные копии документов. Пароли и шифрование защищают электронный файл, но на распечатке текст остаётся доступным.",
     "id": "ns-88"
   },
   {
@@ -592,7 +594,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "Virus внедряется в файл или программу и зависит от запуска носителя. Worm распространяется самостоятельно. Trojan маскируется под полезное приложение и может вовсе не размножаться.",
+    "ru": "**Virus** внедряется в файл или программу и копирует себя при запуске заражённого файла. **Worm** распространяется самостоятельно, а **Trojan horse** выдаёт себя за полезную программу.",
     "id": "ns-22"
   },
   {
@@ -612,7 +614,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "Zero-day обозначает угрозу, для которой у поставщика ещё не было времени подготовить защиту. DoS описывает эффект отказа в обслуживании, а не известность уязвимости.",
+    "ru": "**Zero-day** означает, что на момент атаки у поставщика ещё нет готового исправления уязвимости. Остальные варианты описывают вид вредоносной программы или способ атаки.",
     "id": "ns-33"
   },
   {
@@ -634,7 +636,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "В классификации курса grey hat связывают с неоднозначностью разрешения и мотивов. Hacktivist действует ради идеи, vulnerability broker торгует сведениями об уязвимостях. Реальная оценка зависит от полномочий и действий.",
+    "ru": "Ключ относит к **grey hat** две группы. **Hacktivists** действуют ради общественной или политической цели, а **vulnerability brokers** продают сведения об уязвимостях. Такая классификация условна и зависит от разрешения на действия и целей участника.",
     "id": "ns-21"
   },
   {
@@ -656,7 +658,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "Ping sweep выявляет доступные узлы, port scan — доступные сетевые службы. Оба относятся к сбору сведений. Для DoS определяющим признаком служит нарушение доступности.",
+    "ru": "**Ping sweep** показывает, какие узлы отвечают в сети. **Port scan** показывает, какие порты на них доступны. Оба метода относятся к сбору сведений о сети.",
     "id": "ns-122"
   },
   {
@@ -678,7 +680,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "В классификации курса оба события могут вызвать отказ в обслуживании (Denial of Service). Ping of death связан с некорректным размером пакета, переполнение буфера может аварийно завершить процесс. Не каждое переполнение вызывает DoS.",
+    "ru": "**Ping of death** может привести к сбою при обработке пакета недопустимого размера. **Buffer overflow** может аварийно завершить процесс. Если из-за сбоя сервис перестаёт отвечать пользователям, возникает отказ в обслуживании (DoS).",
     "id": "ns-80"
   },
   {
@@ -702,7 +704,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Threat types",
-    "ru": "Indicators of Compromise (IoC) дают наблюдаемые признаки инцидента. Адрес сервера помогает проверить соединения, изменения программ — состояние узла, признаки файла — найти связанные образцы.",
+    "ru": "**Indicators of Compromise (IoC)** — признаки возможного инцидента. IP-адреса вредоносных серверов помогают найти соединения с ними в журналах, изменения системы — выявить затронутые устройства, а признаки вредоносных файлов — обнаружить их копии.",
     "id": "ns-131"
   },
   {
@@ -724,7 +726,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "Firewall ограничивает доступность служб правилами, IPS может распознавать и пресекать подозрительную активность. Пассивный IDS только сообщает о событии.",
+    "ru": "**Firewall** ограничивает доступ к портам, а **intrusion prevention system** может распознать и заблокировать сканирование. Пароль и authentication проверяют пользователя, когда он уже обращается к доступной службе.",
     "id": "ns-59"
   },
   {
@@ -744,7 +746,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "Nmap распознаёт поддерживаемые узлом сетевые протоколы. Zenmap — графический интерфейс Nmap. Tripwire контролирует изменения, SIEM объединяет журналы.",
+    "ru": "**Nmap** определяет, какие сетевые протоколы поддерживает узел.\n- **SIEM** собирает и сопоставляет события из журналов.\n- **L0phtCrack** проверяет надёжность паролей.\n- **Tripwire** отслеживает изменения файлов и конфигураций.",
     "id": "ns-105"
   },
   {
@@ -764,7 +766,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "L0phtCrack предназначен для аудита паролей и восстановления доступа. Сканеры сети описывают доступные службы, а контроль целостности выявляет изменения.",
+    "ru": "**L0phtCrack** используется для проверки надёжности и восстановления паролей.\n- **Nessus** — ищет известные уязвимости в системах.\n- **Metasploit** — используется для penetration testing, чтобы проверить, можно ли воспользоваться обнаруженными уязвимостями.\n- **SuperScan** — сканирует сеть и обнаруживает открытые порты.",
     "id": "ns-65"
   },
   {
@@ -784,7 +786,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "Integrity checking сравнивает текущее состояние с доверенным эталоном. Расхождение показывает изменение. Поиск уязвимостей отвечает на другой вопрос — есть ли известные слабые места.",
+    "ru": "**Integrity checking** сравнивает текущее состояние файлов и конфигураций с сохранённым эталоном и сообщает об изменениях.\n- **Vulnerability scanning** ищет известные уязвимости.\n- **Network scanning** определяет, какие устройства доступны в сети и какие порты у них открыты.\n- **Penetration testing** проверяет, можно ли использовать уязвимости для получения несанкционированного доступа.",
     "id": "ns-48"
   },
   {
@@ -804,7 +806,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "Tripwire сравнивает конфигурации с эталоном и политиками соответствия. Nmap выявляет сетевые службы, а SIEM собирает и сопоставляет события.",
+    "ru": "**Tripwire** сверяет настройки системы с требованиями security policies и compliance standards. Например, если политика запрещает Telnet, а на устройстве он включён, Tripwire сообщит о нарушении.\n- **L0phtCrack** проверяет надёжность паролей и помогает их восстановить.\n- **Nessus** ищет известные уязвимости. Он также поддерживает compliance checks, поэтому формулировка вопроса допускает и этот вариант. В ключе указан Tripwire.\n- **Metasploit** используют для penetration testing, чтобы проверить, можно ли воспользоваться найденной уязвимостью.",
     "id": "ns-47"
   },
   {
@@ -824,7 +826,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Threats & assessment",
     "u": "Testing & controls",
-    "ru": "Security Information and Event Management (SIEM) связывает журналы разных систем по времени и источнику. Tripwire отслеживает изменения файлов, Zenmap и SuperScan показывают сетевые службы.",
+    "ru": "**SIEM** собирает журналы разных систем и связывает события по времени, источнику и другим признакам.\n- **SuperScan** находит доступные узлы и открытые порты.\n- **Zenmap** показывает результаты сканирования сети в графическом интерфейсе.\n- **Tripwire** отслеживает изменения файлов и настроек.",
     "id": "ns-49"
   },
   {
@@ -846,7 +848,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Perimeters",
-    "ru": "В Wide Area Network (WAN) межсетевые экраны контролируют границы центральной и удалённых площадок. VPN защищает связь мобильного сотрудника через чужую сеть. Локальная защита портов решает задачу внутри LAN.",
+    "ru": "WAN соединяет удалённые офисы, часто через интернет. **Firewall** на входе в каждый офис проверяет трафик, а **VPN** шифрует данные сотрудника, который подключается к сети компании, например из гостиницы.\n- **WPA2** защищает соединение устройства с точкой доступа Wi-Fi.\n- **Port security** ограничивает подключение устройств к портам коммутатора внутри офиса.\n- **Video surveillance** помогает контролировать физический доступ на территорию.",
     "id": "ns-153"
   },
   {
@@ -866,7 +868,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Perimeters",
-    "ru": "Demilitarized Zone (DMZ) изолирует публичные службы. Из Интернета разрешают отдельные обращения к опубликованным серверам, сохраняя ограничения на доступ во внутреннюю сеть.",
+    "ru": "В **DMZ** размещают серверы, доступные из интернета. Firewall пропускает из внешней сети в DMZ только запросы к опубликованным сервисам. Доступ к этим серверам не даёт доступа во внутреннюю сеть.",
     "id": "ns-76"
   },
   {
@@ -886,7 +888,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Perimeters",
-    "ru": "В модели курса private более доверенная, чем DMZ. Внутренним клиентам обычно разрешают начинать обращения к серверам DMZ. Обратное направление для новых соединений разрешают отдельно.",
+    "ru": "**Firewall** обычно доверяет внутренней сети (private) больше, чем DMZ, поэтому пропускает трафик из private в DMZ почти без ограничений. Из интернета в DMZ он разрешает доступ только к выбранным сервисам.",
     "id": "ns-44"
   },
   {
@@ -906,7 +908,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Perimeters",
-    "ru": "Public считается недоверенной зоной. В DMZ пропускают обращения к явно опубликованным службам, например HTTPS конкретного сервера. Это не даёт общего доступа к LAN.",
+    "ru": "Firewall проверяет запросы из **public** в **DMZ** и пропускает только разрешённые правилами соединения. Например, из интернета можно открыть сайт по HTTPS, но подключиться к тому же серверу для администрирования нельзя без отдельного разрешения.",
     "id": "ns-83"
   },
   {
@@ -930,7 +932,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Data centers",
-    "ru": "Secure segmentation ограничивает связи между сегментами, visibility позволяет видеть потоки и события, threat defense выявляет и блокирует угрозы. Это три функции архитектуры центра обработки данных.",
+    "ru": "**Secure segmentation** ограничивает доступ между сегментами дата-центра.\n- **Visibility** показывает, какие устройства обмениваются данными и какие события происходят в сети.\n- **Threat defense** выявляет и блокирует угрозы.",
     "id": "ns-5"
   },
   {
@@ -950,7 +952,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Data centers",
-    "ru": "Adaptive Security Appliance (ASA) разделяет сегменты правилами межсетевого экрана и проверяет проходящий трафик. Так одно устройство выполняет обе задачи.",
+    "ru": "**Adaptive Security Appliance (ASA)** разделяет сеть на зоны и проверяет трафик между ними. Правила firewall определяют, какие соединения разрешить, а проверка трафика помогает блокировать угрозы.",
     "id": "ns-4"
   },
   {
@@ -970,7 +972,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Data centers",
-    "ru": "Две последовательные двери образуют контролируемый тамбур. Идентификатор и биометрия проверяют личность, а блокировка дверей ограничивает проход следом за сотрудником.",
+    "ru": "**Security trap (mantrap)** — это небольшой тамбур с двумя дверями. Вторая дверь открывается только после того, как первая закрылась и сотрудник подтвердил свою личность с помощью ID-карты и биометрии. Это предотвращает **tailgating** — проход постороннего человека вслед за авторизованным сотрудником.",
     "id": "ns-87"
   },
   {
@@ -990,7 +992,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Data centers",
-    "ru": "Email Security Appliance (ESA) анализирует почту и отсеивает spam до доставки. За фильтрацию веб-запросов отвечает Web Security Appliance (WSA).",
+    "ru": "**Email Security Appliance (ESA)** проверяет входящие письма и задерживает spam до доставки получателю. Web filtering проверяет обращения к сайтам.",
     "id": "ns-10"
   },
   {
@@ -1010,7 +1012,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Network architecture",
     "u": "Data centers",
-    "ru": "Зашифрованная сессия скрывает содержимое от обычного сетевого датчика. Cisco SSL Appliance предоставляет разрешённый для анализа расшифрованный поток средствам мониторинга.",
+    "ru": "Сетевой датчик видит зашифрованные пакеты, но не может проверить их содержимое. **Cisco SSL Appliance** расшифровывает разрешённые для проверки соединения и передаёт трафик средствам мониторинга.",
     "id": "ns-77"
   },
   {
@@ -1032,7 +1034,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Hardening уменьшает поверхность атаки. Отключение свободных интерфейсов закрывает ненужные точки входа, а защита административного доступа ограничивает изменение конфигурации.",
+    "ru": "Администратор отключает **unused ports and interfaces**, чтобы через них нельзя было подключиться к сети. Ограничение **administrative access** позволяет менять настройки только уполномоченным пользователям.",
     "id": "ns-9"
   },
   {
@@ -1052,7 +1054,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Cisco AutoSecure анализирует настройки IOS и применяет рекомендации интерактивно или автоматически. Контрольная проверка конфигурации сама по себе ничего не изменяет.",
+    "ru": "**Cisco AutoSecure** проверяет конфигурацию IOS и может автоматически изменить настройки для защиты маршрутизатора. Control Plane Policing ограничивает трафик к процессору устройства, Cisco ACS управляет доступом, а SNMP служит для мониторинга и управления.",
     "id": "ns-141"
   },
   {
@@ -1072,7 +1074,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Out-of-band (OOB) выделяет отдельную сеть управления. В большой сети единое пространство управления сложнее масштабировать и разграничивать. Совместный путь с обычными данными характерен для in-band.",
+    "ru": "При **OOB management** все устройства видны в одной сети управления. Чем больше устройств в ней, тем сложнее разграничить доступ к отдельным группам. Пользовательский трафик проходит по другой сети.",
     "id": "ns-18"
   },
   {
@@ -1092,7 +1094,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Secure Shell (SSH) защищает интерактивный доступ к командной строке. Telnet передаёт данные открыто. SCP использует SSH для передачи файлов.",
+    "ru": "**SSH** шифрует команды администратора и ответы устройства. **Telnet** передаёт их открытым текстом. FTP предназначен для передачи файлов, а HTTP — для обмена веб-запросами и ответами.",
     "id": "ns-101"
   },
   {
@@ -1114,7 +1116,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "В классическом IOS hostname и domain name формируют полное имя устройства для генерации пары RSA. Ключи нужны SSH-серверу для подтверждения личности. Настройка VTY отдельно ограничивает способы входа.",
+    "ru": "В Cisco IOS администратор задаёт **host name** и **domain name**. Из них маршрутизатор формирует полное имя устройства при создании пары ключей RSA. Эти ключи позволяют SSH-серверу подтвердить свою подлинность.",
     "id": "ns-125"
   },
   {
@@ -1134,7 +1136,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Secure Copy (SCP) передаёт файлы по защищённому каналу SSH. FTP по умолчанию не шифрует данные, TFTP также не даёт такой защиты.",
+    "ru": "**SCP** передаёт файл внутри зашифрованного SSH-соединения. **TFTP** передаёт данные открыто. ACL на сервере ограничивает доступ к файлу, но не шифрует его при передаче.",
     "id": "ns-139"
   },
   {
@@ -1156,7 +1158,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "Читайте параметры вместе. attempts 4 задаёт порог, within 90 — окно наблюдения в секундах, block-for 150 — длительность блокировки. Эти интервалы выполняют разные задачи.",
+    "ru": "После **4 неудачных попыток за 90 секунд** маршрутизатор блокирует вход на **150 секунд**. Параметр within задаёт интервал подсчёта, а block-for — длительность блокировки.",
     "id": "ns-8"
   },
   {
@@ -1176,7 +1178,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "Management",
-    "ru": "login delay увеличивает паузу между попытками входа. login block-for вводит период блокировки после серии ошибок, поэтому не подходит при требовании сохранить возможность входа.",
+    "ru": "**login delay** увеличивает паузу между попытками входа. Пользователь может повторить попытку после паузы. Команда **login block-for** после серии ошибок временно блокирует вход.",
     "id": "ns-94"
   },
   {
@@ -1197,7 +1199,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "В IOS уровень 15 соответствует полному privileged EXEC. Уровень 1 обычно даёт user EXEC, уровень 0 оставляет минимальные команды. Промежуточные уровни можно настроить.",
+    "ru": "**Level 15** даёт полный доступ к командам privileged EXEC. Level 1 обычно соответствует user EXEC, а level 0 оставляет минимум команд. Промежуточные уровни администратор настраивает сам.",
     "id": "ns-117"
   },
   {
@@ -1217,7 +1219,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "Синтаксис privilege указывает режим команды, затем level и номер уровня, затем саму команду. ping относится к EXEC. Изменение порога команды не меняет уровень пользователя.",
+    "ru": "**privilege exec level 7 ping** назначает команде ping минимальный уровень доступа 7. Слово exec указывает режим, в котором пользователь запускает ping.",
     "id": "ns-16"
   },
   {
@@ -1239,7 +1241,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "Уровни privilege наследуют команды нижних уровней. Назначение составной команды может открыть более общие части синтаксиса. Для точных наборов разрешений удобнее CLI views.",
+    "ru": "Более высокий **privilege level** наследует все команды нижних уровней. Кроме того, назначение уровня составной команде может открыть доступ к другим командам с теми же начальными словами. Поэтому трудно выдать строго ограниченный набор прав.",
     "id": "ns-95"
   },
   {
@@ -1259,7 +1261,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "CLI view — именованный набор разрешённых команд. Superview объединяет несколько таких наборов, поэтому один view можно использовать в разных ролях без копирования правил.",
+    "ru": "**CLI view** задаёт набор доступных команд. Один и тот же набор можно включить в несколько **superview**, если разным ролям нужны общие команды.",
     "id": "ns-17"
   },
   {
@@ -1283,7 +1285,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "Из root view команда parser view создаёт именованное представление. Secret защищает вход, а commands определяет доступные команды. Само имя прав не выдаёт.",
+    "ru": "В root view администратор создаёт представление командой **parser view**, задаёт пароль через **secret** и указывает разрешённые команды через **commands**. Superview нужен для объединения нескольких готовых представлений.",
     "id": "ns-61"
   },
   {
@@ -1305,7 +1307,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Device hardening",
     "u": "CLI access",
-    "ru": "Superview объединяет права всех включённых CLI views. Добавлять отдельные команды нужно в исходный view. Это позволяет повторно использовать наборы команд в разных ролях.",
+    "ru": "**Superview** даёт пользователю доступ ко всем командам включённых в него CLI views. Чтобы добавить команду, администратор изменяет один из этих CLI views. Напрямую добавить команду в superview нельзя.",
     "id": "ns-151"
   },
   {
@@ -1325,7 +1327,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "Permissions",
-    "ru": "Права Read и Edit описывают разрешённые операции после входа. В Authentication, Authorization and Accounting (AAA) за них отвечает второй компонент. Первый проверяет личность, третий ведёт учёт.",
+    "ru": "**Authorization** определяет, кому разрешено только читать документ (Read), а кому ещё и менять его (Edit). **Authentication** устанавливает личность пользователя, а **accounting** ведёт учёт его действий.",
     "id": "ns-75"
   },
   {
@@ -1345,7 +1347,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "Permissions",
-    "ru": "Вход уже выполнен, теперь система проверяет право выполнить команду. Это authorization. Authentication устанавливает личность, accounting записывает действия.",
+    "ru": "Пользователь уже вошёл в систему. Теперь **authorization** проверяет, разрешено ли ему выполнить команду. **Authentication** проверяет личность при входе, а **accounting** записывает действия пользователя.",
     "id": "ns-74"
   },
   {
@@ -1367,7 +1369,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "AAA servers",
-    "ru": "Оба AAA-протокола защищают пароль при передаче. TACACS+ использует TCP 49 и скрывает тело сообщения, классический RADIUS использует UDP и скрывает пароль. Общий признак — транспортный протокол, конкретный транспорт различается.",
+    "ru": "**RADIUS** и **TACACS+** защищают пароль при передаче и используют протоколы транспортного уровня. Классический RADIUS передаёт сообщения через UDP и скрывает пароль, а TACACS+ использует TCP и скрывает тело сообщения.",
     "id": "ns-38"
   },
   {
@@ -1391,7 +1393,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "AAA servers",
-    "ru": "RADIUS описан открытыми RFC и использует UDP для доступа и учёта. Он может обслуживать доступ 802.1X и приложения SIP. TACACS+ работает через TCP и разделяет функции AAA.",
+    "ru": "**RADIUS** описан в открытых RFC, использует UDP и поддерживает 802.1X и SIP. TCP 49, защита всего тела сообщения и разделение функций AAA относятся к **TACACS+**.",
     "id": "ns-40"
   },
   {
@@ -1411,7 +1413,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "AAA servers",
-    "ru": "Уточнение к ключу — RADIUS объединяет authentication и authorization в одном обмене на UDP 1812. Отдельный UDP 1813 предназначен для accounting. Раздельные службы AAA и TCP 49 характерны для TACACS+.",
+    "ru": "Формулировка ключа неточна. **RADIUS** использует UDP 1812 для authentication и authorization в одном обмене, а UDP 1813 — для accounting. Отдельного порта только для authorization нет.",
     "id": "ns-39"
   },
   {
@@ -1433,7 +1435,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "AAA servers",
-    "ru": "Single-connection сохраняет одно TCP-соединение с TACACS+ для нескольких запросов. Это сокращает расходы на установку соединений без отмены повторных проверок пользователей.",
+    "ru": "С параметром **single-connection** маршрутизатор R1 отправляет несколько запросов TACACS+ по одному TCP-соединению. Аутентификация проходит быстрее, потому что R1 не устанавливает новое соединение для каждого запроса.",
     "id": "ns-109"
   },
   {
@@ -1455,7 +1457,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "AAA servers",
-    "ru": "Скобки после имени группы aaa-server указывают интерфейс ASA, через который доступен сервер. Адрес самого сервера следует за host.",
+    "ru": "В команде **aaa-server** имя в скобках указывает интерфейс ASA, через который она обращается к серверу. IP-адрес сервера указан после host.",
     "id": "ns-3"
   },
   {
@@ -1475,7 +1477,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "802.1X",
-    "ru": "При неудачной авторизации 802.1X контролируемый порт остаётся unauthorized. Служебный обмен для повторной проверки возможен. Это отличается от полного выключения интерфейса.",
+    "ru": "Если клиент не прошёл проверку 802.1X, порт остаётся в состоянии **unauthorized**. Коммутатор блокирует обычный пользовательский трафик, но сохраняет возможность повторной аутентификации через EAPOL.",
     "id": "ns-148"
   },
   {
@@ -1499,7 +1501,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "802.1X",
-    "ru": "До авторизации 802.1X пропускает служебный обмен. EAPOL переносит аутентификацию, CDP обнаруживает соседей Cisco, STP предотвращает петли. Обычный пользовательский IP-трафик остаётся закрыт.",
+    "ru": "До авторизации порта 802.1X коммутатор допускает служебные кадры трёх типов.\n- **EAPOL** передаёт сообщения аутентификации между клиентом и коммутатором.\n- **CDP** помогает устройствам Cisco обнаруживать соседей.\n- **STP** предотвращает петли между коммутаторами.",
     "id": "ns-12"
   },
   {
@@ -1519,7 +1521,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "AAA & identity",
     "u": "802.1X",
-    "ru": "dot1x pae authenticator задаёт роль Port Access Entity. Коммутатор проверяет клиента (supplicant). port-control auto управляет доступом, system-auth-control включает 802.1X глобально.",
+    "ru": "**dot1x pae authenticator** назначает порту роль authenticator. Коммутатор принимает сообщения клиента и передаёт их серверу аутентификации. Команда **dot1x system-auth-control** включает 802.1X на всём коммутаторе.",
     "id": "ns-90"
   },
   {
@@ -1543,7 +1545,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Bridge ID в Spanning Tree Protocol включает приоритет, extended system ID (обычно VLAN) и MAC коммутатора. Стоимость пути и Port ID учитываются отдельно.",
+    "ru": "**Bridge ID** в STP состоит из трёх частей. **Bridge priority** задаёт приоритет коммутатора, **extended system ID** обычно содержит номер VLAN, а **MAC address** позволяет различить коммутаторы с одинаковым приоритетом.",
     "id": "ns-144"
   },
   {
@@ -1563,7 +1565,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Статический access отключает возможность превратить пользовательский порт в trunk. На штатных trunk отключают согласование DTP и изолируют native VLAN, чтобы ограничить VLAN hopping.",
+    "ru": "**Disable trunk negotiation** отключает автоматическое согласование trunk через DTP. Если пользовательский порт настроен как access, подключённое устройство остаётся в назначенной VLAN.",
     "id": "ns-30"
   },
   {
@@ -1583,7 +1585,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Isolated port в Private VLAN общается с promiscuous port, обычно ведущим к шлюзу. Связи с другими isolated и community портами нет.",
+    "ru": "В **Private VLAN** устройство на isolated port может обмениваться данными только через **promiscuous port**, обычно ведущий к шлюзу. Прямой обмен с другими isolated и community портами запрещён.",
     "id": "ns-93"
   },
   {
@@ -1603,7 +1605,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Когда таблица MAC заполнена, неизвестный unicast может рассылаться по портам VLAN. Так чужие кадры могут попасть к постороннему узлу. Эта таблица сопоставляет MAC и порты, в отличие от ARP.",
+    "ru": "Когда таблица MAC заполнена, коммутатор не может запомнить новые адреса. Кадры с неизвестным адресом назначения он рассылает на другие порты той же VLAN, поэтому их могут получить посторонние устройства.",
     "id": "ns-31"
   },
   {
@@ -1623,7 +1625,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Port security ограничивает число MAC на порту. Так один порт не сможет занять всю таблицу Content Addressable Memory (CAM). DAI проверяет соответствие IP и MAC в ARP.",
+    "ru": "**Port security** ограничивает число MAC-адресов, которые коммутатор запоминает на одном порту. Это защищает таблицу CAM от переполнения.\n- **DHCP snooping** проверяет сообщения DHCP.\n- **Dynamic ARP Inspection** проверяет соответствие IP и MAC в ARP.\n- **IP Source Guard** проверяет адрес источника входящих пакетов.",
     "id": "ns-79"
   },
   {
@@ -1647,7 +1649,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Switching",
-    "ru": "Адрес PC1 отличается от единственного разрешённого MAC. По умолчанию violation shutdown переводит порт в err-disabled и создаёт запись. Restrict оставил бы порт активным с уведомлением, protect — без него.",
+    "ru": "MAC-адрес PC1 отличается от разрешённого на порту. В режиме **shutdown** по умолчанию коммутатор переводит порт в err-disabled и записывает событие.\n- **Restrict** отбрасывает кадры PC1 и сообщает о нарушении, оставляя порт активным.\n- **Protect** отбрасывает кадры без уведомления.",
     "id": "ns-78"
   },
   {
@@ -1667,7 +1669,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Address validation",
-    "ru": "Dynamic ARP Inspection сверяет ARP с доверенными привязками IP–MAC. DHCP snooping помогает собрать эти данные, port security ограничивает MAC на порту.",
+    "ru": "**Dynamic ARP Inspection** проверяет IP- и MAC-адреса в ARP-сообщениях по таблице доверенных привязок.\n- **DHCP Snooping** собирает эти привязки из обмена DHCP.\n- **IP Source Guard** проверяет адрес источника IP-пакетов.\n- **Port Security** ограничивает MAC-адреса на порту.",
     "id": "ns-123"
   },
   {
@@ -1687,7 +1689,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Address validation",
-    "ru": "Dynamic ARP Inspection (DAI) проверяет ARP на недоверенных портах. ip arp inspection trust исключает из проверки доверенный uplink к маршрутизатору. Доверие DHCP snooping задаётся отдельно.",
+    "ru": "**ip arp inspection trust** помечает порт к маршрутизатору как доверенный. DAI пропускает поступающие с него ARP-сообщения без проверки. Настройки DHCP snooping задают доверие для DHCP отдельно.",
     "id": "ns-29"
   },
   {
@@ -1709,7 +1711,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Address validation",
-    "ru": "Уточнение к ключу — ip verify source включает IP Source Guard. Для одновременной проверки MAC на ряде платформ также нужны port security и соответствующий параметр команды. Проверка привязки IP и MAC на порту отбрасывает кадры с чужой парой адресов. Простое ограничение количества MAC не проверяет подлинность IP.",
+    "ru": "**IP Source Guard** сверяет IP-адрес отправителя с привязкой к порту. В ключе указана также подмена MAC, но команда **ip verify source** сама по себе проверяет только IP. Для проверки MAC дополнительно требуется port security.",
     "id": "ns-92"
   },
   {
@@ -1731,7 +1733,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Layer 2 & routing",
     "u": "Address validation",
-    "ru": "Проверка подлинности обновлений OSPF ограничивает принятие ложных маршрутов. Это снижает риск перенаправления данных на чужой узел или в тупик. Содержимое пользовательского трафика OSPF не шифрует.",
+    "ru": "**OSPF authentication** позволяет маршрутизатору проверять источник обновлений маршрутов. Это снижает риск того, что ложный маршрут направит трафик на незащищённый канал или на устройство, которое отбросит пакеты.",
     "id": "ns-97"
   },
   {
@@ -1753,7 +1755,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "Filtering",
-    "ru": "ACL классифицирует пакеты. В NAT она выбирает внутренние адреса для трансляции, в Quality of Service (QoS) — потоки для обработки. Действие зависит от функции, которая вызывает список.",
+    "ru": "**ACL** определяет, какие пакеты подходят под заданные условия. **NAT** использует этот список для выбора внутренних адресов, которые нужно преобразовать, а **QoS** — для выбора трафика, которому нужно назначить приоритет.",
     "id": "ns-63"
   },
   {
@@ -1777,7 +1779,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "Filtering",
-    "ru": "Extended ACL различает назначения и службы, поэтому её ставят ближе к источнику. Standard видит только источник и у назначения меньше рискует перекрыть другие маршруты. До дорогого канала нежелательный трафик лучше отфильтровать.",
+    "ru": "**Extended ACL** проверяет получателя и сервис, поэтому её ставят ближе к отправителю. **Standard ACL** проверяет только источник, поэтому её размещают ближе к получателю, чтобы сохранить доступ к другим сетям. Нежелательный трафик лучше блокировать до того, как он займёт дорогой канал связи.",
     "id": "ns-129"
   },
   {
@@ -1797,7 +1799,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "Filtering",
-    "ru": "Обычная исходящая интерфейсная ACL IOS проверяет пересылаемые пакеты. Локально созданные самим маршрутизатором пакеты в классической модели обходят эту проверку.",
+    "ru": "Исходящая ACL на интерфейсе IOS обычно проверяет пакеты, которые маршрутизатор пересылает между сетями. **Router-generated packet** создаёт сам маршрутизатор, поэтому такой пакет обычно проходит без этой проверки.",
     "id": "ns-23"
   },
   {
@@ -1820,7 +1822,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "Filtering",
-    "ru": "В wildcard 0 требует совпадения, 1 допускает различие. Последний октет 15 записывается как 00001111. Поэтому 28 старших бит сравниваются, а четыре младших свободны.",
+    "ru": "В **wildcard mask** ноль требует совпадения бита, а единица разрешает различие. Последний октет маски 0.0.0.15 в двоичном виде равен 00001111. Поэтому первые 28 бит должны совпасть, а последние 4 могут быть любыми.",
     "id": "ns-137"
   },
   {
@@ -1844,7 +1846,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "Filtering",
-    "ru": "Две сети /26 занимают диапазоны .0–.63 и .64–.127. Их можно разрешить двумя записями с wildcard .63 или одной с .127. Маска .255 захватила бы лишние адреса, host — только один узел.",
+    "ru": "Две сети R1 занимают адреса от 192.168.10.0 до 192.168.10.63 и от 192.168.10.64 до 192.168.10.127. **ACL 5** разрешает их по отдельности с wildcard 0.0.0.63. **ACL 1** охватывает тот же диапазон одной строкой с wildcard 0.0.0.127.",
     "id": "ns-150"
   },
   {
@@ -1867,7 +1869,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Access control lists",
     "u": "IOS rules",
-    "ru": "После единственной записи deny действует скрытое deny any. Для остальных пакетов нет ни одной разрешающей строки. Уточнение к ключу — в IOS тип ICMP обычно пишется echo-reply через дефис.",
+    "ru": "Единственная строка ACL запрещает часть пакетов, а неявное правило **deny any** в конце блокирует все остальные. Разрешающей строки нет. В примере есть неточность в синтаксисе IOS — тип ICMP пишется echo-reply.",
     "id": "ns-24"
   },
   {
@@ -1887,7 +1889,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IOS rules",
-    "ru": "Established в TCP ACL проверяет наличие ACK или RST, характерных для ответных сегментов. Это приближённый признак. Полную таблицу соединений ведёт stateful firewall.",
+    "ru": "Параметр **established** в TCP ACL проверяет, установлен ли флаг ACK или RST. Такие флаги характерны для ответных сегментов, но по ним одним нельзя подтвердить, что соединение действительно существует.",
     "id": "ns-113"
   },
   {
@@ -1908,7 +1910,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IOS rules",
-    "ru": "На внешнем входе запрещают пакеты, выдающие себя за внутренние адреса. ACE (Access Control Entry) проверяет источник. Частные диапазоны не должны приходить как легитимные источники из публичного Интернета.",
+    "ru": "На входе из интернета **ACL** должна блокировать пакеты с частными IP-адресами источника. Иначе внешний отправитель может выдать свой пакет за трафик из внутренней сети.",
     "id": "ns-120"
   },
   {
@@ -1930,7 +1932,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IOS rules",
-    "ru": "Имена ACL в IOS чувствительны к регистру. Команда show с другим регистром ищет другой список. Пустой вывод ещё не доказывает, что список не применён.",
+    "ru": "**Имена ACL чувствительны к регистру.** Если в команде show изменить заглавную букву на строчную, IOS будет искать другой список. Отсутствие вывода в этом случае ничего не говорит о числе совпадений.",
     "id": "ns-62"
   },
   {
@@ -1950,7 +1952,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IOS rules",
-    "ru": "Спорный ключ — источник предлагает удалить ACL и создать заново. В IOS направление относится к привязке. Обычно достаточно снять ip access-group в направлении in и применить тот же список в направлении out.",
+    "ru": "В ключе предложено удалить и заново создать ACL, хотя направление задаётся при привязке списка к интерфейсу. В IOS обычно достаточно снять привязку **in** и применить тот же список с **out**.",
     "id": "ns-110"
   },
   {
@@ -1973,7 +1975,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IPv6",
-    "ru": "В IPv6 Neighbor Solicitation запрашивает канальный адрес соседа, Neighbor Advertisement сообщает его. Router Solicitation и Advertisement помогают обнаруживать маршрутизаторы. В IPv4 похожую задачу решает ARP.",
+    "ru": "В IPv6 узел отправляет **Neighbor Solicitation**, чтобы узнать MAC-адрес соседа. Сосед сообщает свой адрес в **Neighbor Advertisement**. Router Solicitation и Router Advertisement помогают узлу обнаружить маршрутизаторы.",
     "id": "ns-99"
   },
   {
@@ -1993,7 +1995,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IPv6",
-    "ru": "IPv6 ACL привязывают командой ipv6 traffic-filter. Направление in проверяет входящий пакет до поиска маршрута, out — после выбора выходного интерфейса. ip access-group используется для IPv4.",
+    "ru": "**ipv6 traffic-filter ENG_ACL in** проверяет пакет при входе на интерфейс, до поиска маршрута. При **out** маршрутизатор уже выбрал выходной интерфейс. Команда access-class ограничивает доступ к терминальным линиям.",
     "id": "ns-25"
   },
   {
@@ -2015,7 +2017,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Access control lists",
     "u": "IPv6",
-    "ru": "Правила разрешают TCP 80 и 443 для веб-трафика. Для Neighbor Advertisement в модели IOS предусмотрено скрытое исключение nd-na. Остальной ICMPv6 к PC1 попадает под запрет.",
+    "ru": "ACL разрешает веб-трафик к PC1 по TCP 80 и 443. Для **Neighbor Advertisement** в IPv6 ACL действует неявное разрешение nd-na. Остальные неразрешённые пакеты **ICMPv6** от провайдера к PC1 маршрутизатор отбрасывает.",
     "id": "ns-140"
   },
   {
@@ -2035,7 +2037,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Stateless packet filter независимо сопоставляет каждый пакет с правилами по заголовкам. Ему не нужна таблица соединений, поэтому простую фильтрацию легко реализовать ACL на маршрутизаторе.",
+    "ru": "**Stateless firewall** проверяет заголовок каждого пакета по правилам ACL независимо от предыдущих пакетов. **Stateful firewall** дополнительно учитывает, к какому соединению относится пакет.",
     "id": "ns-46"
   },
   {
@@ -2055,7 +2057,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Stateful firewall связывает адреса L3 и порты L4 с состоянием сеанса L5. Stateless ACL оценивает пакеты по отдельности, proxy разбирает прикладной протокол.",
+    "ru": "**Stateful firewall** сопоставляет IP-адреса (Layer 3) и порты (Layer 4) с состоянием сеанса (Layer 5). Так он определяет, относится ли пакет к уже разрешённому соединению.",
     "id": "ns-138"
   },
   {
@@ -2077,7 +2079,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Stateful firewall сопоставляет пакет с контекстом соединения и может вести журнал сеансов. Stateless filter принимает решение по одному пакету. Подробность журналирования зависит и от настроек.",
+    "ru": "**Stateful firewall** учитывает состояние соединения, поэтому может отклонять пакеты, которые не соответствуют сеансу, и записывать в журнал сведения о всём соединении. **Packet filtering firewall** проверяет пакеты по отдельности. Подробность журналов зависит от настроек.",
     "id": "ns-145"
   },
   {
@@ -2099,7 +2101,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Спорный ключ — источник выбирает TCP и HTTP. TCP хранит состояние соединения, HTTP обычно работает поверх него. Stateful firewall также может вести временные записи UDP по адресам, портам и таймерам. HTTP сам по себе stateless.",
+    "ru": "В ключе указаны **TCP** и **HTTP**. Firewall отслеживает состояние TCP-соединения, по которому может идти HTTP-трафик. Выбор спорный. Сам HTTP не хранит состояние между запросами, а для UDP firewall тоже может вести временные записи.",
     "id": "ns-45"
   },
   {
@@ -2119,7 +2121,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Обычная stateful-проверка знает адреса, порты, направление и состояние TCP. Для понимания содержимого HTTP нужен анализ прикладного уровня, например proxy.",
+    "ru": "Обычный **stateful firewall** отслеживает IP-адреса, порты и состояние соединения. Чтобы проверить содержимое HTTP-запроса, firewall должен дополнительно анализировать данные прикладного уровня.",
     "id": "ns-84"
   },
   {
@@ -2139,7 +2141,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Proxy завершает клиентское соединение и открывает собственное к серверу. Обычный stateful firewall пропускает пакеты между сторонами, отслеживая состояние сеанса.",
+    "ru": "**Proxy firewall** принимает соединение от клиента и сам устанавливает второе соединение с сервером. **Stateful firewall** отслеживает состояние соединения между клиентом и сервером, а **stateless firewall** проверяет каждый пакет отдельно.",
     "id": "ns-66"
   },
   {
@@ -2161,7 +2163,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Inspection",
-    "ru": "Proxy управляет отдельными сеансами (Layer 5) и понимает команды приложения (Layer 7). Фильтр по IP и портам ограничен главным образом уровнями 3 и 4.",
+    "ru": "**Proxy firewall** создаёт отдельные сеансы с клиентом и сервером (**Layer 5**) и анализирует команды прикладного протокола (**Layer 7**). IP-адреса и порты относятся к Layer 3 и Layer 4 соответственно.",
     "id": "ns-114"
   },
   {
@@ -2183,7 +2185,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Zone-Based Policy Firewall (ZPF) описывает потоки между зонами через классы и политики. Класс можно задать по протоколу без ACL. Направленная пара зон упрощает чтение правил.",
+    "ru": "В **ZPF** администратор может определить класс трафика по протоколу без ACL. Пара зон явно показывает, откуда и куда идёт трафик, а политика задаёт действия для каждого класса.",
     "id": "ns-42"
   },
   {
@@ -2204,7 +2206,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Self zone представляет сам маршрутизатор. В неё попадают пакеты, адресованные устройству, а из неё выходят локально созданные. Транзит проходит между интерфейсными зонами.",
+    "ru": "**Self zone** представляет сам маршрутизатор. В неё поступают пакеты, адресованные маршрутизатору, а из неё выходят пакеты, которые он создаёт сам. Транзитный трафик проходит между зонами интерфейсов.",
     "id": "ns-41"
   },
   {
@@ -2224,7 +2226,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Class-map определяет, какие пакеты относятся к классу. Policy-map назначает действия, service-policy применяет набор правил. Запомните порядок «что, как, где».",
+    "ru": "**Class-map** определяет, какие пакеты входят в класс. **Policy-map** задаёт действие для этого класса, а **service-policy** применяет политику к интерфейсу или паре зон.",
     "id": "ns-130"
   },
   {
@@ -2259,7 +2261,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Сначала нужны зоны и классы трафика. Затем policy-map задаёт действия для классов, service-policy связывает их с парой зон. Интерфейсы добавляют последними, чтобы не прервать трафик до настройки правил.",
+    "ru": "Сначала администратор создаёт **zones** и определяет **traffic classes**. Затем задаёт действия для классов в policy-map и применяет политику к паре зон. Интерфейсы добавляет в зоны последними, чтобы трафик сразу проходил по готовым правилам.",
     "id": "ns-43"
   },
   {
@@ -2279,7 +2281,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Pass пересылает подходящие пакеты без отслеживания состояния. Для обратного направления потребуется отдельное разрешение. Inspect создаёт запись состояния и допускает связанный ответ.",
+    "ru": "Действие **pass** пропускает пакеты из исходной зоны в целевую без отслеживания соединения. Для ответа сервера клиенту нужно отдельное правило. При **inspect** firewall запоминает соединение и пропускает связанные с ним ответы автоматически.",
     "id": "ns-103"
   },
   {
@@ -2303,7 +2305,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Firewalls & zones",
     "u": "Zone policies",
-    "ru": "Читайте направление zone-pair от source к destination. Здесь поток идёт от G0/0 к S0/0/0. Inspect отслеживает сеансы и разрешает ответы. Pass потребовал бы отдельной политики. В исходных вариантах есть повтор фрагмента текста.",
+    "ru": "Firewall разрешает HTTP, HTTPS и FTP от **G0/0 к S0/0/0**. Действие **inspect** отслеживает эти соединения, поэтому от S0/0/0 к G0/0 firewall автоматически пропускает только ответы на них. В исходных вариантах часть текста повторяется.",
     "id": "ns-116"
   },
   {
@@ -2323,7 +2325,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Modes & privileges",
-    "ru": "В режиме конфигурации ASA понимает show напрямую. В IOS перед EXEC-командой нужен префикс do. Tab дополняет ввод, а ? вызывает справку в обеих средах.",
+    "ru": "В режиме конфигурации **ASA** выполняет show напрямую. В **IOS** перед show нужно добавить do. В обеих системах Tab дополняет команду, а ? открывает справку.",
     "id": "ns-2"
   },
   {
@@ -2347,7 +2349,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Modes & privileges",
-    "ru": "Transparent ASA пересылает кадры как мост, поэтому не появляется отдельным IP-переходом. Отсюда выражение bump in the wire. Уточнение к ключу — ограничения VPN, QoS и DHCP зависят от версии и режима, полная невидимость не гарантируется.",
+    "ru": "В **transparent mode** ASA работает как мост. Устройства по обе стороны видят одну IP-сеть, а в маршруте нет отдельного IP-перехода через ASA. Отсюда название **bump in the wire**. Ключ упрощает ограничения этого режима. Поддержка VPN, QoS и DHCP зависит от версии ASA.",
     "id": "ns-6"
   },
   {
@@ -2369,7 +2371,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Modes & privileges",
-    "ru": "По умолчанию ASA разрешает новые соединения с более высокого security level на более низкий. У LAN и DMZ уровень выше, чем у outside. Обратные новые соединения требуют разрешения.",
+    "ru": "У LAN и DMZ уровень доверия **security level** выше, чем у outside. Поэтому ASA по умолчанию разрешает устройствам из обеих сетей подключаться к интернету. Для новых подключений из интернета в LAN или DMZ нужны отдельные правила.",
     "id": "ns-104"
   },
   {
@@ -2389,7 +2391,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Modes & privileges",
-    "ru": "По умолчанию ASA блокирует новые соединения с менее доверенной стороны. Разрешающая запись Access Control List (ACL) создаёт исключение. NAT меняет адреса и сам по себе прав не даёт.",
+    "ru": "Чтобы разрешить новое соединение из менее доверенной зоны в более доверенную, администратор добавляет правило permit в **ACL**. NAT меняет адреса, а протоколы маршрутизации выбирают путь к сети.",
     "id": "ns-7"
   },
   {
@@ -2417,7 +2419,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Cisco ASA",
     "u": "Modes & privileges",
-    "ru": "Advanced Inspection and Prevention (AIP) добавляет функции IPS. Content Security and Control (CSC) проверяет содержимое на вредоносные программы. AIP-SSM — конкретный модуль с сигнатурами известных угроз.",
+    "ru": "**Advanced Inspection and Prevention (AIP)** добавляет функции IPS для обнаружения и блокировки угроз.\n- **Content Security and Control (CSC)** проверяет содержимое трафика на вредоносные программы.\n- **AIP-SSM** — модуль ASA, который распознаёт известные угрозы по сигнатурам.",
     "id": "ns-149"
   },
   {
@@ -2437,7 +2439,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Access lists",
-    "ru": "В IPv4 ACL IOS wildcard отмечает единицами игнорируемые биты. ASA использует обычную сетевую маску. Для /24 это соответственно 0.0.0.255 и 255.255.255.0.",
+    "ru": "В IPv4 ACL на **Cisco IOS** wildcard mask отмечает единицами биты адреса, которые можно игнорировать. **ASA** использует обычную маску сети. Для сети /24 в IOS указывают 0.0.0.255, а на ASA — 255.255.255.0.",
     "id": "ns-106"
   },
   {
@@ -2471,7 +2473,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Cisco ASA",
     "u": "Access lists",
-    "ru": "У ASA extended ACL проверяет оба адреса, протокол и порты, standard в данном задании задаёт адрес назначения. EtherType относится к кадрам прозрачного моста, webtype — к ресурсам clientless SSL VPN. Описание фильтра IPv6 здесь лишнее.",
+    "ru": "**Extended access lists** проверяют адреса отправителя и получателя, протокол и порты.\n- **Standard access lists** на ASA в этом примере задают адрес назначения.\n- **Webtype access lists** ограничивают доступ к ресурсам через clientless SSL VPN.\n- **EtherType access lists** фильтруют кадры по типу протокола в transparent mode. Для описания IPv6 здесь подходит **No match**.",
     "id": "ns-1"
   },
   {
@@ -2491,7 +2493,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Access lists",
-    "ru": "Webtype ACL ограничивает ресурсы, доступные через портал clientless SSL VPN. EtherType выбирает тип кадра, extended ACL фильтрует сетевые адреса, протоколы и порты.",
+    "ru": "**Webtype ACL** определяет, какие веб-ресурсы пользователь может открыть через портал clientless SSL VPN. ASA проверяет запрос пользователя к конкретному ресурсу.",
     "id": "ns-136"
   },
   {
@@ -2515,7 +2517,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Objects & services",
-    "ru": "В одном network object ASA хранится одно определение адреса. Каждая следующая строка host или range заменяет прежнюю. Последним указан диапазон от .10 до .20.",
+    "ru": "В одном **network object** ASA хранит одно определение адреса. Каждая новая строка host или range заменяет предыдущую, поэтому остаётся только последний диапазон **192.168.1.10–192.168.1.20**.",
     "id": "ns-67"
   },
   {
@@ -2541,7 +2543,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Objects & services",
-    "ru": "Уточнение к ключу — dhcpd address задаёт пул, dhcpd enable inside включает сервер. dhcpd auto-config outside заимствует параметры внешнего интерфейса для клиентов. Сам клиент на outside обычно включается командой ip address dhcp.",
+    "ru": "В ключе неточно описаны две команды ASA.\n- **dhcpd address** задаёт диапазон адресов для клиентов.\n- **dhcpd enable inside** включает DHCP-сервер на inside.\n- **dhcpd auto-config outside** передаёт клиентам параметры, полученные через outside. Сам DHCP-клиент на outside включается командой **ip address dhcp**.",
     "id": "ns-68"
   },
   {
@@ -2563,7 +2565,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cisco ASA",
     "u": "Objects & services",
-    "ru": "Пара (inside,outside) указывает трансляцию внутреннего адреса при выходе наружу. Dynamic описывает способ назначения адреса. Outside NAT менял бы представление внешнего узла.",
+    "ru": "В записи **(inside,outside)** ASA преобразует адрес внутреннего узла при выходе во внешнюю сеть. Это **inside NAT**. Параметр dynamic указывает, что ASA назначает адрес из пула по мере необходимости.",
     "id": "ns-118"
   },
   {
@@ -2587,7 +2589,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "Logs & time",
-    "ru": "Syslog собирает события, фильтрует их по важности и направляет в буфер, консоль или на сервер. Синхронизацию часов обеспечивает NTP, опрос переменных — SNMP.",
+    "ru": "**Syslog** собирает сообщения о событиях, различает их по уровню важности и отправляет в выбранное место — на консоль, в буфер или на сервер.",
     "id": "ns-98"
   },
   {
@@ -2611,7 +2613,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "Logs & time",
-    "ru": "В %LINEPROTO-5 цифра обозначает severity 5 (notification). Дата и время в начале указывают на включённые timestamps. По одному сообщению нельзя определить число переключений или неисправность порта.",
+    "ru": "В **%LINEPROTO-5** цифра 5 означает уровень notification. Дата и время в начале сообщения показывают, что включены timestamps. По одной записи нельзя установить причину изменения состояния порта.",
     "id": "ns-20"
   },
   {
@@ -2633,7 +2635,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "Logs & time",
-    "ru": "В show ntp status stratum относится к самому Router03. Он синхронизирован и может раздавать время дальше. Offset 7,0883 указан в миллисекундах, адрес reference принадлежит источнику времени.",
+    "ru": "В выводе **show ntp status** значение stratum 2 относится к Router03. Он уже синхронизирован с источником времени и может сам предоставлять время другим устройствам. Offset указан в миллисекундах.",
     "id": "ns-19"
   },
   {
@@ -2655,7 +2657,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "SNMP",
-    "ru": "SNMPv3 в режиме authPriv подтверждает отправителя и шифрует содержимое. Community string прежних версий не даёт такой защиты. В режиме authNoPriv есть проверка подлинности без шифрования.",
+    "ru": "В режиме **authPriv** SNMPv3 проверяет подлинность отправителя (authentication) и шифрует содержимое сообщения (encryption). В режиме authNoPriv содержимое остаётся открытым.",
     "id": "ns-64"
   },
   {
@@ -2686,7 +2688,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Monitoring",
     "u": "SNMP",
-    "ru": "SET записывает значение, GET-NEXT переходит к следующему объекту, GET-BULK запрашивает сразу группу значений. RESPONSE возвращает результат запроса системе управления NMS.",
+    "ru": "**Set-request** меняет значение объекта на устройстве.\n- **Get-bulk-request** запрашивает сразу несколько значений.\n- **Get-next-request** запрашивает следующий объект в порядке обхода MIB.\n- **Get-response** возвращает результат запроса системе управления.",
     "id": "ns-147"
   },
   {
@@ -2708,7 +2710,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "Traffic mirroring",
-    "ru": "Switched Port Analyzer (SPAN) зеркалирует выбранный трафик на порт анализатора. Оригинальные кадры продолжают обычное движение. Для переноса копии через VLAN служит RSPAN.",
+    "ru": "**SPAN** отправляет копию трафика выбранного порта или VLAN на порт анализатора. Исходные кадры продолжают путь к получателям. Если анализатор подключён к другому коммутатору, копии можно передать через RSPAN.",
     "id": "ns-128"
   },
   {
@@ -2728,7 +2730,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Monitoring",
     "u": "Traffic mirroring",
-    "ru": "Remote Switched Port Analyzer (RSPAN) передаёт зеркальные кадры через выделенную VLAN между коммутаторами. Local SPAN работает на одном устройстве, TAP физически копирует сигнал.",
+    "ru": "**RSPAN** передаёт копии кадров через выделенную VLAN с одного коммутатора на другой. **TAP** копирует трафик непосредственно на линии, **IDS** обнаруживает угрозы, а **IPS** может блокировать пакеты.",
     "id": "ns-85"
   },
   {
@@ -2759,7 +2761,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Monitoring",
     "u": "Traffic mirroring",
-    "ru": "TAP физически дублирует сигнал, RSPAN переносит копию через VLAN. IDS наблюдает за копией, IPS обрабатывает сам поток и может отбросить пакет.",
+    "ru": "**TAP** физически копирует трафик сетевого канала.\n- **RSPAN** передаёт копию трафика через специальную VLAN на другой коммутатор.\n- **IDS** анализирует копию и сообщает об угрозе.\n- **IPS** проверяет трафик на пути к получателю и может блокировать пакеты.",
     "id": "ns-34"
   },
   {
@@ -2779,7 +2781,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Intrusion Detection System (IDS) анализирует копию и сообщает об угрозе. Intrusion Prevention System (IPS) стоит в пути трафика и может остановить пакет до доставки.",
+    "ru": "**IDS** анализирует копию трафика. Пока система обнаруживает угрозу и отправляет оповещение, исходный пакет может дойти до получателя. **IPS** проверяет сам пакет на пути к получателю и может его остановить.",
     "id": "ns-32"
   },
   {
@@ -2801,7 +2803,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Пассивный IDS получает копию. К моменту срабатывания исходный пакет уже может пройти, поэтому для блокировки нужно другое устройство или вмешательство оператора. Inline IPS может вмешаться непосредственно.",
+    "ru": "**IDS** получает копию пакета, пока исходный пакет продолжает путь к получателю. Чтобы заблокировать дальнейший трафик, IDS должна передать команду другому устройству, например firewall.",
     "id": "ns-91"
   },
   {
@@ -2823,7 +2825,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Host-based IPS видит события своего узла. Администратору приходится проверять совместимость с каждой ОС, а по локальным данным трудно восстановить полную картину сети.",
+    "ru": "**HIPS** устанавливают на отдельные устройства, поэтому администратор проверяет совместимость с каждой ОС. Один агент видит только события своего устройства, и по ним трудно восстановить происходящее во всей сети.",
     "id": "ns-73"
   },
   {
@@ -2847,7 +2849,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Type описывает структуру сигнатуры, trigger — условие срабатывания, action — реакцию. Например, найден заданный шаблон и создано оповещение. Длина шаблона не определяет реакцию.",
+    "ru": "**Type** определяет, как устроена сигнатура. **Trigger** задаёт условие её срабатывания, а **action** — действие системы при совпадении, например отправку оповещения.",
     "id": "ns-36"
   },
   {
@@ -2879,7 +2881,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Pattern ищет известный шаблон, anomaly измеряет отклонение от нормы, policy проверяет явно заданные администратором условия. Honeypot привлекает подозрительную активность на приманку. Здесь объединены две версии из источника.",
+    "ru": "**Pattern-based detection** ищет известные признаки угрозы в трафике.\n- **Anomaly-based detection** выявляет отклонения от обычного поведения.\n- **Policy-based detection** проверяет соблюдение правил администратора.\n- **Honey pot-based detection** отслеживает обращения к специально созданной системе-приманке.",
     "id": "ns-37"
   },
   {
@@ -2910,7 +2912,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "IDS & IPS",
     "u": "Detection",
-    "ru": "Positive означает наличие тревоги, negative — её отсутствие. True означает верное решение. Поэтому false positive — тревога на нормальный трафик, false negative — пропущенная атака.",
+    "ru": "**True positive** — система обнаружила атаку и подала сигнал.\n- **False positive** — система приняла обычный трафик за атаку.\n- **True negative** — система верно определила, что угрозы нет.\n- **False negative** — система пропустила атаку.",
     "id": "ns-152"
   },
   {
@@ -2930,7 +2932,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "В Security Onion Snort сопоставляет сетевой трафик с правилами и формирует alerts. Хранение полного захвата пакетов и визуализация событий относятся к другим компонентам.",
+    "ru": "В Security Onion **Snort** сравнивает сетевой трафик с правилами и создаёт оповещения при совпадении. Просмотр записанных пакетов и объединение журналов выполняют другие компоненты.",
     "id": "ns-72"
   },
   {
@@ -2952,7 +2954,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "После стрелки в заголовке Snort идут сеть назначения и её порт. Здесь это $EXTERNAL_NET и $HTTP_PORTS. Any до стрелки относится к порту источника, tcp задаёт протокол.",
+    "ru": "В заголовке правила Snort после стрелки указаны сеть назначения **$EXTERNAL_NET** и порты назначения **$HTTP_PORTS**. Слово any перед стрелкой относится к порту отправителя, а tcp обозначает протокол.",
     "id": "ns-146"
   },
   {
@@ -2972,7 +2974,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "В inline-режиме Snort действие drop блокирует пакет и записывает событие. Alert лишь уведомляет, sdrop отбрасывает без обычной записи, reject дополнительно отвечает отправителю.",
+    "ru": "В режиме inline действие **drop** блокирует пакет и записывает событие.\n- **Sdrop** блокирует пакет без записи.\n- **Alert** создаёт оповещение и пропускает пакет.\n- **Log** записывает пакет без блокировки.",
     "id": "ns-86"
   },
   {
@@ -2996,7 +2998,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "Профиль connectivity отдаёт приоритет доступности, security — строгому обнаружению, balanced сочетает обе цели. Это профили набора сигнатур Snort на ISR, а не отдельные действия правила.",
+    "ru": "Профиль Snort **connectivity** отдаёт приоритет доступности сервисов, **security** — выявлению угроз, а **balanced** сочетает обе цели. Drop и reject указывают, что делать с пакетом при срабатывании правила.",
     "id": "ns-35"
   },
   {
@@ -3016,7 +3018,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "Community и Subscriber содержат правила обнаружения угроз. Различаются состав, условия доступа и сроки поступления обновлений. Наличие защиты само по себе не говорит о типе подписки.",
+    "ru": "Наборы правил Snort **Community** и **Subscriber** помогают обнаруживать угрозы. Они различаются составом правил, условиями доступа и сроками получения обновлений.",
     "id": "ns-111"
   },
   {
@@ -3036,7 +3038,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "IDS & IPS",
     "u": "Snort",
-    "ru": "После установки виртуального образа Snort нужны VirtualPortGroup — логические интерфейсы связи маршрутизатора с виртуальным сервисом. Без этого пути пакеты не попадут на проверку.",
+    "ru": "После установки образа Snort администратор настраивает **Virtual Port Groups**. Через эти виртуальные интерфейсы маршрутизатор передаёт пакеты сервису Snort для проверки и получает их обратно.",
     "id": "ns-112"
   },
   {
@@ -3056,7 +3058,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Principles",
-    "ru": "Шифр Цезаря заменяет каждую букву буквой на одинаковом расстоянии по алфавиту с переходом через его конец. Позиции букв в сообщении сохраняются.",
+    "ru": "В **Caesar cipher** каждую букву заменяют буквой на одинаковое число позиций дальше по алфавиту. После последней буквы отсчёт продолжается с первой. Порядок букв в сообщении сохраняется.",
     "id": "ns-51"
   },
   {
@@ -3076,7 +3078,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Principles",
-    "ru": "Cryptanalysis изучает возможность прочитать защищённое сообщение без заранее выданного секрета. Штатное расшифрование получателем предполагает доступ к ключу.",
+    "ru": "**Cryptanalysis** изучает стойкость шифров. Вопрос касается возможности прочитать сообщение без доступа к секретному ключу. При обычном расшифровании получатель уже располагает нужным ключом.",
     "id": "ns-89"
   },
   {
@@ -3096,7 +3098,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Principles",
-    "ru": "Современный алгоритм рассчитан на публичное описание. Право расшифровать сообщение определяется знанием ключа. Поэтому ключи хранят отдельно и ограничивают доступ к ним.",
+    "ru": "**Secrecy of the keys** означает, что доступ к секретным ключам имеют только уполномоченные участники. Описание алгоритма при этом может быть общедоступным.",
     "id": "ns-52"
   },
   {
@@ -3116,7 +3118,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Principles",
-    "ru": "При равномерном выборе длинного случайного ключа пространство возможных значений велико. Для защиты важны как длина ключа, так и качество его генерации. Секретность алгоритма этого не заменяет.",
+    "ru": "**Keyspace** — множество возможных ключей. Длинный случайный ключ даёт достаточно много возможных значений, чтобы полный перебор был практически невыполним.",
     "id": "ns-50"
   },
   {
@@ -3138,7 +3140,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Keys & ciphers",
-    "ru": "Симметричный шифр использует общий секрет и быстро обрабатывает VPN-трафик. Уточнение к ключу — pre-shared key обозначает заранее переданный секрет. Ключи трафика также могут создаваться в ходе сеанса.",
+    "ru": "**Symmetric algorithms** быстро шифруют VPN-трафик с помощью общего секретного ключа. В ключе ответа есть упрощение. **Pre-shared key** — секрет, которым стороны обменялись заранее. Ключ для шифрования трафика они могут согласовать уже при подключении.",
     "id": "ns-69"
   },
   {
@@ -3158,7 +3160,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Keys & ciphers",
-    "ru": "Обе стороны используют один общий секрет для шифрования и расшифрования. В асимметричной схеме используется связанная пара открытого и закрытого ключей.",
+    "ru": "Отправитель и получатель используют один **symmetric key** для шифрования и расшифрования. При **asymmetric encryption** для этих операций нужны два связанных ключа — открытый и закрытый.",
     "id": "ns-58"
   },
   {
@@ -3180,7 +3182,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Keys & ciphers",
-    "ru": "AES и 3DES — симметричные блочные шифры, подходящие по типу задачи для больших объёмов данных. Для новых систем из этой пары выбирают AES. Хеш не позволяет восстановить документ.",
+    "ru": "**AES** и **3DES** шифруют данные симметричным ключом и позволяют получателю восстановить документ. MD5 и SHA-1 вычисляют хеш, а HMAC проверяет подлинность и целостность. Для новых систем из этих двух шифров выбирают AES.",
     "id": "ns-57"
   },
   {
@@ -3202,7 +3204,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Keys & ciphers",
-    "ru": "Уточнение к ключу — источник описывает два направления применения пары ключей в упрощённой модели RSA. Для конфиденциальности шифруют открытым ключом получателя. Подпись создают закрытым ключом и проверяют открытым. Подпись и шифрование — разные операции.",
+    "ru": "Ключ упрощает различие между шифрованием и цифровой подписью. Отправитель шифрует сообщение **открытым ключом получателя**, а получатель расшифровывает его своим закрытым ключом. Подпись отправитель создаёт **своим закрытым ключом**, а получатель проверяет открытым ключом отправителя.",
     "id": "ns-134"
   },
   {
@@ -3222,7 +3224,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Integrity",
-    "ru": "MD5 вычисляет дайджест для сравнения с эталоном. Уточнение к ключу — для современной защиты от намеренной подмены MD5 устарел. Нужен доверенный эталон или защищённая проверка, например HMAC.",
+    "ru": "**MD5** вычисляет хеш файла. Если он отличается от доверенного исходного значения, файл изменился. Из предложенных вариантов это единственная хеш-функция, но для защиты от намеренной подмены MD5 устарел.",
     "id": "ns-56"
   },
   {
@@ -3242,7 +3244,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Cryptography",
     "u": "Integrity",
-    "ru": "Hash-based Message Authentication Code (HMAC) использует общий секрет вместе с сообщением. Получатель повторяет вычисление и сравнивает код. Обычный хеш без секрета может пересчитать любой.",
+    "ru": "Отправитель вычисляет **HMAC** по сообщению и общему секретному ключу. Получатель повторяет вычисление со своим экземпляром ключа и сравнивает результаты. Обычный хеш может вычислить любой, у кого есть сообщение.",
     "id": "ns-135"
   },
   {
@@ -3266,7 +3268,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Digital trust",
     "u": "Signatures",
-    "ru": "Цифровая подпись связывает сообщение с владельцем ключа и выявляет изменения. Это поддерживает authenticity, integrity и nonrepudiation. Подписанный текст может быть открытым.",
+    "ru": "Цифровая подпись позволяет проверить отправителя (**authenticity**) и обнаружить изменения сообщения (**integrity**). Она также служит доказательством авторства (**nonrepudiation**). Сам текст может оставаться открытым.",
     "id": "ns-100"
   },
   {
@@ -3288,7 +3290,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Digital trust",
     "u": "Signatures",
-    "ru": "Code signing позволяет проверить издателя и неизменность файла с момента подписания. Это не гарантирует отсутствие ошибок или вредоносных функций в исходной программе.",
+    "ru": "**Code signing** позволяет проверить, кто подписал программу и менялся ли файл после подписания. Даже действительная подпись не гарантирует, что исходная программа свободна от ошибок или вредоносного кода.",
     "id": "ns-132"
   },
   {
@@ -3308,7 +3310,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Digital trust",
     "u": "Certificates",
-    "ru": "Цифровой сертификат связывает личность с открытым ключом через подпись удостоверяющего центра. Public Key Infrastructure (PKI) позволяет участникам разных протоколов проверить эту связь.",
+    "ru": "**PKI certificates** связывают открытый ключ с его владельцем. Подпись удостоверяющего центра позволяет другим участникам проверить эту связь.",
     "id": "ns-26"
   },
   {
@@ -3328,7 +3330,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Digital trust",
     "u": "Certificates",
-    "ru": "X.509 определяет структуру сертификата, включая издателя, владельца, открытый ключ и срок действия. OCSP сообщает статус уже выпущенного сертификата.",
+    "ru": "**X.509** задаёт формат сертификата и его поля, включая владельца, издателя, открытый ключ и срок действия. SSL/TLS использует сертификаты при установке соединения, а LDAP позволяет обращаться к каталогу.",
     "id": "ns-28"
   },
   {
@@ -3350,7 +3352,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "Digital trust",
     "u": "Certificates",
-    "ru": "Certificate Revocation List (CRL) — опубликованный список отозванных сертификатов. Online Certificate Status Protocol (OCSP) запрашивает статус отдельного сертификата у ответчика.",
+    "ru": "**OCSP** запрашивает статус конкретного сертификата у сервера. **CRL** содержит список сертификатов, которые удостоверяющий центр отозвал до истечения срока действия.",
     "id": "ns-27"
   },
   {
@@ -3378,7 +3380,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "Digital trust",
     "u": "Certificates",
-    "ru": "Уточнение к ключу — в схеме сертификат сопоставлен с кодом, подпись с отправителем. На практике целостность кода проверяет подпись, сертификат связывает ключ с издателем, PKI организует выпуск и проверку сертификатов.",
+    "ru": "В ключе роли сертификата и подписи упрощены. **Digital certificates** связывают открытый ключ с издателем. **Digital signatures** позволяют проверить, что код подписал владелец соответствующего ключа и что код с тех пор не менялся. **PKI** обеспечивает выпуск и проверку сертификатов.",
     "id": "ns-127"
   },
   {
@@ -3400,7 +3402,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Tunnels",
-    "ru": "Site-to-site соединяет сети через шлюзы. Remote access подключает отдельного пользователя. Предприятие может управлять обоими вариантами, в отличие от услуг VPN, управляемых оператором.",
+    "ru": "Компания может сама управлять двумя типами VPN. **Site-to-site VPN** соединяет сети офисов через шлюзы, а **remote access VPN** подключает отдельного сотрудника к сети компании. Варианты MPLS VPN из списка обычно предоставляет оператор.",
     "id": "ns-143"
   },
   {
@@ -3421,7 +3423,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Tunnels",
-    "ru": "В классической схеме site-to-site шлюзы заранее настраивают для связи сетей. При remote access сеанс инициирует клиент. Уточнение к ключу — динамические схемы site-to-site тоже существуют.",
+    "ru": "В типичной **site-to-site VPN** администратор заранее настраивает шлюзы двух сетей. Сотрудникам не нужно запускать VPN-клиент на каждом устройстве. Слово must в ключе слишком категорично — существуют и динамические конфигурации site-to-site.",
     "id": "ns-107"
   },
   {
@@ -3442,7 +3444,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Tunnels",
-    "ru": "Шифрование скрывает содержимое данных в IPsec. Это confidentiality. За integrity отвечает проверка изменений, за authentication — подтверждение стороны или источника.",
+    "ru": "В IPsec шифрование скрывает содержимое пакета от посторонних и обеспечивает **confidentiality**. Проверка **integrity** выявляет изменения данных, а **authentication** подтверждает их источник.",
     "id": "ns-71"
   },
   {
@@ -3464,7 +3466,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Tunnels",
-    "ru": "Authentication Header (AH) проверяет подлинность и целостность с помощью кодов HMAC. В курсе приведены семейство SHA и устаревший MD5. AES и DES служат для шифрования.",
+    "ru": "**AH** проверяет целостность и подлинность пакетов. Для этого в вариантах подходят хеш-функции **SHA** и устаревшая **MD5**. AES шифрует данные, DH согласует общий секрет, RSA используют для операций с открытым и закрытым ключами.",
     "id": "ns-15"
   },
   {
@@ -3484,7 +3486,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "Internet Key Exchange (IKE) начинает согласование через UDP 500. При NAT Traversal возможен переход на UDP 4500. ESP переносит защищённые данные отдельно.",
+    "ru": "**IKE** использует UDP 500 для начального обмена параметрами защищённого соединения. При NAT Traversal участники могут перейти на UDP 4500.",
     "id": "ns-13"
   },
   {
@@ -3504,7 +3506,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "Permit в crypto ACL отмечает поток, который нужно защитить. Когда такой пакет появляется, начинается согласование. Deny в этом контексте исключает из туннеля, обычная фильтрация выполняется отдельно.",
+    "ru": "Правило **permit** в crypto ACL выбирает трафик для защиты через IPsec. Когда появляется подходящий пакет, шлюз начинает согласование туннеля. Правило deny исключает трафик из туннеля, но само по себе не блокирует пакет.",
     "id": "ns-81"
   },
   {
@@ -3524,7 +3526,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "В IKEv1 Phase 1 партнёры защищают управляющий канал. Phase 2 согласует параметры IPsec Security Association (SA) для полезного трафика.",
+    "ru": "В **IKEv1 Phase 2** участники согласуют политику IPsec для защиты пользовательского трафика. В **Phase 1** они проверяют подлинность друг друга и создают защищённый канал для переговоров.",
     "id": "ns-14"
   },
   {
@@ -3544,7 +3546,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "После IKEv1 Phase 1 уже существует защищённый канал ISAKMP. В Phase 2 согласуют IPsec SA для данных. Обнаружение интересующего трафика предшествует обеим фазам.",
+    "ru": "После **IKE Phase 1** участники уже проверили друг друга и создали защищённый канал ISAKMP. По этому каналу они согласуют **IPsec SA** для передачи данных.",
     "id": "ns-53"
   },
   {
@@ -3566,7 +3568,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "В политике строка encryption задаёт шифр AES (Advanced Encryption Standard). Hash отвечает за контроль целостности, group задаёт параметры обмена ключами, authentication определяет проверку партнёра.",
+    "ru": "В строке **encryption** указан AES. Параметр hash задаёт хеш-функцию, group — группу Diffie-Hellman, а authentication — способ проверки подлинности участника.",
     "id": "ns-54"
   },
   {
@@ -3588,7 +3590,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "IKE",
-    "ru": "В конфигурации IKE параметр group указывает группу Diffie–Hellman для согласования общего секрета. AES шифрует данные, а hash задаёт проверку целостности.",
+    "ru": "В политике IKE параметр **group** задаёт группу Diffie-Hellman. Она нужна участникам для согласования общего секрета. AES отвечает за шифрование, а SHA — за хеширование.",
     "id": "ns-133"
   },
   {
@@ -3610,7 +3612,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "В crypto isakmp key указывают общий секрет и адрес удалённого партнёра. Для R1 это .2, для R2 — .1. Команды username и ppp pap относятся к другим механизмам доступа.",
+    "ru": "В **crypto isakmp key** оба маршрутизатора указывают один общий секрет и адрес своего партнёра. R1 указывает адрес R2 с окончанием .2, а R2 — адрес R1 с окончанием .1.",
     "id": "ns-115"
   },
   {
@@ -3632,7 +3634,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "Pre-shared key (PSK) должен совпадать. R1 указывает внешний адрес R2 с окончанием .227, R2 — адрес R1 с .226. Собственный hostname не обозначает партнёра.",
+    "ru": "На обоих маршрутизаторах **pre-shared key** должен совпадать. В команде указывают внешний адрес партнёра, поэтому R1 использует адрес R2 с окончанием .227, а R2 — адрес R1 с окончанием .226.",
     "id": "ns-142"
   },
   {
@@ -3655,7 +3657,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     ],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "Transform-set MYSET задаёт защиту ESP для трафика IPsec. esp-aes 256 шифрует, esp-md5-hmac проверяет целостность и подлинность. MD5 — устаревший пример курса. Параметры IKE задаются отдельно.",
+    "ru": "**Transform-set MYSET** определяет, как ESP защищает данные в туннеле. В примере esp-aes 256 шифрует данные, а esp-md5-hmac проверяет их целостность и подлинность. MD5 устарел.",
     "id": "ns-55"
   },
   {
@@ -3679,7 +3681,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "Set peer указывает удалённый шлюз, match address ссылается на ACL защищаемого трафика. Для полной статической карты также нужен набор преобразований. Вопрос просит выбрать два элемента из предложенных.",
+    "ru": "В **crypto map** команда **set peer** указывает удалённый VPN-шлюз, а **match address** ссылается на ACL, которая выбирает трафик для туннеля. Параметры IKE Phase 1 задают отдельно.",
     "id": "ns-82"
   },
   {
@@ -3699,7 +3701,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "После описания политик IKE и IPsec карту применяют к выходному интерфейсу в сторону удалённого шлюза. Только после привязки трафик на пути к peer будет сопоставляться с картой.",
+    "ru": "Администратор привязывает **crypto map** к выходному интерфейсу, через который маршрутизатор отправляет пакеты удалённому VPN-шлюзу. После этого маршрутизатор сверяет исходящий трафик с правилами карты.",
     "id": "ns-119"
   },
   {
@@ -3721,7 +3723,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
     "pre": [],
     "t": "VPN & IPsec",
     "u": "Configuration",
-    "ru": "В show crypto map список использующих карту интерфейсов пуст. Параметры peer и transform-set уже описаны, но для обработки пакетов карту нужно привязать к выходному интерфейсу.",
+    "ru": "В выводе **show crypto map** список интерфейсов пуст. Шлюз и transform-set уже указаны, но маршрутизатор начнёт применять карту к трафику только после её привязки к выходному интерфейсу.",
     "id": "ns-96"
   }
 ];</script>
@@ -4189,8 +4191,10 @@ function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class
 function feedback(q,r){
  if(!r.status&&!s.done)return '';
  const label=reactions.savedLine(s,progress,q.id,r)??'Skipped';
- let reason=esc(q.ru).replace(/\b[A-Z][A-Z0-9-]{1,}\b/g,'<strong>$&</strong>');
- return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}<p lang="ru">${reason}</p>
+ const [intro,...items]=q.ru.split('\n- ');
+ const format=text=>esc(text).replace(/\*\*([^*]+)\*\*|\b([A-Z][A-Z0-9-]{1,})\b/g,(_,name,abbr)=>`<strong>${name||abbr}</strong>`);
+ const reason=`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
+ return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}${reason}
  ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>try{if(JSON.parse(localStorage.getItem("no-clue.study")||"{}").dark===true)document.documentElement.classList.add("dark")}catch{}</script><script>try{const ua=navigator.userAgent,handlers=window.webkit?.messageHandlers;if(/iPhone|iPad|iPod/.test(ua)&&(/Telegram/i.test(ua)||window.TelegramWebviewProxy||(handlers?.contentInterface&&handlers?.performAction)))document.documentElement.classList.add("telegram-ios")}catch{}</script><style>html{background:#fff;color-scheme:light}html.dark{background:#101014;color-scheme:dark}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css?v=action-size"></head>
+<link rel="stylesheet" href="style.css?v=explanations"></head>
 <body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
 </button></header>
@@ -9,12 +9,12 @@
 <main id="app"></main><footer>NO CLUE © 2026</footer>
 <dialog id="menu"></dialog><dialog id="grid"></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><form method="dialog"><h2 id="reset-title">Start over?</h2><p id="reset-description">All attempts, exam results, bookmarks and saved progress for this subject will be deleted. This cannot be undone.</p><div class="reset-dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn hot" value="reset">Reset progress</button></div></form></dialog>
-<script src="data/networks.js"></script>
+<script src="data/networks.js?v=explanations"></script>
 <script src="data/subjects.js?v=mesh"></script>
 <script src="js/store.js?v=reset-dialog"></script>
-<script src="js/reactions.js?v=old-answers"></script>
+<script src="js/reactions.js?v=explanations"></script>
 <script src="js/session.js?v=streaks"></script>
 <script src="js/pages.js?v=streaks"></script>
-<script src="js/study.js?v=old-answers"></script>
+<script src="js/study.js?v=explanations"></script>
 <script src="js/navigation.js"></script>
 <script src="js/app.js?v=telegram-header"></script></body></html>

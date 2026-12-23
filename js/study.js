@@ -53,8 +53,10 @@ function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class
 function feedback(q,r){
  if(!r.status&&!s.done)return '';
  const label=reactions.savedLine(s,progress,q.id,r)??'Skipped';
- let reason=esc(q.ru).replace(/\b[A-Z][A-Z0-9-]{1,}\b/g,'<strong>$&</strong>');
- return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}<p lang="ru">${reason}</p>
+ const [intro,...items]=q.ru.split('\n- ');
+ const format=text=>esc(text).replace(/\*\*([^*]+)\*\*|\b([A-Z][A-Z0-9-]{1,})\b/g,(_,name,abbr)=>`<strong>${name||abbr}</strong>`);
+ const reason=`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
+ return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}${reason}
  ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){
