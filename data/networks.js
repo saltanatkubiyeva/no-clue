@@ -899,7 +899,7 @@ const networks = [
       "Create a superview using the parser view view-name command.",
       "Associate the view with the root view.",
       "Assign users who can use the view.",
-      "Create a view using the parser viewcommand.",
+      "Create a view using the parser view command.",
       "Assign a secret password to the view.",
       "Assign commands to the view."
     ],
