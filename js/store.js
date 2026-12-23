@@ -55,7 +55,15 @@ function record(id,r){
  if(r.status==='Revealed')h.revealedIn=s.uid;
 }
 function theme(){db.dark=!db.dark;render(true)}
-function resetAll(){
- if(!confirm('Delete all attempts, progress, exam results and bookmarks for '+subject.name+'? This cannot be undone.'))return;
- delete db.subjects[subject.id];useSubject(subject.id);go('home');
+function resetAll(stayOnSubject=false){
+ const dlg=document.getElementById('reset-dialog'),id=subject.id;
+ if(dlg.open)return;
+ dlg.returnValue='';
+
+ dlg.onclose=()=>{
+  if(dlg.returnValue!=='reset'||subject.id!==id)return;
+  if(menu.open)menu.close();
+  delete db.subjects[id];useSubject(id);go(stayOnSubject?'hub':'home');
+ };
+ dlg.showModal();
 }

@@ -39,6 +39,7 @@ function hub(){
  const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Bookmarks','stars',stars()]];
  return `<section class="hub"><h2>${esc(subject.name)}</h2>
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
+ <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
  <div class="bar label">Study modes</div>
  ${button(`${continuing?'Continue studying':'Start studying'}<small>${continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
  ${row('Practice by Topic',"go('topics')")}

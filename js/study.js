@@ -82,7 +82,7 @@ function quiz(){
  <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  ${choices(q,r,locked)}
- ${q.a.length>1?`<div class="tools"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
+ ${q.a.length>1?`<div class="tools${!exam()&&!locked?' check-dock':''}"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
  ${feedback(q,r)}
  <div class="flex actions">${s.done?'':button('↺ Reset Question','resetOne()','',!r.status&&!selected)}
  ${!exam()&&!locked?button('Show Answer <span class="diagonal" aria-hidden="true"></span>','check(true)',''):''}

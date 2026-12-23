@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
+<html lang="en"><head><meta charset="utf-8"><script>try{if(JSON.parse(localStorage.getItem("no-clue.study")||"{}").dark===true)document.documentElement.classList.add("dark")}catch{}</script><style>html{background:#fff;color-scheme:light}html.dark{background:#101014;color-scheme:dark}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTTcuNSAxMC41QzcuNSA1LjggMTEuMSAzIDE2IDNjNS4xIDAgOC41IDMgOC41IDcuMiAwIDMuOS0yLjYgNS45LTUuNSA3LjgtMi4yIDEuNS0zIDIuOC0zIDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMDA4YyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZmlsbD0iI2ZmMDA4YyIgZD0iTTEzLjc1IDI2aDQuNXY0LjVoLTQuNXoiLz48L3N2Zz4=">
 <style>/*Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -340,6 +340,13 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
  .tile:disabled:hover img{transform:rotate(22deg)}
  @keyframes cube-drift{from{translate:0 -2%;rotate:-3deg}to{translate:0 3%;rotate:3deg}}
 }
+
+/* Keep the answer check within reach on multi-answer practice questions. */
+.quiz .check-dock{position:sticky;bottom:0;z-index:8;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;background:var(--paper);border-top:1px solid var(--line);padding:10px 0 max(10px,env(safe-area-inset-bottom));margin:16px 0}.quiz .check-dock small{font-variant-numeric:tabular-nums}.quiz .check-dock .btn{white-space:nowrap}
+
+.subject-reset{display:flex;justify-content:flex-end;margin:-6px 0 8px}.reset-progress{font:12px/1.5 Geist,Inter,sans-serif;color:var(--hint);border:0;background:transparent;padding:8px 0 8px 12px}.reset-progress span{font-size:15px;margin-left:4px}.reset-progress:hover{color:var(--pink)}
+
+#reset-dialog{text-align:center;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}#reset-dialog h2{font-size:30px;margin:0 0 10px;line-height:1.1}#reset-dialog p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}#reset-dialog p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){#reset-dialog{padding:20px}}
 </style></head>
 <body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
@@ -347,6 +354,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 <div id="warning" hidden>Storage unavailable. Changes may be lost when you close this tab.</div>
 <main id="app"></main><footer>NO CLUE © 2026</footer>
 <dialog id="menu"></dialog><dialog id="grid"></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><form method="dialog"><h2 id="reset-title">Start over?</h2><p id="reset-description">All attempts, exam results, bookmarks and saved progress for this subject will be deleted. This cannot be undone.</p><div class="reset-dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn hot" value="reset">Reset progress</button></div></form></dialog>
 <script>const networks = [
   {
     "n": 70,
@@ -3766,9 +3774,17 @@ function record(id,r){
  if(r.status==='Revealed')h.revealedIn=s.uid;
 }
 function theme(){db.dark=!db.dark;render(true)}
-function resetAll(){
- if(!confirm('Delete all attempts, progress, exam results and bookmarks for '+subject.name+'? This cannot be undone.'))return;
- delete db.subjects[subject.id];useSubject(subject.id);go('home');
+function resetAll(stayOnSubject=false){
+ const dlg=document.getElementById('reset-dialog'),id=subject.id;
+ if(dlg.open)return;
+ dlg.returnValue='';
+
+ dlg.onclose=()=>{
+  if(dlg.returnValue!=='reset'||subject.id!==id)return;
+  if(menu.open)menu.close();
+  delete db.subjects[id];useSubject(id);go(stayOnSubject?'hub':'home');
+ };
+ dlg.showModal();
 }
 </script>
 <script>function shuffle(list){
@@ -3896,6 +3912,7 @@ function hub(){
  const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Bookmarks','stars',stars()]];
  return `<section class="hub"><h2>${esc(subject.name)}</h2>
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
+ <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
  <div class="bar label">Study modes</div>
  ${button(`${continuing?'Continue studying':'Start studying'}<small>${continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
  ${row('Practice by Topic',"go('topics')")}
@@ -4080,7 +4097,7 @@ function quiz(){
  <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  ${choices(q,r,locked)}
- ${q.a.length>1?`<div class="tools"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
+ ${q.a.length>1?`<div class="tools${!exam()&&!locked?' check-dock':''}"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
  ${feedback(q,r)}
  <div class="flex actions">${s.done?'':button('↺ Reset Question','resetOne()','',!r.status&&!selected)}
  ${!exam()&&!locked?button('Show Answer <span class="diagonal" aria-hidden="true"></span>','check(true)',''):''}
