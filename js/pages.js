@@ -10,7 +10,7 @@ const track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></di
 function home(){
  return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><img alt="" src="assets/star.svg"></div>
  <div class="bar label">Subjects</div>
- <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><small>0${j+1}.</small><img alt="" src="${a.art}"><div>${a.title} ${a.questions.length?'<i><span class="diagonal" aria-hidden="true"></span></i>':''}</div>${a.questions.length?'':'<span class="coming-soon">Coming soon</span>'}</button>`).join('')}</div>
+ <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><span class="tile-meta">${a.questions.length?'':'<span class="coming-soon">Coming soon</span>'}<small>0${j+1}.</small></span><div>${a.title} ${a.questions.length?'<i><span class="diagonal" aria-hidden="true"></span></i>':''}</div></button>`).join('')}</div>
  ${s?row(s.done?'✓　View results':'→　Continue '+s.mode,`resume(progress.active)`,pad(position()+1)+' / '+s.list.length):''}
  ${row('↺　Mistake Archive',"go('archive')") +row('▤　Question Library',"go('library')")}`
 }
