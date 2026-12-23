@@ -106,9 +106,33 @@ function questionText(q){
  const options=order(q.id).map((j,i)=>String.fromCharCode(65+i)+'. '+q.o[j].replace(/\n/g,'\n   '));
  return [q.q,...q.pre,prompts,options.join('\n')].filter(Boolean).join('\n\n');
 }
+async function copyExhibit(img){
+ await img.decode();
+ const canvas=document.createElement('canvas');
+ canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ canvas.getContext('2d').drawImage(img,0,0);
+ return canvas;
+}
+function writeQuestion(q,text){
+ if(q.p||!q.im.length||!window.ClipboardItem||!navigator.clipboard?.write)
+  return navigator.clipboard.writeText(text);
+ const images=Promise.all([...document.querySelectorAll('.reading .exhibit')].map(copyExhibit));
+ const before=[q.q,...q.pre].filter(Boolean).join('\n\n');
+ const after=text.slice(before.length).trimStart();
+ const paragraph=v=>'<p>'+esc(v).replace(/\n/g,'<br>')+'</p>';
+ // Supply promises immediately so Safari retains the click's user activation.
+ return navigator.clipboard.write([new ClipboardItem({
+  'text/plain':new Blob([text],{type:'text/plain'}),
+  'text/html':images.then(items=>new Blob([paragraph(before),
+   ...items.map(c=>'<img src="'+c.toDataURL()+'" alt="Question diagram">'),
+   paragraph(after)],{type:'text/html'})),
+  'image/png':images.then(([c])=>new Promise((resolve,reject)=>
+   c.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG unavailable')),'image/png')))
+ })]);
+}
 async function copyQuestion(btn){
- const text=questionText(bank[current()]);
- try{await navigator.clipboard.writeText(text)}
+ const q=bank[current()],text=questionText(q);
+ try{await writeQuestion(q,text)}
  catch{
   const field=document.createElement('textarea');
   field.value=text;
