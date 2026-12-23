@@ -52,6 +52,7 @@ function grade(id,reveal=false){
  let q=bank[id],r=state(id);
  let ok=q.a.length===r.pick.length&&q.a.every((a,j)=>q.p?r.pick[j]===a:r.pick.includes(a));
  r.status=reveal?'Revealed':ok?(rec(id).revealedIn===s.uid?'Assisted':'Correct'):'Incorrect';
+ r.line=reactions.assign(s,progress,id,r);
  record(id,r)
 }
 function check(reveal=false){

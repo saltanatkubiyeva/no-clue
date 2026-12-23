@@ -52,9 +52,9 @@ function refreshMatchingSelection(q,r){
 function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class="exhibit" onclick="this.classList.toggle('zoom')" src="${src}" alt="Source exhibit ${q.n}.${j+1}">`).join('')}</div>`}
 function feedback(q,r){
  if(!r.status&&!s.done)return '';
- let label={Correct:"wait, you're actually cooking.",Incorrect:'well... moving on.',Revealed:'Answer revealed',Assisted:'Correct with help · Retry in a new session for mastery.'}[r.status]||'Skipped';
+ const label=r.line??({Correct:'Correct',Incorrect:'Incorrect',Revealed:'Answer revealed',Assisted:'Correct with help'}[r.status]||'Skipped');
  let reason=esc(q.ru).replace(/\b[A-Z][A-Z0-9-]{1,}\b/g,'<strong>$&</strong>');
- return `<section class="note" aria-live="polite"><b>${label}</b><p lang="ru">${reason}</p>
+ return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}<p lang="ru">${reason}</p>
  ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){

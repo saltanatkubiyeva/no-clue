@@ -132,7 +132,7 @@ function library(){
 function results(){
  const status=i=>state(i).status||'Unanswered',score=a=>a.filter(i=>status(i)==='Correct').length;
  let n=score(s.list),ts=topics().map(t=>[t,s.list.filter(i=>bank[i].t===t)]).filter(x=>x[1].length).sort((a,b)=>score(a[1])/a[1].length-score(b[1])/b[1].length);
- return `<section class="result"><div class="big pink">${pct(n,s.list.length)}</div><h2>${n===s.list.length?'comeback confirmed.':'comeback in progress.'}</h2>${s.mode} · ${s.list.length-n} to review</section>
+ return `<section class="result"><div class="big pink">${pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${s.mode} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
  <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+button('Restart all','start()')}</div>${reviews()}
  <h3>Weakest topics first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
