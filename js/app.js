@@ -2,7 +2,7 @@ let page='home';
 const pages={home,hub,topics:topicPage,library,archive:library,setup,quiz,results};
 function render(stay=false,fields=stay?readFields():{}){
  document.documentElement.classList.toggle('dark',db.dark);
- $('sun').textContent=db.dark?'☾':'✳';
+
  menu.innerHTML=`<div class="flex"><strong>no clue.</strong>${button('×','menu.close()','round push')}</div>
  ${row('Home',"go('home')")+row(subject.name,"go('hub')")+(s?row('Current session','resume(progress.active)'):'')+row('Question Library',"go('library')")+row('Mistake Archive',"go('archive')")+row('Exam Mode',"go('setup')")}
  ${settings()}<div class="tools">${button('Reset All Progress','resetAll()')}</div>`;

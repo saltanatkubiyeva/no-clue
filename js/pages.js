@@ -10,7 +10,7 @@ const track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></di
 function home(){
  return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><img alt="" src="assets/star.svg"></div>
  <div class="bar label">Subjects</div>
- <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><small>0${j+1}.</small><img alt="" src="${a.art}"><div>${a.title} <i>${a.questions.length?'↗':'◷'}</i></div></button>`).join('')}</div>
+ <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><small>0${j+1}.</small><img alt="" src="${a.art}"><div>${a.title} <i>${a.questions.length?'<span class="diagonal" aria-hidden="true"></span>':'◷'}</i></div></button>`).join('')}</div>
  ${s?row(s.done?'✓　View results':'→　Continue '+s.mode,`resume(progress.active)`,pad(position()+1)+' / '+s.list.length):''}
  ${row('↺　Mistake Archive',"go('archive')") +row('▤　Question Library',"go('library')")}`
 }
@@ -65,7 +65,7 @@ function topicPage(){
 function setup(){
  return `<h2>Exam Mode</h2><p>Answers are graded at the end.</p>
  <label>Questions <input id="size" required type="number" min="1" max="${ids.length}" value="${ids.length}"> / ${ids.length}</label>
- ${settings()}<div class="tools">${button('Start exam ↗','newExam()','btn hot')+nav('Back','hub')}</div>
+ ${settings()}<div class="tools">${button('Start exam <span class="diagonal" aria-hidden="true"></span>','newExam()','btn hot')+nav('Back','hub')}</div>
  ${progress.sessions.exam?row(progress.sessions.exam.done?'Exam results':'Continue exam',"resume('exam')"):''}`
 }
 let selectedTopic=-1;
@@ -101,7 +101,7 @@ function filterList(p){
   window.practiceSelection=()=>start(t||'Selection',a,'topic');
   html+=a.map(id=>{
    let q=bank[id],h=rec(id);
-   return button(`<small>${pad(ids.indexOf(id)+1)} · Source #${q.n} · ${esc(q.t)} · ${last(id)} ${h.star?'★':''}${page==='archive'?` · ${h.errors} errors · ${h.mastered?'Mastered':'Not mastered'}`:''}</small>${esc(q.q)}`,`openQuestion('${id}')`,'item')+(page==='archive'?button('Retry ↗',`start('Retry',['${id}'],'retry')`,'link'):'')
+   return button(`<small>${pad(ids.indexOf(id)+1)} · Source #${q.n} · ${esc(q.t)} · ${last(id)} ${h.star?'★':''}${page==='archive'?` · ${h.errors} errors · ${h.mastered?'Mastered':'Not mastered'}`:''}</small>${esc(q.q)}`,`openQuestion('${id}')`,'item')+(page==='archive'?button('Retry <span class="diagonal" aria-hidden="true"></span>',`start('Retry',['${id}'],'retry')`,'link'):'')
   }).join('')
  }
  $(p+'items').innerHTML=html

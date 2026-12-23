@@ -35,6 +35,14 @@ function feedback(q,r){
  ${q.e?`<details><summary>Original explanation</summary><p>${esc(q.e)}</p></details>`:''}
  ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
+function stepButtons(j,total){
+ const end=j+1===total;
+ const icon=path=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+ return `<div class="step-pair">
+ <button class="round" aria-label="Previous" onclick="moveByIndex(-1)" ${j?'':'disabled'}>${icon('M22 12H2m6-6-6 6 6 6')}</button>
+ <button class="round hot" aria-label="${end?'Finish':'Next'}" onclick="${end?'finish()':'moveByIndex(1)'}">${icon(end?'M4 12l5 5L20 6':'M2 12h20m-6-6 6 6-6 6')}</button>
+ </div>`
+}
 function quiz(){
  let id=current(),q=bank[id],r=state(id),j=position(),total=s.list.length,locked=r.status||s.done;
  let n=s.list.filter(i=>exam()?sessionStatus(i)==='Answered':!!state(i).status).length;
@@ -48,17 +56,16 @@ function quiz(){
  <article class="reading">
  <nav class="flex counter" aria-label="Questions"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small>
  <button class="grid-open push" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
- <button class="round" aria-label="Previous" onclick="moveByIndex(-1)" ${j?'':'disabled'}>←</button>
- <button class="round hot" aria-label="${j+1===total?'Finish':'Next'}" onclick="${j+1===total?'finish()':'moveByIndex(1)'}">${j+1===total?'✓':'→'}</button></nav>
+ ${stepButtons(j,total)}</nav>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  ${choices(q,r,locked)}
  ${q.a.length>1?`<div class="tools"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
  ${feedback(q,r)}
  <div class="flex actions">${s.done?'':button('↺ Reset Question','resetOne()','',!r.status&&!selected)}
- ${!exam()&&!locked?button('Show Answer ↗','check(true)',''):''}
+ ${!exam()&&!locked?button('Show Answer <span class="diagonal" aria-hidden="true"></span>','check(true)',''):''}
  <button aria-label="Bookmark" class="round pink push" onclick="bookmark()">${rec(id).star?'★':'☆'}</button>
  ${button(s.done?'Results':exam()?'Finish Exam':'Finish Session','finish()','finish-link')}
- ${j+1<total?button('Next →','moveByIndex(1)','btn hot'):''}</div>
+ ${stepButtons(j,total)}</div>
  <details class="session-info"><summary>Session details</summary>
  <small>${esc(s.mode)} · ${esc(q.u)} · Source #${q.n} · ${n} / ${total} ${exam()?'answered':'completed'}</small>
  ${exam()?'':summary(s.list,i=>state(i).status||'Unanswered')}

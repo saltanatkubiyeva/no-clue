@@ -9,7 +9,7 @@ const licenses=fs.readdirSync('assets').filter(f=>f.endsWith('.license')).map(f=
 validate(read('index.html'));
 const html=read('index.html')
 .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>'+licenses+inline(read(f.split("?")[0]))+'</style>')
-.replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>'+inline(read(f)).replace(/<\/script/gi,'<\\/script')+'</script>');
+.replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>'+inline(read(f.split("?")[0])).replace(/<\/script/gi,'<\\/script')+'</script>');
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/no-clue.html',html);
 console.log('Built dist/no-clue.html');
