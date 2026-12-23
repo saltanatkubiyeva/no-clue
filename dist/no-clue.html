@@ -3992,7 +3992,6 @@ function feedback(q,r){
  let label={Correct:"wait, you're actually cooking.",Incorrect:'well... moving on.',Revealed:'Answer revealed',Assisted:'Correct with help · Retry in a new session for mastery.'}[r.status]||'Skipped';
  let reason=esc(q.ru).replace(/\b[A-Z][A-Z0-9-]{1,}\b/g,'<strong>$&</strong>');
  return `<section class="note" aria-live="polite"><b>${label}</b><p lang="ru">${reason}</p>
- ${q.e?`<details><summary>Original explanation</summary><p>${esc(q.e)}</p></details>`:''}
  ${q.p?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){
