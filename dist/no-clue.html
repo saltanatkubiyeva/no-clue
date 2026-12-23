@@ -273,13 +273,13 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 .completion{font-variant-numeric:tabular-nums}
 .completion .track{width:clamp(76px,9vw,124px);margin:0}
 
-.reading{max-width:844px;margin:clamp(14px,3.6svh,48px) auto 0}
+.reading{width:100%;max-width:none;margin:clamp(14px,3.6svh,48px) auto 0}
 .quiz .counter{margin:0 0 clamp(16px,2.8svh,28px);gap:8px}
 .quiz .number{font-size:30px;line-height:1}
 .quiz .counter small{font-size:15px}
 .grid-open{display:grid;place-items:center;width:40px;height:40px;color:var(--hint);flex:none}
-.quiz .prompt{font-size:clamp(19px,2.25vw,22px);line-height:1.5;letter-spacing:-.018em;margin:0 0 clamp(22px,3.6svh,36px)}
-.quiz .answer{padding:clamp(11px,1.8svh,16px) 17px;margin:11px 0}
+.quiz .prompt{font-size:clamp(20px,2.4vw,24px);line-height:1.5;letter-spacing:-.018em;margin:0 0 clamp(22px,3.6svh,36px)}
+.quiz .answer{font-size:16px;padding:clamp(11px,1.8svh,16px) 17px;margin:11px 0}.quiz .answer select{font-size:inherit}
 .quiz .actions{border:0;justify-content:flex-start;gap:20px;color:var(--hint);padding:6px 0;margin-top:14px}
 .quiz .actions>.round{border:0}
 .step-pair{display:flex;gap:8px;color:var(--ink);flex:none}
@@ -299,7 +299,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
  .study-line{font-size:12px;padding:12px 0}
  .completion .track{display:none}
  .quiz .actions{gap:10px;flex-wrap:wrap}
- .quiz .answer{padding:12px;gap:10px}
+ .quiz .answer{font-size:15px;padding:12px;gap:10px}
  .quiz .actions .btn{padding:9px 12px}
  .reading{margin-top:12px}
  .quiz .number{font-size:26px}
@@ -3814,7 +3814,7 @@ function order(id){
 function pick(j,k){
  let id=current(),q=bank[id],r=state(id);
  if(s.done||r.status||j===undefined)return;
- if(q.p)r.pick[k]=j;
+ if(q.p){r.pick[k]=j;refreshMatchingSelection(q,r);return;}
  else if(q.a.length===1)r.pick=exam()&&r.pick.includes(j)?[]:[j];
  else r.pick=r.pick.includes(j)?r.pick.filter(v=>v!==j):[...r.pick,j];
  if(!exam()&&!q.p&&q.a.length===1)check();
@@ -4023,6 +4023,29 @@ function choices(q,r,locked){
   let symbol=cls==='yes'?'✓':cls==='no'?'×':multi&&selected?'✓':String.fromCharCode(65+index);
   return `<button class="answer ${cls}" aria-pressed="${selected}" onclick="pick(${j})" ${locked?'disabled':''}><span class="mark ${multi?'multi':''}">${symbol}</span><span class="${/^(R[12]\(|access-list|ip |dot1x|aaa |crypto )/.test(q.o[j])?'mono':''}">${esc(q.o[j])}</span>${graded&&right&&!selected&&!seen?'<small class="push">Missed</small>':''}</button>`
  }).join('')
+}
+function refreshMatchingSelection(q,r){
+ const n=r.pick.filter(x=>x!=null&&x>=0).length;
+ const counter=app.querySelector('.reading .tools small');
+ if(counter)counter.textContent=n+' / '+q.a.length+' selected';
+ const submit=app.querySelector('button[onclick="check()"]');
+ if(submit)submit.disabled=!ready(q,r);
+ const reset=app.querySelector('button[onclick="resetOne()"]');
+ if(reset)reset.disabled=!n;
+ const selected=app.querySelector('.strip .current');
+ if(selected){
+  const tmp=document.createElement('template');tmp.innerHTML=chip(current(),position());
+  const fresh=tmp.content.firstElementChild;fresh.setAttribute('aria-current','step');
+  selected.replaceWith(fresh);
+ }
+ if(exam()){
+  const completed=s.list.filter(i=>sessionStatus(i)==='Answered').length,total=s.list.length;
+  const bar=app.querySelector('.completion');
+  if(bar){bar.innerHTML=track(completed,total)+pct(completed,total);bar.title=completed+' / '+total+' answered';}
+  const info=app.querySelector('.session-info small');
+  if(info)info.textContent=info.textContent.replace(/\d+ \/ \d+ answered$/,completed+' / '+total+' answered');
+ }
+ save();
 }
 function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class="exhibit" onclick="this.classList.toggle('zoom')" src="${src}" alt="Source exhibit ${q.n}.${j+1}">`).join('')}</div>`}
 function feedback(q,r){

@@ -83,13 +83,13 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 .completion{font-variant-numeric:tabular-nums}
 .completion .track{width:clamp(76px,9vw,124px);margin:0}
 
-.reading{max-width:844px;margin:clamp(14px,3.6svh,48px) auto 0}
+.reading{width:100%;max-width:none;margin:clamp(14px,3.6svh,48px) auto 0}
 .quiz .counter{margin:0 0 clamp(16px,2.8svh,28px);gap:8px}
 .quiz .number{font-size:30px;line-height:1}
 .quiz .counter small{font-size:15px}
 .grid-open{display:grid;place-items:center;width:40px;height:40px;color:var(--hint);flex:none}
-.quiz .prompt{font-size:clamp(19px,2.25vw,22px);line-height:1.5;letter-spacing:-.018em;margin:0 0 clamp(22px,3.6svh,36px)}
-.quiz .answer{padding:clamp(11px,1.8svh,16px) 17px;margin:11px 0}
+.quiz .prompt{font-size:clamp(20px,2.4vw,24px);line-height:1.5;letter-spacing:-.018em;margin:0 0 clamp(22px,3.6svh,36px)}
+.quiz .answer{font-size:16px;padding:clamp(11px,1.8svh,16px) 17px;margin:11px 0}.quiz .answer select{font-size:inherit}
 .quiz .actions{border:0;justify-content:flex-start;gap:20px;color:var(--hint);padding:6px 0;margin-top:14px}
 .quiz .actions>.round{border:0}
 .step-pair{display:flex;gap:8px;color:var(--ink);flex:none}
@@ -109,7 +109,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
  .study-line{font-size:12px;padding:12px 0}
  .completion .track{display:none}
  .quiz .actions{gap:10px;flex-wrap:wrap}
- .quiz .answer{padding:12px;gap:10px}
+ .quiz .answer{font-size:15px;padding:12px;gap:10px}
  .quiz .actions .btn{padding:9px 12px}
  .reading{margin-top:12px}
  .quiz .number{font-size:26px}

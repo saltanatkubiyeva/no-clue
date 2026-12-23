@@ -26,6 +26,29 @@ function choices(q,r,locked){
   return `<button class="answer ${cls}" aria-pressed="${selected}" onclick="pick(${j})" ${locked?'disabled':''}><span class="mark ${multi?'multi':''}">${symbol}</span><span class="${/^(R[12]\(|access-list|ip |dot1x|aaa |crypto )/.test(q.o[j])?'mono':''}">${esc(q.o[j])}</span>${graded&&right&&!selected&&!seen?'<small class="push">Missed</small>':''}</button>`
  }).join('')
 }
+function refreshMatchingSelection(q,r){
+ const n=r.pick.filter(x=>x!=null&&x>=0).length;
+ const counter=app.querySelector('.reading .tools small');
+ if(counter)counter.textContent=n+' / '+q.a.length+' selected';
+ const submit=app.querySelector('button[onclick="check()"]');
+ if(submit)submit.disabled=!ready(q,r);
+ const reset=app.querySelector('button[onclick="resetOne()"]');
+ if(reset)reset.disabled=!n;
+ const selected=app.querySelector('.strip .current');
+ if(selected){
+  const tmp=document.createElement('template');tmp.innerHTML=chip(current(),position());
+  const fresh=tmp.content.firstElementChild;fresh.setAttribute('aria-current','step');
+  selected.replaceWith(fresh);
+ }
+ if(exam()){
+  const completed=s.list.filter(i=>sessionStatus(i)==='Answered').length,total=s.list.length;
+  const bar=app.querySelector('.completion');
+  if(bar){bar.innerHTML=track(completed,total)+pct(completed,total);bar.title=completed+' / '+total+' answered';}
+  const info=app.querySelector('.session-info small');
+  if(info)info.textContent=info.textContent.replace(/\d+ \/ \d+ answered$/,completed+' / '+total+' answered');
+ }
+ save();
+}
 function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class="exhibit" onclick="this.classList.toggle('zoom')" src="${src}" alt="Source exhibit ${q.n}.${j+1}">`).join('')}</div>`}
 function feedback(q,r){
  if(!r.status&&!s.done)return '';

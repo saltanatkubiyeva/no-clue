@@ -41,7 +41,7 @@ function order(id){
 function pick(j,k){
  let id=current(),q=bank[id],r=state(id);
  if(s.done||r.status||j===undefined)return;
- if(q.p)r.pick[k]=j;
+ if(q.p){r.pick[k]=j;refreshMatchingSelection(q,r);return;}
  else if(q.a.length===1)r.pick=exam()&&r.pick.includes(j)?[]:[j];
  else r.pick=r.pick.includes(j)?r.pick.filter(v=>v!==j):[...r.pick,j];
  if(!exam()&&!q.p&&q.a.length===1)check();
