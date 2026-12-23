@@ -117,3 +117,4 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 .quiz .reading{margin-top:clamp(14px,2.5svh,28px)}
 @media(pointer:coarse){.quiz .strip .chip{width:44px;height:44px}}
 
+.hero .ellipsis{font-style:normal;letter-spacing:.048em;margin-left:.05em;-webkit-text-stroke:0;font-variant-ligatures:none}

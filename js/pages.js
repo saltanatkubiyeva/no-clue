@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),menu=$('menu'),grid=$('grid'),app=$('app');
+﻿const $=id=>document.getElementById(id),menu=$('menu'),grid=$('grid'),app=$('app');
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad=n=>String(n).padStart(3,'0'),pct=(n,d)=>d?Math.round(n/d*100)+'%':'—';
 const button=(label,action,cls='btn',off=false)=>`<button class="${cls}" onclick="${action}" ${off?'disabled':''}>${label}</button>`;
@@ -8,7 +8,7 @@ const topics=()=>[...new Set(ids.map(i=>bank[i].t))];
 const group=t=>ids.filter(id=>bank[id].t===t);
 const track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></div>`;
 function home(){
- return `<div class="hero"><h1>academic<br>comeback<br><span>pending...</span></h1><img alt="" src="assets/star.svg"></div>
+ return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><img alt="" src="assets/star.svg"></div>
  <div class="bar label">Subjects</div>
  <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><small>0${j+1}.</small><img alt="" src="${a.art}"><div>${a.title} <i>${a.questions.length?'↗':'◷'}</i></div></button>`).join('')}</div>
  ${s?row(s.done?'✓　View results':'→　Continue '+s.mode,`resume(progress.active)`,pad(position()+1)+' / '+s.list.length):''}
@@ -118,3 +118,4 @@ function results(){
  <h3>Weakest topics first</h3>${ts.map(([name,a])=>row(esc(name),`libraryTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
  <h3>Answers</h3>${s.list.map((id,j)=>button(`<small>${j+1} · ${status(id)}</small>${esc(bank[id].q)}`,`jump('${id}')`,'item')).join('')}`
 }
+
