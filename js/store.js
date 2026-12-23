@@ -1,0 +1,61 @@
+const storageKey='no-clue.study';
+const defaults=()=>({version:2,dark:false,mixQ:false,mixA:false,subjects:{}});
+let writable=true;
+function loadState(){
+ try{
+  let raw=localStorage.getItem(storageKey);
+  if(!raw)return defaults();
+  let value=JSON.parse(raw);
+  // v1 stored one subject at the root. Keep IDs and all attempts.
+  if(value.version===1)value={...defaults(),dark:!!value.dark,subjects:{networks:value.progress||{}}};
+  if(value.version!==2||!value.subjects)throw Error('Unsupported version');
+  return {...defaults(),...value};
+ }catch{writable=false;document.querySelector('#warning').hidden=false;return defaults()}
+}
+const db=loadState();
+function save(){
+ if(!writable)return;
+ try{localStorage.setItem(storageKey,JSON.stringify(db));document.querySelector('#warning').hidden=true}
+ catch{document.querySelector('#warning').hidden=false}
+}
+let subject,bank,ids,records,progress,s;
+function useSubject(id){
+ subject=subjects.find(a=>a.id===id&&a.questions.length)||subjects[0];
+ db.active=subject.id;
+ bank=Object.fromEntries(subject.questions.map(q=>[q.id,q]));
+ ids=Object.keys(bank);
+ progress=db.subjects[subject.id]??={};
+ records=progress.records??={};
+ progress.results??=[];
+ progress.sessions??={};
+ progress.active??='study';
+ // Reconcile new and retired questions without dropping their history.
+ for(const [key,r] of Object.entries(progress.sessions)){
+  r.list=r.list.filter(i=>bank[i]);
+  if(key==='study'&&!r.done)r.list.push(...ids.filter(i=>!r.list.includes(i)));
+  if(!r.list.length){delete progress.sessions[key];continue}
+  if(!r.list.includes(r.current))r.current=r.list[0];
+ }
+ s=progress.sessions[progress.active];
+}
+useSubject(db.active);
+const rec=id=>records[id]??={history:[],errors:0,mastered:false};
+const last=id=>rec(id).last||'Unanswered';
+const mistakes=()=>ids.filter(i=>rec(i).errors&&!rec(i).mastered);
+const missing=()=>ids.filter(i=>!rec(i).mastered);
+const stars=()=>ids.filter(i=>rec(i).star);
+function record(id,r){
+ let h=rec(id);
+ let attempt={date:Date.now(),session:s.uid,status:r.status,answer:[...r.pick],mode:s.mode};
+ h.history.push(attempt);
+ h.last=r.status;
+ if(r.status==='Incorrect')h.errors++;
+ if(['Incorrect','Correct'].includes(r.status)){h.first??=attempt;h.independent=attempt}
+ h.mastered=r.status==='Correct';
+ if(r.status==='Revealed')h.revealedIn=s.uid;
+}
+function theme(){db.dark=!db.dark;render(true)}
+function resetAll(){
+ if(!confirm('Delete all attempts, progress, exam results and bookmarks for '+subject.name+'? This cannot be undone.'))return;
+ delete db.subjects[subject.id];useSubject(subject.id);go('home');
+}

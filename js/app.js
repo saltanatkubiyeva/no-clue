@@ -1,0 +1,29 @@
+let page='home';
+const pages={home,hub,topics:topicPage,library,archive:library,setup,quiz,results};
+function render(stay=false,fields=stay?readFields():{}){
+ document.documentElement.classList.toggle('dark',db.dark);
+ $('sun').textContent=db.dark?'☾':'✳';
+ menu.innerHTML=`<div class="flex"><strong>no clue.</strong>${button('×','menu.close()','round push')}</div>
+ ${row('Home',"go('home')")+row(subject.name,"go('hub')")+(s?row('Current session','resume(progress.active)'):'')+row('Question Library',"go('library')")+row('Mistake Archive',"go('archive')")+row('Exam Mode',"go('setup')")}
+ ${settings()}<div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
+ app.innerHTML=pages[page]();
+ applyFields(fields);
+ if(page==='library'||page==='archive')filterList('l');
+ if(page==='quiz'){
+  const strip=app.querySelector('.strip'),active=strip.querySelector('.current');
+  active.setAttribute('aria-current','step');
+  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+ }
+ if(!stay)window.scrollTo(0,0);
+ save()
+}
+document.addEventListener('keydown',e=>{
+ if(page!=='quiz'||menu.open||grid.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
+ if(e.key==='ArrowLeft')moveByIndex(-1);
+ else if(e.key==='ArrowRight')moveByIndex(1);
+ else if(e.key==='Enter')check();
+ else if(/^[1-9]$/.test(e.key)&&!bank[current()].p)pick(order(current())[+e.key-1]);
+ else return;
+ e.preventDefault()
+});
+restoreView(history.state);
