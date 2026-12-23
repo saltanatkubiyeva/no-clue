@@ -83,6 +83,9 @@ function quiz(){
  <article class="reading">
  <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
+ <button class="copy-question" aria-label="Copy question and options" title="Copy question and options" onclick="copyQuestion(this)">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <g><rect x="3" y="7" width="13" height="15" rx="2"/><path d="M8 3.5A2 2 0 0 1 10 2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-1.5 2"/></g><path class="copied-mark" d="m4 12 5 5L20 6"/></svg></button>
  ${choices(q,r,locked)}
  ${q.a.length>1?`<div class="tools${!exam()&&!locked?' check-dock':''}"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
  ${feedback(q,r)}
@@ -97,4 +100,30 @@ function quiz(){
  ${exam()?'':summary(s.list,i=>state(i).status||'Unanswered')}
  <div class="tools">${button('Restart Session','restart()')}</div></details></div>
  </article></section>`
+}
+function questionText(q){
+ const prompts=q.p?.map((v,i)=>(i+1)+'. '+v).join('\n');
+ const options=order(q.id).map((j,i)=>String.fromCharCode(65+i)+'. '+q.o[j].replace(/\n/g,'\n   '));
+ return [q.q,...q.pre,prompts,options.join('\n')].filter(Boolean).join('\n\n');
+}
+async function copyQuestion(btn){
+ const text=questionText(bank[current()]);
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  const field=document.createElement('textarea');
+  field.value=text;
+  field.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(field);
+  let copied=false;
+  try{field.select();field.setSelectionRange(0,text.length);copied=document.execCommand('copy')}
+  catch{}finally{field.remove();btn.focus({preventScroll:true})}
+  if(!copied){window.prompt('Copy question and options',text);return}
+ }
+ btn.classList.add('copied');
+ btn.setAttribute('aria-label','Copied');
+ clearTimeout(btn.copyTimer);
+ btn.copyTimer=setTimeout(()=>{
+  btn.classList.remove('copied');
+  btn.setAttribute('aria-label',btn.title);
+ },1500);
 }

@@ -172,3 +172,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(--head-height)}html.telegram-ios body>header{position:fixed;top:var(--visual-top,0px);left:0;right:0;margin:0 auto;max-width:1136px;padding-inline:clamp(16px,3.2vw,34px);width:100%}html.telegram-ios body>header::before{content:"";position:absolute;inset:-96px 0 100%;background:var(--paper);pointer-events:none}html.telegram-ios .sticky-index{top:calc(var(--head-height) + var(--visual-top,0px))}
 
 .note .comparisons{padding-left:1.3em;margin:12px 0 0}.comparisons li+li{margin-top:6px}.comparisons li::marker{color:var(--hint)}
+.reading .prompt{margin-bottom:0}
+.copy-question{display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 2px auto;color:var(--hint);border-radius:50%}
+.copy-question .copied-mark,.copy-question.copied g{display:none}
+.copy-question.copied .copied-mark{display:block;color:var(--yes)}
