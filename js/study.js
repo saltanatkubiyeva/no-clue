@@ -51,11 +51,12 @@ function quiz(){
  <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),exam()?'showGrid(true)':`libraryTopic(${topics().indexOf(q.t)})`,'topic-link')}${exam()?'<b>Exam</b>':''}</div>
  <div class="completion" title="${n} / ${total} ${exam()?'answered':'completed'}">${track(n,total)}${pct(n,total)}</div>
  </div>
- <div class="sticky-index"><nav class="strip" aria-label="Question numbers">${s.list.map(chip).join('')}</nav></div>
- <article class="reading">
- <nav class="flex counter" aria-label="Questions"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small>
- <button class="grid-open push" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
+ <nav class="sticky-index" aria-label="Questions">
+ <div class="strip" role="group" aria-label="Question numbers">${s.list.map(chip).join('')}</div>
+ <button class="grid-open" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
  ${stepButtons(j,total)}</nav>
+ <article class="reading">
+ <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  ${choices(q,r,locked)}
  ${q.a.length>1?`<div class="tools"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}

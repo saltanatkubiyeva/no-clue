@@ -277,7 +277,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 .quiz .counter{margin:0 0 clamp(16px,2.8svh,28px);gap:8px}
 .quiz .number{font-size:30px;line-height:1}
 .quiz .counter small{font-size:15px}
-.grid-open{display:grid;place-items:center;width:40px;height:40px;color:var(--hint);margin-right:6px}
+.grid-open{display:grid;place-items:center;width:40px;height:40px;color:var(--hint);flex:none}
 .quiz .prompt{font-size:clamp(19px,2.25vw,22px);line-height:1.5;letter-spacing:-.018em;margin:0 0 clamp(22px,3.6svh,36px)}
 .quiz .answer{padding:clamp(11px,1.8svh,16px) 17px;margin:11px 0}
 .quiz .actions{border:0;justify-content:flex-start;gap:20px;color:var(--hint);padding:6px 0;margin-top:14px}
@@ -312,10 +312,17 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 
 
 .sticky-index{position:sticky;top:var(--head-height);z-index:9;background:var(--paper);display:flex;gap:12px;align-items:flex-start}
-.sticky-index .step-pair{padding-top:1px}
-.quiz .counter{min-height:41px}
+.sticky-index .strip{flex:1 1 0;min-width:0}
+.sticky-index .grid-open,.sticky-index .round{width:40px;height:40px}
+@media(max-width:560px){
+ .sticky-index,.sticky-index .step-pair{gap:4px}
+ .sticky-index .strip{gap:4px}
+}
+@media(pointer:coarse){
+ .sticky-index .grid-open,.sticky-index .round{width:44px;height:44px}
+}
 .quiz .strip{position:relative;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:1px 0 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.quiz .strip .chip{height:36px;line-height:15px;border-radius:3px}
+.quiz .strip .chip{height:39px;line-height:16px;border-radius:3px}
 .quiz .strip .Unanswered{color:var(--hint)}
 .quiz .strip .chip:focus-visible{outline-offset:-2px}
 .quiz .reading{margin-top:clamp(14px,2.5svh,28px)}
@@ -4011,11 +4018,12 @@ function quiz(){
  <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),exam()?'showGrid(true)':`libraryTopic(${topics().indexOf(q.t)})`,'topic-link')}${exam()?'<b>Exam</b>':''}</div>
  <div class="completion" title="${n} / ${total} ${exam()?'answered':'completed'}">${track(n,total)}${pct(n,total)}</div>
  </div>
- <div class="sticky-index"><nav class="strip" aria-label="Question numbers">${s.list.map(chip).join('')}</nav></div>
- <article class="reading">
- <nav class="flex counter" aria-label="Questions"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small>
- <button class="grid-open push" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
+ <nav class="sticky-index" aria-label="Questions">
+ <div class="strip" role="group" aria-label="Question numbers">${s.list.map(chip).join('')}</div>
+ <button class="grid-open" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
  ${stepButtons(j,total)}</nav>
+ <article class="reading">
+ <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  ${choices(q,r,locked)}
  ${q.a.length>1?`<div class="tools"><small>${selected} / ${q.a.length} selected</small>${!exam()&&!locked?button('Check Answer','check()','btn hot push',!ready(q,r)):''}</div>`:''}
@@ -4101,23 +4109,12 @@ app.addEventListener('input',event=>{
 </script>
 <script>let page='home';
 const pages={home,hub,topics:topicPage,library,archive:library,setup,quiz,results};
-// Move the same controls before the scrolling counter slips behind the index.
-function dockSteps(){
- if(page!=='quiz')return;
- const bar=app.querySelector('.sticky-index'),counter=app.querySelector('.counter');
- if(!bar||!counter)return;
- const pair=app.querySelector('.step-pair');
- const target=counter.getBoundingClientRect().top<=bar.getBoundingClientRect().bottom+1?bar:counter;
- if(pair.parentNode===target)return;
- const focused=pair.contains(document.activeElement)?document.activeElement:null;
- target.append(pair);
- if(focused)focused.focus({preventScroll:true});
- const strip=bar.querySelector('.strip'),active=strip.querySelector('.current');
- if(active.offsetLeft+active.offsetWidth>strip.scrollLeft+strip.clientWidth)
-  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
-}
-window.addEventListener('scroll',dockSteps,{passive:true});
-window.addEventListener('resize',dockSteps);
+window.addEventListener('resize',()=>{
+ const strip=app.querySelector('.strip');
+ if(!strip)return;
+ const active=strip.querySelector('.current');
+ strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+});
 function render(stay=false,fields=stay?readFields():{}){
  document.documentElement.classList.toggle('dark',db.dark);
 
@@ -4133,7 +4130,6 @@ function render(stay=false,fields=stay?readFields():{}){
   strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
  }
  if(!stay)window.scrollTo(0,0);
- dockSteps();
  save()
 }
 document.addEventListener('keydown',e=>{
