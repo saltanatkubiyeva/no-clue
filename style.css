@@ -138,3 +138,14 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 @media(pointer:coarse){.quiz .strip .chip{width:44px;height:44px}}
 
 .hero .ellipsis{font-style:normal;letter-spacing:.048em;margin-left:.05em;-webkit-text-stroke:0;font-variant-ligatures:none}
+
+.coming-soon{position:absolute;right:5%;top:25%;transform:rotate(-7deg);background:#fff;color:var(--blue);padding:.54em .85em;border-radius:2px;font:700 clamp(10px,1vw,12px)/1 Geist,Arial,sans-serif;letter-spacing:.065em;text-transform:uppercase;-webkit-text-stroke:0;white-space:nowrap}
+@media(min-width:561px) and (max-width:1020px){.tile:nth-child(even):disabled img{right:37%;width:47%}.coming-soon{font-size:10px;right:4%}}
+@media(max-width:560px){.coming-soon{top:26%;font-size:11px;right:6%}}
+@media(min-width:561px) and (max-width:700px){.tile:nth-child(even):disabled img{right:50%;width:39%}}
+@media(min-width:1021px){.tile:nth-child(even):disabled img{right:29%}}
+@media(prefers-reduced-motion:no-preference){
+ .tile:disabled img{animation:cube-drift 5s ease-in-out infinite alternate}
+ .tile:disabled:hover img{transform:rotate(22deg)}
+ @keyframes cube-drift{from{translate:0 -2%;rotate:-3deg}to{translate:0 3%;rotate:3deg}}
+}
