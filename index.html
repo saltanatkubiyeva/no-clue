@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
-<link rel="stylesheet" href="style.css?v=fixed-nav"></head>
-<body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" class="icon pink" aria-label="Switch theme" onclick="theme()"><i class="spark"></i></button></header>
+<link rel="stylesheet" href="style.css?v=appearance"></head>
+<body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
+</button></header>
 <div id="warning" hidden>Storage unavailable. Changes may be lost when you close this tab.</div>
-<main id="app"></main><footer>NO CLUE © 2026 <b><i class="spark"></i><i class="spark"></i><i class="spark"></i></b></footer>
+<main id="app"></main><footer>NO CLUE © 2026</footer>
 <dialog id="menu"></dialog><dialog id="grid"></dialog>
 <script src="data/networks.js"></script>
 <script src="data/subjects.js"></script>
@@ -12,4 +14,4 @@
 <script src="js/pages.js?v=direct-topic"></script>
 <script src="js/study.js?v=direct-topic"></script>
 <script src="js/navigation.js"></script>
-<script src="js/app.js?v=fixed-nav"></script></body></html>
+<script src="js/app.js?v=appearance"></script></body></html>
