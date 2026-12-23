@@ -1,4 +1,4 @@
-﻿const $=id=>document.getElementById(id),menu=$('menu'),grid=$('grid'),app=$('app');
+const $=id=>document.getElementById(id),menu=$('menu'),grid=$('grid'),app=$('app');
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad=n=>String(n).padStart(3,'0'),pct=(n,d)=>d?Math.round(n/d*100)+'%':'—';
 const button=(label,action,cls='btn',off=false)=>`<button class="${cls}" onclick="${action}" ${off?'disabled':''}>${label}</button>`;
@@ -59,7 +59,7 @@ function hub(){
 function topicPage(){
  return `<h2>Practice by Topic</h2>${topics().map((t,j)=>{
  let a=group(t),n=a.filter(i=>rec(i).last).length;
- return row(esc(t),`libraryTopic(${j})`,n+' / '+a.length+' completed · '+a.filter(i=>rec(i).mastered).length+' mastered')+track(n,a.length)
+ return row(esc(t),`practiceTopic(${j})`,n+' / '+a.length+' completed · '+a.filter(i=>rec(i).mastered).length+' mastered')+track(n,a.length)
  }).join('')}${nav('All modes','hub')}`
 }
 function setup(){
@@ -69,7 +69,26 @@ function setup(){
  ${progress.sessions.exam?row(progress.sessions.exam.done?'Exam results':'Continue exam',"resume('exam')"):''}`
 }
 let selectedTopic=-1;
-function libraryTopic(j){go('library',j)}
+function practiceTopic(j){
+ const name=topics()[j],list=group(name);
+ if(!list.length)return;
+ const key='module-'+encodeURIComponent(name).replaceAll("'","%27");
+ const sessions=progress.sessions;
+ // Reuse a full-topic session started before direct topic navigation.
+ const legacy=sessions.topic;
+ if(!sessions[key]&&legacy&&!legacy.done&&legacy.mode===name&&legacy.list.length===list.length&&list.every(id=>legacy.list.includes(id))){
+  sessions[key]=legacy;
+  delete sessions.topic;
+ }
+ const saved=sessions[key];
+ if(saved&&!saved.done){
+  saved.list=saved.list.filter(id=>list.includes(id));
+  saved.list.push(...list.filter(id=>!saved.list.includes(id)));
+  if(!saved.list.includes(saved.current))saved.current=saved.list[0];
+  return resume(key)
+ }
+ start(name,list,key)
+}
 function filters(prefix){
  let isGrid=prefix==='g';
  return `<div class="tools"><input type="search" aria-label="Search" placeholder="${isGrid?'Position':'Search or #source number'}" id="${prefix}query" oninput="filterList('${prefix}')">
@@ -98,7 +117,7 @@ function filterList(p){
   }
  }else{
   if(a.length)html+=`<div class="tools">${button('Practice · '+a.length,`practiceSelection()`,'btn hot')}</div>`;
-  window.practiceSelection=()=>start(t||'Selection',a,'topic');
+  window.practiceSelection=()=>t&&a.length===group(t).length?practiceTopic(topics().indexOf(t)):start(t||'Selection',a,'selection');
   html+=a.map(id=>{
    let q=bank[id],h=rec(id);
    return button(`<small>${pad(ids.indexOf(id)+1)} · Source #${q.n} · ${esc(q.t)} · ${last(id)} ${h.star?'★':''}${page==='archive'?` · ${h.errors} errors · ${h.mastered?'Mastered':'Not mastered'}`:''}</small>${esc(q.q)}`,`openQuestion('${id}')`,'item')+(page==='archive'?button('Retry <span class="diagonal" aria-hidden="true"></span>',`start('Retry',['${id}'],'retry')`,'link'):'')
@@ -115,7 +134,7 @@ function results(){
  return `<section class="result"><div class="big pink">${pct(n,s.list.length)}</div><h2>${n===s.list.length?'comeback confirmed.':'comeback in progress.'}</h2>${s.mode} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
  <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+button('Restart all','start()')}</div>${reviews()}
- <h3>Weakest topics first</h3>${ts.map(([name,a])=>row(esc(name),`libraryTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
+ <h3>Weakest topics first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
  <h3>Answers</h3>${s.list.map((id,j)=>button(`<small>${j+1} · ${status(id)}</small>${esc(bank[id].q)}`,`jump('${id}')`,'item')).join('')}`
 }
 

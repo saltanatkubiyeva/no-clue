@@ -48,7 +48,7 @@ function quiz(){
  let selected=r.pick.filter(x=>x!=null&&x>=0).length;
  return `<section class="quiz">
  <div class="study-line">
- <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),exam()?'showGrid(true)':`libraryTopic(${topics().indexOf(q.t)})`,'topic-link')}${exam()?'<b>Exam</b>':''}</div>
+ <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),'showGrid(true)','topic-link')}${exam()?'<b>Exam</b>':''}</div>
  <div class="completion" title="${n} / ${total} ${exam()?'answered':'completed'}">${track(n,total)}${pct(n,total)}</div>
  </div>
  <nav class="sticky-index" aria-label="Questions">
