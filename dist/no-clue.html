@@ -198,8 +198,8 @@ button,input,select{font:inherit;color:inherit;background:none;border:0;padding:
 header,footer,.flex,.row,.tools,.hero,.bar{display:flex;align-items:center;gap:12px}header{padding:26px 0 24px}.logo,h1,h2,h3,.tile,.row,.number,.big,.btn,.label{font-family:Geist,Arial,sans-serif;font-weight:bold;letter-spacing:-.045em}
 .logo{margin-right:auto;font-size:33px;letter-spacing:-.08em;line-height:1;transform:scaleX(1.12);transform-origin:left;-webkit-text-stroke:1px}
 .pink,.logo span,h1 span,footer b,.number{color:var(--pink)}.icon{font-size:24px;min-width:32px;text-align:center}.icon:hover{transform:rotate(15deg)}
-html{scrollbar-gutter:stable}
-body>header{padding-block:clamp(10px,2.4svh,22px) clamp(6px,1.35svh,14px)}
+html{scrollbar-gutter:stable;scroll-padding-top:calc(44px + clamp(10px,2.4svh,22px) + clamp(6px,1.35svh,14px))}
+body>header{position:sticky;top:0;z-index:10;background:var(--paper);padding-block:clamp(10px,2.4svh,22px) clamp(6px,1.35svh,14px)}
 .hero{justify-content:space-between;margin:clamp(9px,2svh,22px) 0 clamp(18px,3.8svh,36px)}
 h1{font-size:clamp(31px,min(7.4vw,10.5svh),78px);line-height:.94;letter-spacing:-.052em;margin:0;transform:scaleX(1.11);transform-origin:left;-webkit-text-stroke:.035em}
 .hero img{width:clamp(76px,min(24vw,29svh),230px);animation:float 12s ease-in-out infinite alternate}
