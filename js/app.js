@@ -1,5 +1,22 @@
 let page='home';
 const pages={home,hub,topics:topicPage,library,archive:library,setup,quiz,results};
+// Move the same controls before the scrolling counter slips behind the index.
+function dockSteps(){
+ if(page!=='quiz')return;
+ const bar=app.querySelector('.sticky-index'),counter=app.querySelector('.counter');
+ if(!bar||!counter)return;
+ const pair=app.querySelector('.step-pair');
+ const target=counter.getBoundingClientRect().top<=bar.getBoundingClientRect().bottom+1?bar:counter;
+ if(pair.parentNode===target)return;
+ const focused=pair.contains(document.activeElement)?document.activeElement:null;
+ target.append(pair);
+ if(focused)focused.focus({preventScroll:true});
+ const strip=bar.querySelector('.strip'),active=strip.querySelector('.current');
+ if(active.offsetLeft+active.offsetWidth>strip.scrollLeft+strip.clientWidth)
+  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+}
+window.addEventListener('scroll',dockSteps,{passive:true});
+window.addEventListener('resize',dockSteps);
 function render(stay=false,fields=stay?readFields():{}){
  document.documentElement.classList.toggle('dark',db.dark);
 
@@ -15,6 +32,7 @@ function render(stay=false,fields=stay?readFields():{}){
   strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
  }
  if(!stay)window.scrollTo(0,0);
+ dockSteps();
  save()
 }
 document.addEventListener('keydown',e=>{

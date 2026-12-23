@@ -52,7 +52,7 @@ function quiz(){
  <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),exam()?'showGrid(true)':`libraryTopic(${topics().indexOf(q.t)})`,'topic-link')}${exam()?'<b>Exam</b>':''}</div>
  <div class="completion" title="${n} / ${total} ${exam()?'answered':'completed'}">${track(n,total)}${pct(n,total)}</div>
  </div>
- <nav class="strip" aria-label="Question numbers">${s.list.map(chip).join('')}</nav>
+ <div class="sticky-index"><nav class="strip" aria-label="Question numbers">${s.list.map(chip).join('')}</nav></div>
  <article class="reading">
  <nav class="flex counter" aria-label="Questions"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small>
  <button class="grid-open push" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
@@ -64,11 +64,12 @@ function quiz(){
  <div class="flex actions">${s.done?'':button('↺ Reset Question','resetOne()','',!r.status&&!selected)}
  ${!exam()&&!locked?button('Show Answer <span class="diagonal" aria-hidden="true"></span>','check(true)',''):''}
  <button aria-label="Bookmark" class="round pink push" onclick="bookmark()">${rec(id).star?'★':'☆'}</button>
+ </div>
+ <div class="session-footer">
  ${button(s.done?'Results':exam()?'Finish Exam':'Finish Session','finish()','finish-link')}
- ${stepButtons(j,total)}</div>
  <details class="session-info"><summary>Session details</summary>
  <small>${esc(s.mode)} · ${esc(q.u)} · Source #${q.n} · ${n} / ${total} ${exam()?'answered':'completed'}</small>
  ${exam()?'':summary(s.list,i=>state(i).status||'Unanswered')}
- <div class="tools">${button('Restart Session','restart()')}</div></details>
+ <div class="tools">${button('Restart Session','restart()')}</div></details></div>
  </article></section>`
 }
