@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 export function validate(html) {
   const files = [...html.matchAll(/<script src="(data\/[^"]+)"/g)].map(m => m[1]);
-  const source = files.map(f => readFileSync(f,'utf8')).join('\n');
+  const source = files.map(f => readFileSync(f.split('?')[0],'utf8')).join('\n');
   const subjects = runInNewContext(source+'\nsubjects',{}, {timeout:3000});
   const seen = new Set();
   function unique(id) {
