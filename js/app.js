@@ -37,3 +37,8 @@ document.addEventListener('keydown',e=>{
  e.preventDefault()
 });
 restoreView(history.state);
+
+if(document.documentElement.classList.contains("telegram-ios")&&window.visualViewport){
+ const syncViewport=()=>document.documentElement.style.setProperty("--visual-top",(visualViewport.scale===1?Math.max(0,visualViewport.offsetTop):0)+"px");
+ syncViewport();visualViewport.addEventListener("resize",syncViewport);visualViewport.addEventListener("scroll",syncViewport);
+}

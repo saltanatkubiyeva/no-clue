@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><script>try{if(JSON.parse(localStorage.getItem("no-clue.study")||"{}").dark===true)document.documentElement.classList.add("dark")}catch{}</script><style>html{background:#fff;color-scheme:light}html.dark{background:#101014;color-scheme:dark}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
+<html lang="en"><head><meta charset="utf-8"><script>try{if(JSON.parse(localStorage.getItem("no-clue.study")||"{}").dark===true)document.documentElement.classList.add("dark")}catch{}</script><script>try{const ua=navigator.userAgent,handlers=window.webkit?.messageHandlers;if(/iPhone|iPad|iPod/.test(ua)&&(/Telegram/i.test(ua)||window.TelegramWebviewProxy||(handlers?.contentInterface&&handlers?.performAction)))document.documentElement.classList.add("telegram-ios")}catch{}</script><style>html{background:#fff;color-scheme:light}html.dark{background:#101014;color-scheme:dark}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>no clue. — exam prep</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTTcuNSAxMC41QzcuNSA1LjggMTEuMSAzIDE2IDNjNS4xIDAgOC41IDMgOC41IDcuMiAwIDMuOS0yLjYgNS45LTUuNSA3LjgtMi4yIDEuNS0zIDIuOC0zIDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMDA4YyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZmlsbD0iI2ZmMDA4YyIgZD0iTTEzLjc1IDI2aDQuNXY0LjVoLTQuNXoiLz48L3N2Zz4=">
 <style>/*Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -347,6 +347,9 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 .subject-reset{display:flex;justify-content:flex-end;margin:-6px 0 8px}.reset-progress{font:12px/1.5 Geist,Inter,sans-serif;color:var(--hint);border:0;background:transparent;padding:8px 0 8px 12px}.reset-progress span{font-size:15px;margin-left:4px}.reset-progress:hover{color:var(--pink)}
 
 #reset-dialog{text-align:left;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}#reset-dialog h2{font-size:30px;margin:0 0 10px;line-height:1.1}#reset-dialog p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}#reset-dialog p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){#reset-dialog{padding:20px}}
+
+/* Telegram iOS resizes its embedded web view as browser controls move. */
+html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(--head-height)}html.telegram-ios body>header{position:fixed;top:var(--visual-top,0px);left:0;right:0;margin:0 auto;max-width:1136px;padding-inline:clamp(16px,3.2vw,34px);width:100%}html.telegram-ios body>header::before{content:"";position:absolute;inset:-96px 0 100%;background:var(--paper);pointer-events:none}html.telegram-ios .sticky-index{top:calc(var(--head-height) + var(--visual-top,0px))}
 </style></head>
 <body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
@@ -4217,4 +4220,9 @@ document.addEventListener('keydown',e=>{
  e.preventDefault()
 });
 restoreView(history.state);
+
+if(document.documentElement.classList.contains("telegram-ios")&&window.visualViewport){
+ const syncViewport=()=>document.documentElement.style.setProperty("--visual-top",(visualViewport.scale===1?Math.max(0,visualViewport.offsetTop):0)+"px");
+ syncViewport();visualViewport.addEventListener("resize",syncViewport);visualViewport.addEventListener("scroll",syncViewport);
+}
 </script></body></html>
