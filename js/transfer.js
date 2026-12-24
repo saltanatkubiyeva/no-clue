@@ -39,6 +39,12 @@ const progressTransfer=(()=>{
     for(const a of h.history)requireValid(statuses.includes(a.status)&&picks(a.answer)&&Number.isFinite(a.date));
     attempts+=h.history.length;if(h.star)stars++;
    }
+   if(p.studyAnswers!==undefined){
+    requireValid(id==='cyber'&&object(p.studyAnswers));
+    for(const [k,r] of Object.entries(p.studyAnswers)){
+     requireValid(questions.has(k)&&object(r)&&picks(r.pick)&&(!r.status||statuses.includes(r.status))&&(!r.line||typeof r.line==='string')&&(r.hinted===undefined||typeof r.hinted==='boolean'));
+    }
+   }
    for(const session of Object.values(p.sessions)){
     requireValid(modes.includes(session.mode)&&Number.isFinite(session.uid)&&object(session.answers)&&object(session.order));
     requireValid(Array.isArray(session.list)&&session.list.includes(session.current)&&session.list.every(k=>questions.has(k)));

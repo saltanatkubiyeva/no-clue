@@ -93,6 +93,45 @@ function migrateTrustPairs(){
   if(a&&result.scores?.[id]&&result.scores[id]!=='Unanswered')result.scores[id]=a.status;
  }
 }
+// Four live views, one set of selections. Finished sessions keep their own snapshot.
+const sharedKeys=['study','level-Core','level-Details','level-Tricky'];
+function sharedStudy(key=progress.active){
+ return subject.id==='cyber'&&sharedKeys.includes(key);
+}
+function studyCount(list){
+ return list.filter(id=>progress.studyAnswers[id]?.status).length;
+}
+function migrateStudy(){
+ if(subject.id!=='cyber'||progress.studyAnswers)return;
+ const answers=progress.studyAnswers={};
+ for(const id of ids){
+  const level=bank[id].level;
+  const sessions=[progress.sessions.study,progress.sessions['level-'+level]].filter(Boolean);
+  const history=records[id]?.history||[];
+  const attempts=history.filter(a=>a.mode==='Study'||a.mode===level);
+  const latest=attempts.at(-1);
+  const candidates=sessions.filter(v=>v.answers[id]?.status);
+  // A historical attempt in a replaced session may be the only remaining copy.
+  // A blank in its original session, however, may be an intentional reset.
+  if(latest&&!sessions.some(v=>v.uid===latest.session)){
+   answers[id]={pick:[...latest.answer],status:latest.status};
+  }else if(candidates.length){
+   const rank=v=>attempts.findLastIndex(a=>a.session===v.uid);
+   const source=candidates.sort((a,b)=>rank(b)-rank(a)||b.uid-a.uid)[0];
+   answers[id]={...source.answers[id]};
+  }else{
+   const partial=sessions.find(v=>v.answers[id]?.pick.length);
+   if(partial)answers[id]={...partial.answers[id]};
+  }
+  if(answers[id]?.status==='Revealed'||sessions.some(v=>records[id]?.revealedIn===v.uid)){
+   (answers[id]??={pick:[]}).hinted=true;
+  }
+ }
+ for(const key of sharedKeys){
+  const v=progress.sessions[key];
+  if(v&&!v.done)v.answers={};
+ }
+}
 function useSubject(id){
  refreshOtherSubjects();
  subject=subjects.find(a=>a.id===id&&a.questions.length)||subjects[0];
@@ -104,11 +143,17 @@ function useSubject(id){
  progress.results??=[];
  progress.sessions??={};
  migrateTrustPairs();
+ migrateStudy();
  progress.active??='study';
  // Reconcile new and retired questions without dropping their history.
  for(const [key,r] of Object.entries(progress.sessions)){
   r.list=r.list.filter(i=>bank[i]);
-  if(key==='study'&&!r.done)r.list.push(...ids.filter(i=>!r.list.includes(i)));
+  if(!r.done&&(key==='study'||sharedStudy(key))){
+   const relevant=i=>key==='study'||key==='level-'+bank[i].level;
+   r.list=r.list.filter(relevant);
+   const listed=new Set(r.list);
+   r.list.push(...ids.filter(i=>relevant(i)&&!listed.has(i)));
+  }
   if(!r.list.length){delete progress.sessions[key];continue}
   if(!r.list.includes(r.current))r.current=r.list[0];
  }

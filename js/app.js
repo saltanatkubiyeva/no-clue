@@ -6,7 +6,7 @@ window.addEventListener('resize',()=>{
  const active=strip.querySelector('.current');
  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
 });
-function render(stay=false,fields=stay?readFields():{}){
+function render(stay=false,fields=stay?readFields():{},persist=true){
  const preservedY=stay&&page==='quiz'?window.scrollY:null;
  document.documentElement.classList.toggle('dark',db.dark);
  $('sun').setAttribute('aria-checked',String(db.dark));
@@ -29,7 +29,7 @@ function render(stay=false,fields=stay?readFields():{}){
  }
  if(!stay)window.scrollTo(0,0);
  else if(preservedY!==null)window.scrollTo(0,preservedY);
- save()
+ if(persist)save()
 }
 document.addEventListener('keydown',e=>{
  if(page!=='quiz'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
@@ -42,7 +42,26 @@ document.addEventListener('keydown',e=>{
 });
 restoreView(history.state);
 window.addEventListener('storage',event=>{
- if(!event.key?.startsWith(storageKey+'.subject.')||event.key===subjectKey(subject.id))return;
+ if(!event.key?.startsWith(storageKey+'.subject.'))return;
+ if(event.key===subjectKey(subject.id)){
+  if(!isCyber()||!writable)return;
+  // Take the most recent snapshot without echoing a save or moving the other tab.
+  const latest=loadState().subjects.cyber;
+  if(!writable)return;
+  const key=progress.active,local=s;
+  db.subjects.cyber=latest||{};
+  useSubject('cyber');
+  const target=progress.sessions[key];
+  if(local&&target?.uid===local.uid){
+   progress.active=key;s=target;
+   if(s.list.includes(local.current))s.current=local.current;
+   if(page==='quiz'&&s.done&&!local.done)page='results';
+  }else if(page==='quiz'||page==='results'||page==='recall')page='hub';
+  if(grid.open)grid.close();
+  render(true,readFields(),false);
+  history.replaceState(view(),'');
+  return;
+ }
  refreshOtherSubjects();
  // Refresh the visible selectors without saving this tab's state back.
  if(page==='home')app.innerHTML=home();

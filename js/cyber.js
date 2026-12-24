@@ -3,7 +3,7 @@ const csLevels=['Core','Details','Tricky'];
 function csTracks(){
  return '<div class="tools tracks">'+csLevels.map(level=>{
   const list=ids.filter(id=>bank[id].level===level);
-  const done=list.filter(id=>rec(id).last).length;
+  const done=studyCount(list);
   return button(level+' <small>'+done+' / '+list.length+'</small>',"studyLevel('"+level+"')");
  }).join('')+'</div>';
 }

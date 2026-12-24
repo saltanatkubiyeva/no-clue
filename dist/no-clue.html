@@ -4902,6 +4902,45 @@ function migrateTrustPairs(){
   if(a&&result.scores?.[id]&&result.scores[id]!=='Unanswered')result.scores[id]=a.status;
  }
 }
+// Four live views, one set of selections. Finished sessions keep their own snapshot.
+const sharedKeys=['study','level-Core','level-Details','level-Tricky'];
+function sharedStudy(key=progress.active){
+ return subject.id==='cyber'&&sharedKeys.includes(key);
+}
+function studyCount(list){
+ return list.filter(id=>progress.studyAnswers[id]?.status).length;
+}
+function migrateStudy(){
+ if(subject.id!=='cyber'||progress.studyAnswers)return;
+ const answers=progress.studyAnswers={};
+ for(const id of ids){
+  const level=bank[id].level;
+  const sessions=[progress.sessions.study,progress.sessions['level-'+level]].filter(Boolean);
+  const history=records[id]?.history||[];
+  const attempts=history.filter(a=>a.mode==='Study'||a.mode===level);
+  const latest=attempts.at(-1);
+  const candidates=sessions.filter(v=>v.answers[id]?.status);
+  // A historical attempt in a replaced session may be the only remaining copy.
+  // A blank in its original session, however, may be an intentional reset.
+  if(latest&&!sessions.some(v=>v.uid===latest.session)){
+   answers[id]={pick:[...latest.answer],status:latest.status};
+  }else if(candidates.length){
+   const rank=v=>attempts.findLastIndex(a=>a.session===v.uid);
+   const source=candidates.sort((a,b)=>rank(b)-rank(a)||b.uid-a.uid)[0];
+   answers[id]={...source.answers[id]};
+  }else{
+   const partial=sessions.find(v=>v.answers[id]?.pick.length);
+   if(partial)answers[id]={...partial.answers[id]};
+  }
+  if(answers[id]?.status==='Revealed'||sessions.some(v=>records[id]?.revealedIn===v.uid)){
+   (answers[id]??={pick:[]}).hinted=true;
+  }
+ }
+ for(const key of sharedKeys){
+  const v=progress.sessions[key];
+  if(v&&!v.done)v.answers={};
+ }
+}
 function useSubject(id){
  refreshOtherSubjects();
  subject=subjects.find(a=>a.id===id&&a.questions.length)||subjects[0];
@@ -4913,11 +4952,17 @@ function useSubject(id){
  progress.results??=[];
  progress.sessions??={};
  migrateTrustPairs();
+ migrateStudy();
  progress.active??='study';
  // Reconcile new and retired questions without dropping their history.
  for(const [key,r] of Object.entries(progress.sessions)){
   r.list=r.list.filter(i=>bank[i]);
-  if(key==='study'&&!r.done)r.list.push(...ids.filter(i=>!r.list.includes(i)));
+  if(!r.done&&(key==='study'||sharedStudy(key))){
+   const relevant=i=>key==='study'||key==='level-'+bank[i].level;
+   r.list=r.list.filter(relevant);
+   const listed=new Set(r.list);
+   r.list.push(...ids.filter(i=>relevant(i)&&!listed.has(i)));
+  }
   if(!r.list.length){delete progress.sessions[key];continue}
   if(!r.list.includes(r.current))r.current=r.list[0];
  }
@@ -5178,7 +5223,8 @@ const reactions = (() => {
  return a;
 }
 const exam=()=>s?.mode==='Exam'&&!s.done;
-const state=id=>s.answers[id]??={pick:[]};
+const liveStudy=()=>sharedStudy()&&!s.done;
+const state=id=>(liveStudy()?progress.studyAnswers:s.answers)[id]??={pick:[]};
 const current=()=>s.current;
 const position=()=>s.list.indexOf(current());
 function start(mode='Study',list=ids,key='study',count=list.length,keep=false){
@@ -5215,8 +5261,10 @@ function showNotice(title,message){
 function restart(){
  if(isCyber()&&s.mode==='Exam')return launchCyberExam();
  const session=s,subjectId=subject.id,key=progress.active;
- confirmAction('Restart session?','Current selections will be cleared. Your study history stays saved.','Restart session',()=>{
+ const warning=sharedStudy()?'These '+s.list.length+' questions will reset in Study and the corresponding levels. History and bookmarks stay saved.':'Current selections will be cleared. Your study history stays saved.';
+ confirmAction('Restart session?',warning,'Restart session',()=>{
   if(s!==session||subject.id!==subjectId||progress.active!==key)return;
+  if(sharedStudy())for(const id of s.list)delete progress.studyAnswers[id];
   start(s.mode,key==='study'?ids:s.list,key);
  });
 }
@@ -5252,7 +5300,9 @@ function ready(q,r){return q.p?q.p.every((_,j)=>r.pick[j]>=0&&r.pick[j]!=null):r
 function grade(id,reveal=false){
  let q=bank[id],r=state(id);
  let ok=q.a.length===r.pick.length&&q.a.every((a,j)=>q.p?r.pick[j]===a:r.pick.includes(a));
- r.status=reveal?'Revealed':ok?(rec(id).revealedIn===s.uid?'Assisted':'Correct'):'Incorrect';
+ if(liveStudy()&&reveal)r.hinted=true;
+ const assisted=liveStudy()?r.hinted:rec(id).revealedIn===s.uid;
+ r.status=reveal?'Revealed':ok?(assisted?'Assisted':'Correct'):'Incorrect';
  r.line=reactions.assign(s,progress,id,r);
  record(id,r)
 }
@@ -5262,7 +5312,13 @@ function check(reveal=false){
  grade(id,reveal);render(true);
 
 }
-function resetOne(){if(!s.done){delete s.answers[current()];render(true)}}
+function resetOne(){
+ if(s.done)return;
+ const id=current();
+ if(liveStudy())progress.studyAnswers[id]={pick:[],hinted:!!state(id).hinted};
+ else delete s.answers[id];
+ render(true);
+}
 function bookmark(){let h=rec(current());h.star=!h.star;render(true)}
 function finish(){
  if(s.done)return go('results');
@@ -5277,6 +5333,7 @@ function finish(){
 function completeSession(){
  if(s.done)return go('results');
  if(exam())for(let id of s.list)if(state(id).pick.some(x=>x!=null&&x>=0))grade(id);
+ if(liveStudy())s.answers=structuredClone(Object.fromEntries(s.list.map(id=>[id,state(id)])));
  s.done=Date.now();
  progress.results.push({date:s.done,mode:s.mode,uid:s.uid,scores:Object.fromEntries(s.list.map(id=>[id,state(id).status||'Unanswered']))});
  go('results')
@@ -5367,7 +5424,7 @@ function hub(){
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
  <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
  <div class="bar label">Study modes</div>
- ${button(`${continuing?'Continue studying':'Start studying'}<small>${continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
+ ${button(`${continuing?'Continue studying':'Start studying'}<small>${isCyber()?studyCount(ids)+' / '+ids.length:continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
  ${isCyber()?csTracks():''}
  ${row(isCyber()?'Practice by Module':'Practice by Topic',"go('topics')")}
  ${isCyber()?row('Quick Recall',"go('recall')", (progress.recall?.known?.length||0)+' / '+ids.filter(i=>bank[i].term).length):''}
@@ -5477,7 +5534,7 @@ function results(){
  let n=score(s.list),ts=topics().map(t=>[t,s.list.filter(i=>bank[i].t===t)]).filter(x=>x[1].length).sort((a,b)=>score(a[1])/a[1].length-score(b[1])/b[1].length);
  return `<section class="result"><div class="big pink">${isCyber()&&s.mode==='Exam'?n+' / '+s.list.length:pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${esc(s.mode)} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
- <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):button('Restart all','start()'))}</div>${reviews()}
+ <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):sharedStudy()?button('Restart session','restart()'):isCyber()?button('Study','openQuestion(s.list[0])'):button('Restart all','start()'))}</div>${reviews()}
  <h3>Weakest ${isCyber()?'modules':'topics'} first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
  <h3>Answers</h3>${s.list.map((id,j)=>button(`<small>${j+1} · ${status(id)}</small>${esc(bank[id].q)}`,`jump('${id}')`,'item')).join('')}`
 }
@@ -5751,6 +5808,12 @@ app.addEventListener('input',event=>{
     for(const a of h.history)requireValid(statuses.includes(a.status)&&picks(a.answer)&&Number.isFinite(a.date));
     attempts+=h.history.length;if(h.star)stars++;
    }
+   if(p.studyAnswers!==undefined){
+    requireValid(id==='cyber'&&object(p.studyAnswers));
+    for(const [k,r] of Object.entries(p.studyAnswers)){
+     requireValid(questions.has(k)&&object(r)&&picks(r.pick)&&(!r.status||statuses.includes(r.status))&&(!r.line||typeof r.line==='string')&&(r.hinted===undefined||typeof r.hinted==='boolean'));
+    }
+   }
    for(const session of Object.values(p.sessions)){
     requireValid(modes.includes(session.mode)&&Number.isFinite(session.uid)&&object(session.answers)&&object(session.order));
     requireValid(Array.isArray(session.list)&&session.list.includes(session.current)&&session.list.every(k=>questions.has(k)));
@@ -5797,7 +5860,7 @@ const csLevels=['Core','Details','Tricky'];
 function csTracks(){
  return '<div class="tools tracks">'+csLevels.map(level=>{
   const list=ids.filter(id=>bank[id].level===level);
-  const done=list.filter(id=>rec(id).last).length;
+  const done=studyCount(list);
   return button(level+' <small>'+done+' / '+list.length+'</small>',"studyLevel('"+level+"')");
  }).join('')+'</div>';
 }
@@ -5920,7 +5983,7 @@ window.addEventListener('resize',()=>{
  const active=strip.querySelector('.current');
  strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
 });
-function render(stay=false,fields=stay?readFields():{}){
+function render(stay=false,fields=stay?readFields():{},persist=true){
  const preservedY=stay&&page==='quiz'?window.scrollY:null;
  document.documentElement.classList.toggle('dark',db.dark);
  $('sun').setAttribute('aria-checked',String(db.dark));
@@ -5943,7 +6006,7 @@ function render(stay=false,fields=stay?readFields():{}){
  }
  if(!stay)window.scrollTo(0,0);
  else if(preservedY!==null)window.scrollTo(0,preservedY);
- save()
+ if(persist)save()
 }
 document.addEventListener('keydown',e=>{
  if(page!=='quiz'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
@@ -5956,7 +6019,26 @@ document.addEventListener('keydown',e=>{
 });
 restoreView(history.state);
 window.addEventListener('storage',event=>{
- if(!event.key?.startsWith(storageKey+'.subject.')||event.key===subjectKey(subject.id))return;
+ if(!event.key?.startsWith(storageKey+'.subject.'))return;
+ if(event.key===subjectKey(subject.id)){
+  if(!isCyber()||!writable)return;
+  // Take the most recent snapshot without echoing a save or moving the other tab.
+  const latest=loadState().subjects.cyber;
+  if(!writable)return;
+  const key=progress.active,local=s;
+  db.subjects.cyber=latest||{};
+  useSubject('cyber');
+  const target=progress.sessions[key];
+  if(local&&target?.uid===local.uid){
+   progress.active=key;s=target;
+   if(s.list.includes(local.current))s.current=local.current;
+   if(page==='quiz'&&s.done&&!local.done)page='results';
+  }else if(page==='quiz'||page==='results'||page==='recall')page='hub';
+  if(grid.open)grid.close();
+  render(true,readFields(),false);
+  history.replaceState(view(),'');
+  return;
+ }
  refreshOtherSubjects();
  // Refresh the visible selectors without saving this tab's state back.
  if(page==='home')app.innerHTML=home();

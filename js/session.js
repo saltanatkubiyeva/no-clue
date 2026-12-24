@@ -4,7 +4,8 @@ function shuffle(list){
  return a;
 }
 const exam=()=>s?.mode==='Exam'&&!s.done;
-const state=id=>s.answers[id]??={pick:[]};
+const liveStudy=()=>sharedStudy()&&!s.done;
+const state=id=>(liveStudy()?progress.studyAnswers:s.answers)[id]??={pick:[]};
 const current=()=>s.current;
 const position=()=>s.list.indexOf(current());
 function start(mode='Study',list=ids,key='study',count=list.length,keep=false){
@@ -41,8 +42,10 @@ function showNotice(title,message){
 function restart(){
  if(isCyber()&&s.mode==='Exam')return launchCyberExam();
  const session=s,subjectId=subject.id,key=progress.active;
- confirmAction('Restart session?','Current selections will be cleared. Your study history stays saved.','Restart session',()=>{
+ const warning=sharedStudy()?'These '+s.list.length+' questions will reset in Study and the corresponding levels. History and bookmarks stay saved.':'Current selections will be cleared. Your study history stays saved.';
+ confirmAction('Restart session?',warning,'Restart session',()=>{
   if(s!==session||subject.id!==subjectId||progress.active!==key)return;
+  if(sharedStudy())for(const id of s.list)delete progress.studyAnswers[id];
   start(s.mode,key==='study'?ids:s.list,key);
  });
 }
@@ -78,7 +81,9 @@ function ready(q,r){return q.p?q.p.every((_,j)=>r.pick[j]>=0&&r.pick[j]!=null):r
 function grade(id,reveal=false){
  let q=bank[id],r=state(id);
  let ok=q.a.length===r.pick.length&&q.a.every((a,j)=>q.p?r.pick[j]===a:r.pick.includes(a));
- r.status=reveal?'Revealed':ok?(rec(id).revealedIn===s.uid?'Assisted':'Correct'):'Incorrect';
+ if(liveStudy()&&reveal)r.hinted=true;
+ const assisted=liveStudy()?r.hinted:rec(id).revealedIn===s.uid;
+ r.status=reveal?'Revealed':ok?(assisted?'Assisted':'Correct'):'Incorrect';
  r.line=reactions.assign(s,progress,id,r);
  record(id,r)
 }
@@ -88,7 +93,13 @@ function check(reveal=false){
  grade(id,reveal);render(true);
 
 }
-function resetOne(){if(!s.done){delete s.answers[current()];render(true)}}
+function resetOne(){
+ if(s.done)return;
+ const id=current();
+ if(liveStudy())progress.studyAnswers[id]={pick:[],hinted:!!state(id).hinted};
+ else delete s.answers[id];
+ render(true);
+}
 function bookmark(){let h=rec(current());h.star=!h.star;render(true)}
 function finish(){
  if(s.done)return go('results');
@@ -103,6 +114,7 @@ function finish(){
 function completeSession(){
  if(s.done)return go('results');
  if(exam())for(let id of s.list)if(state(id).pick.some(x=>x!=null&&x>=0))grade(id);
+ if(liveStudy())s.answers=structuredClone(Object.fromEntries(s.list.map(id=>[id,state(id)])));
  s.done=Date.now();
  progress.results.push({date:s.done,mode:s.mode,uid:s.uid,scores:Object.fromEntries(s.list.map(id=>[id,state(id).status||'Unanswered']))});
  go('results')

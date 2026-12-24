@@ -68,7 +68,7 @@ function hub(){
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
  <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
  <div class="bar label">Study modes</div>
- ${button(`${continuing?'Continue studying':'Start studying'}<small>${continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
+ ${button(`${continuing?'Continue studying':'Start studying'}<small>${isCyber()?studyCount(ids)+' / '+ids.length:continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
  ${isCyber()?csTracks():''}
  ${row(isCyber()?'Practice by Module':'Practice by Topic',"go('topics')")}
  ${isCyber()?row('Quick Recall',"go('recall')", (progress.recall?.known?.length||0)+' / '+ids.filter(i=>bank[i].term).length):''}
@@ -178,7 +178,7 @@ function results(){
  let n=score(s.list),ts=topics().map(t=>[t,s.list.filter(i=>bank[i].t===t)]).filter(x=>x[1].length).sort((a,b)=>score(a[1])/a[1].length-score(b[1])/b[1].length);
  return `<section class="result"><div class="big pink">${isCyber()&&s.mode==='Exam'?n+' / '+s.list.length:pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${esc(s.mode)} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
- <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):button('Restart all','start()'))}</div>${reviews()}
+ <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):sharedStudy()?button('Restart session','restart()'):isCyber()?button('Study','openQuestion(s.list[0])'):button('Restart all','start()'))}</div>${reviews()}
  <h3>Weakest ${isCyber()?'modules':'topics'} first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
  <h3>Answers</h3>${s.list.map((id,j)=>button(`<small>${j+1} · ${status(id)}</small>${esc(bank[id].q)}`,`jump('${id}')`,'item')).join('')}`
 }
