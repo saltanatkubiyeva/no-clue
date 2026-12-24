@@ -86,7 +86,7 @@ function record(id,r){
  let attempt={date:Date.now(),session:s.uid,status:r.status,answer:[...r.pick],mode:s.mode};
  h.history.push(attempt);
  h.last=r.status;
- if(r.status==='Incorrect')h.errors++;
+ if(r.status==='Incorrect'){h.errors++;delete h.archiveHidden}
  if(['Incorrect','Correct'].includes(r.status)){h.first??=attempt;h.independent=attempt}
  h.mastered=r.status==='Correct';
  if(r.status==='Revealed')h.revealedIn=s.uid;

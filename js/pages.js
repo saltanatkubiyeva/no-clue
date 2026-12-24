@@ -103,7 +103,7 @@ function filterList(p){
  let g=p==='g',l=g?s.list:ids,t=topics()[+$(p+'topic').value],v=$(p+'status').value,str=$(p+'query').value.trim().toLowerCase();
  let a=l.filter((id,j)=>{
   let h=rec(id),q=bank[id],st=g?sessionStatus(id):last(id);
-  if(!g&&page==='archive'&&(!h.errors||$('weak').checked&&h.mastered))return false;
+  if(!g&&page==='archive'&&(!h.errors||h.archiveHidden||$('weak').checked&&h.mastered))return false;
   if(t&&q.t!==t||$(p+'star').checked&&!h.star)return false;
   if(v==='Not Mastered'?!needsReview(st):v!=='All statuses'&&st!==v)return false;
   if(!str)return true;
@@ -118,7 +118,9 @@ function filterList(p){
    if(items.length)html+=`<h3>${esc(name)}</h3><div class="matrix">${items.map(i=>chip(i,l.indexOf(i))).join('')}</div>`
   }
  }else{
-  if(a.length)html+=`<div class="tools">${button('Practice · '+a.length,`practiceSelection()`,'btn hot')}</div>`;
+  const clear=page==='archive'&&ids.some(id=>rec(id).errors&&rec(id).mastered&&!rec(id).archiveHidden);
+  if(a.length||clear)html+=`<div class="tools">${a.length?button('Practice · '+a.length,'practiceSelection()','btn hot'):''}
+   ${clear?button('Clear mastered','clearMastered()','link push'):''}</div>`;
   window.practiceSelection=()=>t&&a.length===group(t).length?practiceTopic(topics().indexOf(t)):start(t||'Selection',a,'selection');
   html+=a.map(id=>{
    let q=bank[id],h=rec(id);
@@ -126,6 +128,18 @@ function filterList(p){
   }).join('')
  }
  $(p+'items').innerHTML=html
+}
+function clearMastered(){
+ const mastered=ids.filter(id=>{
+  const h=rec(id);
+  return h.errors&&h.mastered&&!h.archiveHidden;
+ });
+ if(!mastered.length)return;
+ const count=mastered.length;
+ confirmAction('Clear mastered?',`Hide ${count} mastered ${count===1?'question':'questions'} from the entire archive? Your progress, bookmarks and history stay saved. New mistakes will appear here again.`,'Clear mastered',()=>{
+  for(const id of mastered)rec(id).archiveHidden=true;
+  render(true);
+ });
 }
 function library(){
  return `<h2>${page==='archive'?'Mistake Archive':'Question Library'}</h2>${page==='archive'?button('Retry mistakes',"retry('errors')",'btn',!mistakes().length):nav('Practice by Topic','topics')} ${nav('All modes','hub')}${filters('l')}`
