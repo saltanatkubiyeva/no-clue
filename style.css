@@ -230,7 +230,7 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
 .tile:is(:hover,:focus-visible) i{transform:translate(5px,-5px)}
 .result .big canvas{width:1.58em;translate:0 -.07em;margin-block:-.11em}
 @media(max-width:900px){.tile,.tile:nth-child(even){font-size:3.8vw;padding:16px}.tile i{font-size:26px;right:16px;bottom:16px}}
-@media(max-width:560px){.tile,.tile:nth-child(even){font-size:26px;height:145px}}
+@media(max-width:560px){.tile,.tile:nth-child(even){font-size:26px;height:clamp(145px,calc(50svh - 221px),185px)}}
 
 html,html.dark{background:var(--paper)!important} .result .big{letter-spacing:-.045em}
 .result:after{opacity:.12}
