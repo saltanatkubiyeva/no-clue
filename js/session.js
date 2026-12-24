@@ -113,6 +113,6 @@ function newExam(){
  }else begin();
 }
 function retry(kind){
- const lists={errors:mistakes,missing,stars};
- start({errors:'Mistake Review',missing:'Not Mastered',stars:'Bookmarks'}[kind],lists[kind](),kind)
+ const lists={errors:mistakes,missing,unanswered,stars};
+ start({errors:'Mistake Review',missing:'Not Mastered',unanswered:'Unanswered',stars:'Bookmarks'}[kind],lists[kind](),kind)
 }

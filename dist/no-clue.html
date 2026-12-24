@@ -3820,8 +3820,16 @@ function useSubject(id){
 useSubject(db.active);
 const rec=id=>records[id]??={history:[],errors:0,mastered:false};
 const last=id=>rec(id).last||'Unanswered';
-const mistakes=()=>ids.filter(i=>rec(i).errors&&!rec(i).mastered);
-const missing=()=>ids.filter(i=>!rec(i).mastered);
+function unresolved(id){
+ const h=rec(id);
+ if(!h.errors||h.mastered)return false;
+ const latest=h.independent||h.history?.slice().reverse().find(a=>['Correct','Incorrect'].includes(a.status));
+ return latest?.status!=='Correct';
+}
+const mistakes=()=>ids.filter(unresolved);
+const needsReview=status=>['Incorrect','Revealed','Assisted'].includes(status);
+const missing=()=>ids.filter(i=>needsReview(last(i)));
+const unanswered=()=>ids.filter(i=>last(i)==='Unanswered');
 const stars=()=>ids.filter(i=>rec(i).star);
 function record(id,r){
  let h=rec(id);
@@ -4069,8 +4077,8 @@ function newExam(){
  }else begin();
 }
 function retry(kind){
- const lists={errors:mistakes,missing,stars};
- start({errors:'Mistake Review',missing:'Not Mastered',stars:'Bookmarks'}[kind],lists[kind](),kind)
+ const lists={errors:mistakes,missing,unanswered,stars};
+ start({errors:'Mistake Review',missing:'Not Mastered',unanswered:'Unanswered',stars:'Bookmarks'}[kind],lists[kind](),kind)
 }
 </script>
 <script>const $=id=>document.getElementById(id),menu=$('menu'),grid=$('grid'),app=$('app');
@@ -4099,6 +4107,7 @@ function summary(list=ids,status=last){
 function reviews(){
  return `<div class="tools">${button('Retry mistakes · '+mistakes().length,"retry('errors')",'btn',!mistakes().length)}
  ${button('Not Mastered · '+missing().length,"retry('missing')",'btn',!missing().length)}
+ ${button('Unanswered · '+unanswered().length,"retry('unanswered')",'btn',!unanswered().length)}
  ${button('Bookmarks · '+stars().length,"retry('stars')",'btn',!stars().length)}
  ${nav('By topic','topics')+nav('Exam Mode','setup')+nav('Home','home')}</div>`
 }
@@ -4111,7 +4120,7 @@ function hub(){
  const continuing=study&&!study.done;
  const positionText=r=>String(r.list.indexOf(r.current)+1).padStart(2,'0')+' / '+r.list.length;
  const pending=sessions.filter(([k,r])=>k!=='study'&&!r.done);
- const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Bookmarks','stars',stars()]];
+ const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Unanswered','unanswered',unanswered()],['Bookmarks','stars',stars()]];
  return `<section class="hub"><h2>${esc(subject.name)}</h2>
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
  <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
@@ -4179,7 +4188,7 @@ function filterList(p){
   let h=rec(id),q=bank[id],st=g?sessionStatus(id):last(id);
   if(!g&&page==='archive'&&(!h.errors||$('weak').checked&&h.mastered))return false;
   if(t&&q.t!==t||$(p+'star').checked&&!h.star)return false;
-  if(v==='Not Mastered'?h.mastered:v!=='All statuses'&&st!==v)return false;
+  if(v==='Not Mastered'?!needsReview(st):v!=='All statuses'&&st!==v)return false;
   if(!str)return true;
   if(str.startsWith('#'))return q.n===Number(str.slice(1));
   if(/^\d+$/.test(str))return j+1===+str||!g&&q.n===+str;
@@ -4469,7 +4478,7 @@ app.addEventListener('input',event=>{
    const subject=subjects.find(x=>x.id===id);
    requireValid(subject&&object(p.records)&&object(p.sessions)&&Array.isArray(p.results)&&typeof p.active==='string'&&!Object.hasOwn(Object.prototype,p.active));
    const questions=new Map(subject.questions.map(q=>[q.id,q]));
-   const modes=['Study','Exam','Mistake Review','Not Mastered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
+   const modes=['Study','Exam','Mistake Review','Not Mastered','Unanswered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
    requireValid(!p.recentLines||Array.isArray(p.recentLines));
    for(const h of Object.values(p.records)){
     requireValid(Array.isArray(h.history)&&Number.isInteger(h.errors)&&(!h.last||statuses.includes(h.last)));

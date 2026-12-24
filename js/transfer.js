@@ -26,7 +26,7 @@ const progressTransfer=(()=>{
    const subject=subjects.find(x=>x.id===id);
    requireValid(subject&&object(p.records)&&object(p.sessions)&&Array.isArray(p.results)&&typeof p.active==='string'&&!Object.hasOwn(Object.prototype,p.active));
    const questions=new Map(subject.questions.map(q=>[q.id,q]));
-   const modes=['Study','Exam','Mistake Review','Not Mastered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
+   const modes=['Study','Exam','Mistake Review','Not Mastered','Unanswered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
    requireValid(!p.recentLines||Array.isArray(p.recentLines));
    for(const h of Object.values(p.records)){
     requireValid(Array.isArray(h.history)&&Number.isInteger(h.errors)&&(!h.last||statuses.includes(h.last)));

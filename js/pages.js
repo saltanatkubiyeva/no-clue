@@ -24,6 +24,7 @@ function summary(list=ids,status=last){
 function reviews(){
  return `<div class="tools">${button('Retry mistakes · '+mistakes().length,"retry('errors')",'btn',!mistakes().length)}
  ${button('Not Mastered · '+missing().length,"retry('missing')",'btn',!missing().length)}
+ ${button('Unanswered · '+unanswered().length,"retry('unanswered')",'btn',!unanswered().length)}
  ${button('Bookmarks · '+stars().length,"retry('stars')",'btn',!stars().length)}
  ${nav('By topic','topics')+nav('Exam Mode','setup')+nav('Home','home')}</div>`
 }
@@ -36,7 +37,7 @@ function hub(){
  const continuing=study&&!study.done;
  const positionText=r=>String(r.list.indexOf(r.current)+1).padStart(2,'0')+' / '+r.list.length;
  const pending=sessions.filter(([k,r])=>k!=='study'&&!r.done);
- const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Bookmarks','stars',stars()]];
+ const review=[['Mistakes','errors',mistakes()],['Not Mastered','missing',missing()],['Unanswered','unanswered',unanswered()],['Bookmarks','stars',stars()]];
  return `<section class="hub"><h2>${esc(subject.name)}</h2>
  ${track(ids.filter(i=>rec(i).last).length,ids.length)}${summary()}
  <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
@@ -104,7 +105,7 @@ function filterList(p){
   let h=rec(id),q=bank[id],st=g?sessionStatus(id):last(id);
   if(!g&&page==='archive'&&(!h.errors||$('weak').checked&&h.mastered))return false;
   if(t&&q.t!==t||$(p+'star').checked&&!h.star)return false;
-  if(v==='Not Mastered'?h.mastered:v!=='All statuses'&&st!==v)return false;
+  if(v==='Not Mastered'?!needsReview(st):v!=='All statuses'&&st!==v)return false;
   if(!str)return true;
   if(str.startsWith('#'))return q.n===Number(str.slice(1));
   if(/^\d+$/.test(str))return j+1===+str||!g&&q.n===+str;

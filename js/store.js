@@ -70,8 +70,16 @@ function useSubject(id){
 useSubject(db.active);
 const rec=id=>records[id]??={history:[],errors:0,mastered:false};
 const last=id=>rec(id).last||'Unanswered';
-const mistakes=()=>ids.filter(i=>rec(i).errors&&!rec(i).mastered);
-const missing=()=>ids.filter(i=>!rec(i).mastered);
+function unresolved(id){
+ const h=rec(id);
+ if(!h.errors||h.mastered)return false;
+ const latest=h.independent||h.history?.slice().reverse().find(a=>['Correct','Incorrect'].includes(a.status));
+ return latest?.status!=='Correct';
+}
+const mistakes=()=>ids.filter(unresolved);
+const needsReview=status=>['Incorrect','Revealed','Assisted'].includes(status);
+const missing=()=>ids.filter(i=>needsReview(last(i)));
+const unanswered=()=>ids.filter(i=>last(i)==='Unanswered');
 const stars=()=>ids.filter(i=>rec(i).star);
 function record(id,r){
  let h=rec(id);
