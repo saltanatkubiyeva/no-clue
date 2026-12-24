@@ -69,6 +69,7 @@ function stepButtons(j,total){
 }
 function quiz(){
  let id=current(),q=bank[id],r=state(id),j=position(),total=s.list.length,locked=r.status||s.done;
+ reactions.watch(s,r);
  let n=s.list.filter(i=>exam()?sessionStatus(i)==='Answered':!!state(i).status).length;
  let selected=r.pick.filter(x=>x!=null&&x>=0).length;
  return `<section class="quiz">
