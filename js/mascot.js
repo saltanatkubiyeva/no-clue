@@ -234,14 +234,3 @@ function mount(){
 }
 return {mount,mood,replay:()=>animate(active,false,true)}
 })();function pulse2(t,a,b){return Math.sin(Math.PI*Math.max(0,Math.min(1,(t-a)/(b-a))))}
-
-function enterTile(tile,id){
- const open=()=>{useSubject(id);go('hub')};
- const hero=document.querySelector('.mascot-home canvas');
- if(!hero||matchMedia('(prefers-reduced-motion:reduce)').matches)return open();
- if(tile.parentElement.dataset.busy)return;
- tile.parentElement.dataset.busy='1';
- const a=hero.getBoundingClientRect(),b=tile.querySelector('i').getBoundingClientRect();
- const el=document.createElement('i');el.className='flying-pixel';document.body.append(el);
- el.animate([{transform:'translate('+(a.left+a.width*5/6)+'px,'+(a.top+a.height*.24)+'px)'},{transform:'translate('+(b.left+b.width/2)+'px,'+(b.top+b.height/2)+'px) scale(.5)',background: getComputedStyle(tile).color}],{duration:280,easing:'ease-in'}).onfinish=()=>{el.remove();if(tile.isConnected)open()};
-}
