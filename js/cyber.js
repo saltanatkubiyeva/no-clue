@@ -110,10 +110,11 @@ function repeatDeck(){
 function csFeedback(q,format,intro,items){
  const text=[q.q,...q.o,q.ru].join(' ');
  const terms=text.match(/[A-Za-z0-9]+(?:[+/-][A-Za-z0-9]+)*/g)||[];
- const extras=[...new Set(terms)].filter(k=>Object.hasOwn(csGlossary,k)&&!q.ru.includes(csGlossary[k])&&!(k==='MAC'&&q.module===13));
+ const expansion=k=>k==='AV'&&q.module===25?'Attack Vector':csGlossary[k];
+ const extras=[...new Set(terms)].filter(k=>Object.hasOwn(csGlossary,k)&&!q.ru.includes(expansion(k))&&!(k==='MAC'&&q.module===13));
  const shared=q.term?.startsWith('ISO/IEC')?' ('+q.full+')':'';
  const lines=items.map(v=>'<li>'+format(shared?v.replace(shared,''):v)+'</li>').join('');
  return '<p lang="ru">'+format(intro)+'</p>'+
  (lines?'<details class="cs-extra"><summary>Compare options</summary><ul lang="ru" class="comparisons">'+lines+'</ul></details>':'')+
- (extras.length?'<details class="cs-extra"><summary>Abbreviations</summary>'+extras.map(k=>'<p><b>'+esc(k)+'</b> — '+esc(csGlossary[k])+'</p>').join('')+'</details>':'');
+ (extras.length?'<details class="cs-extra"><summary>Abbreviations</summary>'+extras.map(k=>'<p><b>'+esc(k)+'</b> — '+esc(expansion(k))+'</p>').join('')+'</details>':'');
 }

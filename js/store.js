@@ -148,11 +148,22 @@ function useSubject(id){
  // Reconcile new and retired questions without dropping their history.
  for(const [key,r] of Object.entries(progress.sessions)){
   r.list=r.list.filter(i=>bank[i]);
-  if(!r.done&&(key==='study'||sharedStudy(key))){
-   const relevant=i=>key==='study'||key==='level-'+bank[i].level;
+  const moduleView=subject.id==='cyber'&&key.startsWith('module-');
+  if(!r.done&&(key==='study'||sharedStudy(key)||moduleView)){
+   const relevant=i=>moduleView?bank[i].t===r.mode:key==='study'||key==='level-'+bank[i].level;
    r.list=r.list.filter(relevant);
-   const listed=new Set(r.list);
-   r.list.push(...ids.filter(i=>relevant(i)&&!listed.has(i)));
+   const listed=new Set(r.list),target=ids.filter(relevant);
+   if(target.length!==listed.size){
+    // Keep the current ID and any shuffled order. Insert additions near their module.
+    const rank=new Map(target.map((id,n)=>[id,n]));
+    const ordered=r.list.every((id,n)=>!n||rank.get(r.list[n-1])<rank.get(id));
+    if(ordered)r.list=target;
+    else for(const id of target){
+     if(listed.has(id))continue;
+     const at=r.list.findLastIndex(old=>bank[old].module===bank[id].module);
+     r.list.splice(at<0?r.list.length:at+1,0,id);
+    }
+   }
   }
   if(!r.list.length){delete progress.sessions[key];continue}
   if(!r.list.includes(r.current))r.current=r.list[0];
