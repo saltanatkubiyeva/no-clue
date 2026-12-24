@@ -141,7 +141,13 @@ async function copyQuestion(btn){
   let copied=false;
   try{field.select();field.setSelectionRange(0,text.length);copied=document.execCommand('copy')}
   catch{}finally{field.remove();btn.focus({preventScroll:true})}
-  if(!copied){window.prompt('Copy question and options',text);return}
+  if(!copied){
+   const dlg=document.getElementById('copy-dialog'),copy=document.getElementById('copy-text');
+   copy.value=text;
+   if(!dlg.open)dlg.showModal();
+   copy.focus({preventScroll:true});copy.select();
+   return;
+  }
  }
  btn.classList.add('copied');
  btn.setAttribute('aria-label','Copied');

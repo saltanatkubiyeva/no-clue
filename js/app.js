@@ -31,7 +31,7 @@ function render(stay=false,fields=stay?readFields():{}){
  save()
 }
 document.addEventListener('keydown',e=>{
- if(page!=='quiz'||menu.open||grid.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
+ if(page!=='quiz'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
  if(e.key==='ArrowLeft')moveByIndex(-1);
  else if(e.key==='ArrowRight')moveByIndex(1);
  else if(e.key==='Enter')check();

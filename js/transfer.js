@@ -59,14 +59,14 @@ const progressTransfer=(()=>{
    pending=data;
    $('import-stats').textContent='Attempts: '+attempts+' · Bookmarks: '+stars;
    dialog.showModal();
-  }catch{alert('Invalid or incompatible progress file. Nothing changed.')}
+  }catch{showNotice('Invalid progress file','Invalid or incompatible progress file. Nothing changed.')}
  };
  dialog.onclose=()=>{pending=null};
  function apply(){
   if(!pending)return;
   const p=pending.subjects[pending.active],session=p.sessions[p.active];
   try{localStorage.setItem(storageKey,JSON.stringify(pending))}
-  catch{alert('Could not save progress. Check available browser storage.');return}
+  catch{showNotice('Could not save progress','Check available browser storage.');return}
   history.replaceState(session?{page:session.done?'results':'quiz',subject:pending.active,key:p.active,uid:session.uid,question:session.current}:{page:'hub',subject:pending.active},'');
   location.reload();
  }

@@ -16,9 +16,30 @@ function start(mode='Study',list=ids,key='study',count=list.length,keep=false){
  progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz');
 }
 function resume(key){progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz')}
+function confirmAction(title,message,label,onConfirm){
+ const dlg=document.getElementById('action-dialog');
+ if(dlg.open)return;
+ document.getElementById('action-title').textContent=title;
+ document.getElementById('action-description').textContent=message;
+ document.getElementById('action-confirm').textContent=label;
+ dlg.returnValue='';
+ dlg.onclose=()=>{
+  if(dlg.returnValue==='confirm')onConfirm();
+ };
+ dlg.showModal();
+}
+function showNotice(title,message){
+ const dlg=document.getElementById('notice-dialog');
+ document.getElementById('notice-title').textContent=title;
+ document.getElementById('notice-description').textContent=message;
+ if(!dlg.open)dlg.showModal();
+}
 function restart(){
- if(!confirm('Restart this session? Current selections will be cleared. Your study history stays saved.'))return;
- start(s.mode,progress.active==='study'?ids:s.list,progress.active)
+ const session=s,subjectId=subject.id,key=progress.active;
+ confirmAction('Restart session?','Current selections will be cleared. Your study history stays saved.','Restart session',()=>{
+  if(s!==session||subject.id!==subjectId||progress.active!==key)return;
+  start(s.mode,key==='study'?ids:s.list,key);
+ });
 }
 function jump(id){
  if(!s.list.includes(id))return;
@@ -66,7 +87,15 @@ function bookmark(){let h=rec(current());h.star=!h.star;render(true)}
 function finish(){
  if(s.done)return go('results');
  let skipped=s.list.filter(id=>exam()?!state(id).pick.some(x=>x!=null&&x>=0):!state(id).status).length;
- if(!confirm('Finish '+s.mode+'? '+skipped+' unanswered. Your results will be saved.'))return;
+ const session=s,subjectId=subject.id;
+ const label=exam()?'Finish exam':'Finish session';
+ confirmAction(label+'?',skipped+' unanswered. Your results will be saved.',label,()=>{
+  if(s!==session||subject.id!==subjectId||s.done)return;
+  completeSession();
+ });
+}
+function completeSession(){
+ if(s.done)return go('results');
  if(exam())for(let id of s.list)if(state(id).pick.some(x=>x!=null&&x>=0))grade(id);
  s.done=Date.now();
  progress.results.push({date:s.done,mode:s.mode,uid:s.uid,scores:Object.fromEntries(s.list.map(id=>[id,state(id).status||'Unanswered']))});
@@ -74,9 +103,14 @@ function finish(){
 }
 function newExam(){
  let field=document.querySelector('#size');
- if(!field.reportValidity())return;
- if(progress.sessions.exam&&!progress.sessions.exam.done&&!confirm('Replace the unfinished exam?'))return;
- start('Exam',ids,'exam',Number(field.value))
+ if(!field.validity.valid){showNotice('Invalid question count','Choose a whole number between 1 and '+ids.length+'.');return;}
+ const count=Number(field.value),subjectId=subject.id,previous=progress.sessions.exam;
+ const begin=()=>{if(subject.id===subjectId)start('Exam',ids,'exam',count)};
+ if(previous&&!previous.done){
+  confirmAction('Replace unfinished exam?','Your current exam selections will be cleared. Your study history stays saved.','Replace exam',()=>{
+   if(subject.id===subjectId&&progress.sessions.exam===previous)begin();
+  });
+ }else begin();
 }
 function retry(kind){
  const lists={errors:mistakes,missing,stars};

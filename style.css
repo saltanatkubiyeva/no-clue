@@ -166,7 +166,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 
 .subject-reset{display:flex;justify-content:flex-end;margin:-6px 0 8px}.reset-progress{font:12px/1.5 Geist,Inter,sans-serif;color:var(--hint);border:0;background:transparent;padding:8px 0 8px 12px}.reset-progress span{font-size:15px;margin-left:4px}.reset-progress:hover{color:var(--pink)}
 
-#reset-dialog{text-align:left;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}#reset-dialog h2{font-size:30px;margin:0 0 10px;line-height:1.1}#reset-dialog p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}#reset-dialog p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){#reset-dialog{padding:20px}}
+:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog){text-align:left;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) h2{font-size:30px;margin:0 0 10px;line-height:1.1}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog){padding:20px}}
 
 /* Telegram iOS resizes its embedded web view as browser controls move. */
 html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(--head-height)}html.telegram-ios body>header{position:fixed;top:var(--visual-top,0px);left:0;right:0;margin:0 auto;max-width:1136px;padding-inline:clamp(16px,3.2vw,34px);width:100%}html.telegram-ios body>header::before{content:"";position:absolute;inset:-96px 0 100%;background:var(--paper);pointer-events:none}html.telegram-ios .sticky-index{top:calc(var(--head-height) + var(--visual-top,0px))}
@@ -176,3 +176,5 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
 .copy-question{display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 2px auto;color:var(--hint);border-radius:50%}
 .copy-question .copied-mark,.copy-question.copied g{display:none}
 .copy-question.copied .copied-mark{display:block;color:var(--yes)}
+
+#copy-dialog textarea{display:block;width:100%;resize:vertical;max-height:42dvh;min-height:100px;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.5;box-sizing:border-box}#copy-dialog textarea:focus-visible{outline:2px solid var(--link);outline-offset:2px}

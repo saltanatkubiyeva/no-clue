@@ -356,7 +356,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;font-size:14px}.act
 
 .subject-reset{display:flex;justify-content:flex-end;margin:-6px 0 8px}.reset-progress{font:12px/1.5 Geist,Inter,sans-serif;color:var(--hint);border:0;background:transparent;padding:8px 0 8px 12px}.reset-progress span{font-size:15px;margin-left:4px}.reset-progress:hover{color:var(--pink)}
 
-#reset-dialog{text-align:left;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}#reset-dialog h2{font-size:30px;margin:0 0 10px;line-height:1.1}#reset-dialog p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}#reset-dialog p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){#reset-dialog{padding:20px}}
+:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog){text-align:left;max-width:440px;width:min(92%,440px);padding:26px;border:1px solid var(--line);border-radius:8px}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) h2{font-size:30px;margin:0 0 10px;line-height:1.1}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) p{font-size:14px;line-height:1.6;color:var(--hint);margin:0 0 22px}:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog) p strong{color:var(--ink)}.reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.reset-dialog-actions .btn{min-height:44px;text-align:center}@media(max-width:400px){:is(#reset-dialog,#action-dialog,#notice-dialog,#copy-dialog){padding:20px}}
 
 /* Telegram iOS resizes its embedded web view as browser controls move. */
 html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(--head-height)}html.telegram-ios body>header{position:fixed;top:var(--visual-top,0px);left:0;right:0;margin:0 auto;max-width:1136px;padding-inline:clamp(16px,3.2vw,34px);width:100%}html.telegram-ios body>header::before{content:"";position:absolute;inset:-96px 0 100%;background:var(--paper);pointer-events:none}html.telegram-ios .sticky-index{top:calc(var(--head-height) + var(--visual-top,0px))}
@@ -366,6 +366,8 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
 .copy-question{display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 2px auto;color:var(--hint);border-radius:50%}
 .copy-question .copied-mark,.copy-question.copied g{display:none}
 .copy-question.copied .copied-mark{display:block;color:var(--yes)}
+
+#copy-dialog textarea{display:block;width:100%;resize:vertical;max-height:42dvh;min-height:100px;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.5;box-sizing:border-box}#copy-dialog textarea:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 </style></head>
 <body><header><button class="logo" onclick="go('home')">no clue<span>.</span></button><button class="icon" aria-label="Study menu" onclick="menu.showModal()">☷</button><button id="sun" role="switch" aria-label="Dark mode" aria-checked="false" title="Switch to dark mode" onclick="theme()">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg>
@@ -383,6 +385,9 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
 </dialog>
 <dialog id="menu"></dialog><dialog id="grid"></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><form method="dialog"><h2 id="reset-title">Start over?</h2><p id="reset-description">All attempts, exam results, bookmarks and saved progress for this subject will be deleted. This cannot be undone.</p><div class="reset-dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn hot" value="reset">Reset progress</button></div></form></dialog>
+<dialog id="action-dialog" aria-labelledby="action-title" aria-describedby="action-description"><form method="dialog"><h2 id="action-title">Finish session?</h2><p id="action-description"></p><div class="reset-dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn hot" value="confirm" id="action-confirm">Finish session</button></div></form></dialog>
+<dialog id="notice-dialog" aria-labelledby="notice-title" aria-describedby="notice-description"><form method="dialog"><h2 id="notice-title"></h2><p id="notice-description"></p><div class="reset-dialog-actions"><button class="btn hot" autofocus>OK</button></div></form></dialog>
+<dialog id="copy-dialog" aria-labelledby="copy-title" aria-describedby="copy-description"><form method="dialog"><h2 id="copy-title">Copy question</h2><p id="copy-description">Select and copy the text below.</p><textarea id="copy-text" aria-label="Question and options" readonly rows="7"></textarea><div class="reset-dialog-actions"><button class="btn hot" autofocus>Done</button></div></form></dialog>
 <script>const networks = [
   {
     "n": 70,
@@ -3967,9 +3972,30 @@ function start(mode='Study',list=ids,key='study',count=list.length,keep=false){
  progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz');
 }
 function resume(key){progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz')}
+function confirmAction(title,message,label,onConfirm){
+ const dlg=document.getElementById('action-dialog');
+ if(dlg.open)return;
+ document.getElementById('action-title').textContent=title;
+ document.getElementById('action-description').textContent=message;
+ document.getElementById('action-confirm').textContent=label;
+ dlg.returnValue='';
+ dlg.onclose=()=>{
+  if(dlg.returnValue==='confirm')onConfirm();
+ };
+ dlg.showModal();
+}
+function showNotice(title,message){
+ const dlg=document.getElementById('notice-dialog');
+ document.getElementById('notice-title').textContent=title;
+ document.getElementById('notice-description').textContent=message;
+ if(!dlg.open)dlg.showModal();
+}
 function restart(){
- if(!confirm('Restart this session? Current selections will be cleared. Your study history stays saved.'))return;
- start(s.mode,progress.active==='study'?ids:s.list,progress.active)
+ const session=s,subjectId=subject.id,key=progress.active;
+ confirmAction('Restart session?','Current selections will be cleared. Your study history stays saved.','Restart session',()=>{
+  if(s!==session||subject.id!==subjectId||progress.active!==key)return;
+  start(s.mode,key==='study'?ids:s.list,key);
+ });
 }
 function jump(id){
  if(!s.list.includes(id))return;
@@ -4017,7 +4043,15 @@ function bookmark(){let h=rec(current());h.star=!h.star;render(true)}
 function finish(){
  if(s.done)return go('results');
  let skipped=s.list.filter(id=>exam()?!state(id).pick.some(x=>x!=null&&x>=0):!state(id).status).length;
- if(!confirm('Finish '+s.mode+'? '+skipped+' unanswered. Your results will be saved.'))return;
+ const session=s,subjectId=subject.id;
+ const label=exam()?'Finish exam':'Finish session';
+ confirmAction(label+'?',skipped+' unanswered. Your results will be saved.',label,()=>{
+  if(s!==session||subject.id!==subjectId||s.done)return;
+  completeSession();
+ });
+}
+function completeSession(){
+ if(s.done)return go('results');
  if(exam())for(let id of s.list)if(state(id).pick.some(x=>x!=null&&x>=0))grade(id);
  s.done=Date.now();
  progress.results.push({date:s.done,mode:s.mode,uid:s.uid,scores:Object.fromEntries(s.list.map(id=>[id,state(id).status||'Unanswered']))});
@@ -4025,9 +4059,14 @@ function finish(){
 }
 function newExam(){
  let field=document.querySelector('#size');
- if(!field.reportValidity())return;
- if(progress.sessions.exam&&!progress.sessions.exam.done&&!confirm('Replace the unfinished exam?'))return;
- start('Exam',ids,'exam',Number(field.value))
+ if(!field.validity.valid){showNotice('Invalid question count','Choose a whole number between 1 and '+ids.length+'.');return;}
+ const count=Number(field.value),subjectId=subject.id,previous=progress.sessions.exam;
+ const begin=()=>{if(subject.id===subjectId)start('Exam',ids,'exam',count)};
+ if(previous&&!previous.done){
+  confirmAction('Replace unfinished exam?','Your current exam selections will be cleared. Your study history stays saved.','Replace exam',()=>{
+   if(subject.id===subjectId&&progress.sessions.exam===previous)begin();
+  });
+ }else begin();
 }
 function retry(kind){
  const lists={errors:mistakes,missing,stars};
@@ -4319,7 +4358,13 @@ async function copyQuestion(btn){
   let copied=false;
   try{field.select();field.setSelectionRange(0,text.length);copied=document.execCommand('copy')}
   catch{}finally{field.remove();btn.focus({preventScroll:true})}
-  if(!copied){window.prompt('Copy question and options',text);return}
+  if(!copied){
+   const dlg=document.getElementById('copy-dialog'),copy=document.getElementById('copy-text');
+   copy.value=text;
+   if(!dlg.open)dlg.showModal();
+   copy.focus({preventScroll:true});copy.select();
+   return;
+  }
  }
  btn.classList.add('copied');
  btn.setAttribute('aria-label','Copied');
@@ -4457,14 +4502,14 @@ app.addEventListener('input',event=>{
    pending=data;
    $('import-stats').textContent='Attempts: '+attempts+' · Bookmarks: '+stars;
    dialog.showModal();
-  }catch{alert('Invalid or incompatible progress file. Nothing changed.')}
+  }catch{showNotice('Invalid progress file','Invalid or incompatible progress file. Nothing changed.')}
  };
  dialog.onclose=()=>{pending=null};
  function apply(){
   if(!pending)return;
   const p=pending.subjects[pending.active],session=p.sessions[p.active];
   try{localStorage.setItem(storageKey,JSON.stringify(pending))}
-  catch{alert('Could not save progress. Check available browser storage.');return}
+  catch{showNotice('Could not save progress','Check available browser storage.');return}
   history.replaceState(session?{page:session.done?'results':'quiz',subject:pending.active,key:p.active,uid:session.uid,question:session.current}:{page:'hub',subject:pending.active},'');
   location.reload();
  }
@@ -4504,7 +4549,7 @@ function render(stay=false,fields=stay?readFields():{}){
  save()
 }
 document.addEventListener('keydown',e=>{
- if(page!=='quiz'||menu.open||grid.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
+ if(page!=='quiz'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,select,textarea,[contenteditable],button'))return;
  if(e.key==='ArrowLeft')moveByIndex(-1);
  else if(e.key==='ArrowRight')moveByIndex(1);
  else if(e.key==='Enter')check();
