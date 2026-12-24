@@ -372,6 +372,15 @@ html.telegram-ios{scrollbar-gutter:auto}html.telegram-ios body{padding-top:var(-
 </button></header>
 <div id="warning" hidden>Storage unavailable. Changes may be lost when you close this tab.</div>
 <main id="app"></main><footer>NO CLUE © 2026</footer>
+<input id="progress-file" hidden type="file" accept=".json,application/json">
+<dialog id="import-dialog" aria-labelledby="import-title">
+ <h2 id="import-title">Import progress?</h2>
+ <p id="import-stats"></p>
+ <p>This replaces all progress and settings in this browser.</p>
+ <button class="btn" onclick="progressTransfer.download()">Save current progress</button>
+ <div class="tools"><button class="btn" autofocus onclick="this.closest('dialog').close()">Cancel</button>
+ <button class="btn hot" onclick="progressTransfer.apply()">Replace progress</button></div>
+</dialog>
 <dialog id="menu"></dialog><dialog id="grid"></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><form method="dialog"><h2 id="reset-title">Start over?</h2><p id="reset-description">All attempts, exam results, bookmarks and saved progress for this subject will be deleted. This cannot be undone.</p><div class="reset-dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn hot" value="reset">Reset progress</button></div></form></dialog>
 <script>const networks = [
@@ -4387,6 +4396,81 @@ app.addEventListener('input',event=>{
  if(viewFields.includes(event.target.id))rememberView();
 });
 </script>
+<script>const progressTransfer=(()=>{
+ const file=$('progress-file'),dialog=$('import-dialog');
+ let pending;
+ function download(){
+  const blob=new Blob([JSON.stringify({format:'no-clue-progress',version:1,created:new Date().toISOString(),data:db})],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='no-clue-progress.json';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ }
+ function requireValid(ok){if(!ok)throw Error('Invalid progress')}
+ const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const statuses=['Correct','Incorrect','Revealed','Assisted'];
+ const picks=a=>Array.isArray(a)&&a.every(x=>x===null||Number.isInteger(x)&&x>=-1);
+ function validate(raw){
+  const bundle=JSON.parse(raw,(k,v)=>{
+   requireValid(!Object.hasOwn(Object.prototype,k)&&k!=='prototype'&&!/[<>"`]/.test(k));
+   if(typeof v==='string')requireValid(!/[<>"`]/.test(v));
+   return v;
+  });
+  const data=bundle.data;
+  requireValid(bundle.format==='no-clue-progress'&&bundle.version===1&&data.version===2&&object(data.subjects));
+  requireValid(Object.hasOwn(data.subjects,data.active)&&subjects.some(x=>x.id===data.active&&x.questions.length));
+  let attempts=0,stars=0;
+  for(const [id,p] of Object.entries(data.subjects)){
+   const subject=subjects.find(x=>x.id===id);
+   requireValid(subject&&object(p.records)&&object(p.sessions)&&Array.isArray(p.results)&&typeof p.active==='string'&&!Object.hasOwn(Object.prototype,p.active));
+   const questions=new Map(subject.questions.map(q=>[q.id,q]));
+   const modes=['Study','Exam','Mistake Review','Not Mastered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
+   requireValid(!p.recentLines||Array.isArray(p.recentLines));
+   for(const h of Object.values(p.records)){
+    requireValid(Array.isArray(h.history)&&Number.isInteger(h.errors)&&(!h.last||statuses.includes(h.last)));
+    for(const a of h.history)requireValid(statuses.includes(a.status)&&picks(a.answer)&&Number.isFinite(a.date));
+    attempts+=h.history.length;if(h.star)stars++;
+   }
+   for(const session of Object.values(p.sessions)){
+    requireValid(modes.includes(session.mode)&&Number.isFinite(session.uid)&&object(session.answers)&&object(session.order));
+    requireValid(Array.isArray(session.list)&&session.list.includes(session.current)&&session.list.every(k=>questions.has(k)));
+    if(session.run)requireValid(Array.isArray(session.run.seen));
+    for(const [k,r] of Object.entries(session.answers)){
+     requireValid(questions.has(k)&&picks(r.pick)&&(!r.status||statuses.includes(r.status))&&(!r.line||typeof r.line==='string'));
+    }
+    for(const [k,order] of Object.entries(session.order)){
+     const n=questions.get(k)?.o.length;
+     requireValid(Array.isArray(order)&&order.length===n&&new Set(order).size===n&&order.every(j=>Number.isInteger(j)&&j>=0&&j<n));
+    }
+   }
+   for(const r of p.results)requireValid(object(r.scores)&&Number.isFinite(r.date)&&typeof r.mode==='string');
+  }
+  return {data,attempts,stars};
+ }
+ file.onchange=async()=>{
+  const selected=file.files[0];file.value='';
+  if(!selected)return;
+  pending=null;
+  try{
+   requireValid(selected.size<16*1024*1024);
+   const {data,attempts,stars}=validate(await selected.text());
+   pending=data;
+   $('import-stats').textContent='Attempts: '+attempts+' · Bookmarks: '+stars;
+   dialog.showModal();
+  }catch{alert('Invalid or incompatible progress file. Nothing changed.')}
+ };
+ dialog.onclose=()=>{pending=null};
+ function apply(){
+  if(!pending)return;
+  const p=pending.subjects[pending.active],session=p.sessions[p.active];
+  try{localStorage.setItem(storageKey,JSON.stringify(pending))}
+  catch{alert('Could not save progress. Check available browser storage.');return}
+  history.replaceState(session?{page:session.done?'results':'quiz',subject:pending.active,key:p.active,uid:session.uid,question:session.current}:{page:'hub',subject:pending.active},'');
+  location.reload();
+ }
+ return {download,apply};
+})();
+</script>
 <script>let page='home';
 const pages={home,hub,topics:topicPage,library,archive:library,setup,quiz,results};
 window.addEventListener('resize',()=>{
@@ -4403,7 +4487,10 @@ function render(stay=false,fields=stay?readFields():{}){
 
  menu.innerHTML=`<div class="flex"><strong>no clue.</strong>${button('×','menu.close()','round push')}</div>
  ${row('Home',"go('home')")+row(subject.name,"go('hub')")+(s?row('Current session','resume(progress.active)'):'')+row('Question Library',"go('library')")+row('Mistake Archive',"go('archive')")+row('Exam Mode',"go('setup')")}
- ${settings()}<div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
+ ${settings()}<div class="tools">
+ ${button('Export progress','progressTransfer.download()')}
+ <button class="btn" onclick="document.getElementById('progress-file').click()">Import progress</button></div>
+ <div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
  app.innerHTML=pages[page]();
  applyFields(fields);
  if(page==='library'||page==='archive')filterList('l');

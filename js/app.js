@@ -14,7 +14,10 @@ function render(stay=false,fields=stay?readFields():{}){
 
  menu.innerHTML=`<div class="flex"><strong>no clue.</strong>${button('×','menu.close()','round push')}</div>
  ${row('Home',"go('home')")+row(subject.name,"go('hub')")+(s?row('Current session','resume(progress.active)'):'')+row('Question Library',"go('library')")+row('Mistake Archive',"go('archive')")+row('Exam Mode',"go('setup')")}
- ${settings()}<div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
+ ${settings()}<div class="tools">
+ ${button('Export progress','progressTransfer.download()')}
+ <button class="btn" onclick="document.getElementById('progress-file').click()">Import progress</button></div>
+ <div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
  app.innerHTML=pages[page]();
  applyFields(fields);
  if(page==='library'||page==='archive')filterList('l');
