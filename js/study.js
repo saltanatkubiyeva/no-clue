@@ -52,10 +52,10 @@ function refreshMatchingSelection(q,r){
 function exhibits(q){return `<div class="scroll">${q.im.map((src,j)=>`<img class="exhibit" onclick="this.classList.toggle('zoom')" src="${src}" alt="Source exhibit ${q.n}.${j+1}">`).join('')}</div>`}
 function feedback(q,r){
  if(!r.status&&!s.done)return '';
- const label=reactions.savedLine(s,progress,q.id,r)??'Skipped';
+ const label=reactions.savedLine(s,progress,q.id,r)??(r.status||'Skipped');
  const [intro,...items]=q.ru.split('\n- ');
  const format=text=>esc(text).replace(/\*\*([^*]+)\*\*|\b([A-Z][A-Z0-9-]{1,})\b/g,(_,name,abbr)=>`<strong>${name||abbr}</strong>`);
- const reason=`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
+ const reason=q.module?csFeedback(q,format,intro,items):`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
  return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}${reason}
  ${q.p&&q.im.length?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
@@ -73,7 +73,7 @@ function quiz(){
  let selected=r.pick.filter(x=>x!=null&&x>=0).length;
  return `<section class="quiz">
  <div class="study-line">
- <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),'showGrid(true)','topic-link')}${exam()?'<b>Exam</b>':''}</div>
+ <div class="crumbs">${button(subject.name,"go('hub')",'subject-link')}<span>/</span>${button(esc(q.t),'showGrid(true)','topic-link')}${exam()?(s.deadline?'<b id="exam-clock" role="timer"></b>':'<b>Exam</b>'):''}</div>
  <div class="completion" title="${n} / ${total} ${exam()?'answered':'completed'}">${track(n,total)}${pct(n,total)}</div>
  </div>
  <nav class="sticky-index" aria-label="Questions">
@@ -81,7 +81,7 @@ function quiz(){
  <button class="grid-open" title="All questions" aria-label="All questions" onclick="showGrid()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${i%3*7}" y="${Math.floor(i/3)*7}" width="4" height="4"/>`).join('')}</svg></button>
  ${stepButtons(j,total)}</nav>
  <article class="reading">
- <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="Source #${q.n}">/ ${total}</small></div>
+ <div class="flex counter"><span class="number">${pad(j+1)}</span><small title="${q.module?q.level:'Source #'+q.n}">/ ${total}${q.module&&!exam()?' · '+q.level:''}</small></div>
  <div class="prompt">${esc(q.q)}</div>${q.pre.map(v=>`<pre>${esc(v)}</pre>`).join('')}${q.p?'':exhibits(q)}
  <button class="copy-question" aria-label="Copy question and options" title="Copy question and options" onclick="copyQuestion(this)">
  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -96,7 +96,7 @@ function quiz(){
  <div class="session-footer">
  ${button(s.done?'Results':exam()?'Finish Exam':'Finish Session','finish()','finish-link')}
  <details class="session-info"><summary>Session details</summary>
- <small>${esc(s.mode)} · ${esc(q.u)} · Source #${q.n} · ${n} / ${total} ${exam()?'answered':'completed'}</small>
+ <small>${esc(s.mode)} · ${esc(q.u)}${q.module?'':' · Source #'+q.n} · ${n} / ${total} ${exam()?'answered':'completed'}</small>
  ${exam()?'':summary(s.list,i=>state(i).status||'Unanswered')}
  <div class="tools">${button('Restart Session','restart()')}</div></details></div>
  </article></section>`

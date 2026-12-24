@@ -13,6 +13,10 @@ function start(mode='Study',list=ids,key='study',count=list.length,keep=false){
   list=(db.mixQ?shuffle(list):list.slice()).slice(0,count);
   progress.sessions[key]={mode,list,uid:Date.now(),answers:{},order:{},mix:db.mixA,current:list[0]};
  }
+ if(mode==='Exam'&&isCyber()){
+  progress.sessions[key].deadline=Date.now()+80*60000;
+  progress.sessions[key].mix=true;
+ }
  progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz');
 }
 function resume(key){progress.active=key;s=progress.sessions[key];go(s.done?'results':'quiz')}
@@ -35,6 +39,7 @@ function showNotice(title,message){
  if(!dlg.open)dlg.showModal();
 }
 function restart(){
+ if(isCyber()&&s.mode==='Exam')return launchCyberExam();
  const session=s,subjectId=subject.id,key=progress.active;
  confirmAction('Restart session?','Current selections will be cleared. Your study history stays saved.','Restart session',()=>{
   if(s!==session||subject.id!==subjectId||progress.active!==key)return;
@@ -60,6 +65,7 @@ function order(id){
  return s.order[id]
 }
 function pick(j,k){
+ if(exam()&&s.deadline&&Date.now()>=s.deadline)return examTick();
  let id=current(),q=bank[id],r=state(id);
  if(s.done||r.status||j===undefined)return;
  if(q.p){r.pick[k]=j;refreshMatchingSelection(q,r);return;}

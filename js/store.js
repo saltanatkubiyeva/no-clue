@@ -1,6 +1,7 @@
 const storageKey='no-clue.study';
 const defaults=()=>({version:2,dark:false,mixQ:false,mixA:false,subjects:{}});
 let writable=true;
+const subjectKey=id=>storageKey+'.subject.'+id;
 function loadState(){
  try{
   let raw=localStorage.getItem(storageKey);
@@ -9,13 +10,58 @@ function loadState(){
   // v1 stored one subject at the root. Keep IDs and all attempts.
   if(value.version===1)value={...defaults(),dark:!!value.dark,subjects:{networks:value.progress||{}}};
   if(value.version!==2||!value.subjects)throw Error('Unsupported version');
+  for(const item of subjects){
+   const saved=localStorage.getItem(subjectKey(item.id));
+   if(saved!==null)value.subjects[item.id]=JSON.parse(saved);
+  }
   return {...defaults(),...value};
  }catch{writable=false;document.querySelector('#warning').hidden=false;return defaults()}
 }
 const db=loadState();
+// Split legacy saves and replace imports without losing other subjects on failure.
+function persistAll(data){
+ const changes=subjects.map(({id})=>[subjectKey(id),JSON.stringify(data.subjects[id])]);
+ changes.push([storageKey,JSON.stringify({...data,subjects:{}})]);
+ const undo=[];
+ try{
+  for(const [key,value] of changes){
+   const old=localStorage.getItem(key);
+   if(value===undefined)localStorage.removeItem(key);
+   else localStorage.setItem(key,value);
+   undo.push([key,old]);
+  }
+ }catch(error){
+  for(const [key,old] of undo.reverse()){
+   if(old===null)localStorage.removeItem(key);
+   else localStorage.setItem(key,old);
+  }
+  throw error;
+ }
+}
+if(writable&&Object.keys(db.subjects).length){
+ try{
+  const raw=JSON.parse(localStorage.getItem(storageKey));
+  if(raw.version===1||Object.keys(raw.subjects).length)persistAll(db);
+ }catch{writable=false;document.querySelector('#warning').hidden=false}
+}
+// Other subjects can change in another tab. Never overwrite their newer snapshots.
+function refreshOtherSubjects(){
+ if(!writable||!subject)return;
+ const latest=loadState();
+ if(!writable)return;
+ for(const item of subjects){
+  if(item.id===subject.id)continue;
+  if(latest.subjects[item.id])db.subjects[item.id]=latest.subjects[item.id];
+  else delete db.subjects[item.id];
+ }
+}
 function save(){
  if(!writable)return;
- try{localStorage.setItem(storageKey,JSON.stringify(db));document.querySelector('#warning').hidden=true}
+ try{
+  localStorage.setItem(subjectKey(subject.id),JSON.stringify(progress));
+  localStorage.setItem(storageKey,JSON.stringify({...db,subjects:{}}));
+  document.querySelector('#warning').hidden=true;
+ }
  catch{document.querySelector('#warning').hidden=false}
 }
 let subject,bank,ids,records,progress,s;
@@ -48,6 +94,7 @@ function migrateTrustPairs(){
  }
 }
 function useSubject(id){
+ refreshOtherSubjects();
  subject=subjects.find(a=>a.id===id&&a.questions.length)||subjects[0];
  db.active=subject.id;
  bank=Object.fromEntries(subject.questions.map(q=>[q.id,q]));

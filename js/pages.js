@@ -7,17 +7,43 @@ const row=(label,action,extra='')=>button(`${label}<small>${extra}</small>`,acti
 const topics=()=>[...new Set(ids.map(i=>bank[i].t))];
 const group=t=>ids.filter(id=>bank[id].t===t);
 const track=(n,d)=>`<div class="track"><div style="width:${100*n/d}%"></div></div>`;
+function continueSubject(id){
+ useSubject(id);
+ if(s)resume(progress.active);else go('hub');
+}
+function sessionRows(){
+ const ordered=[subject,...subjects.filter(item=>item!==subject)];
+ return ordered.map(item=>{
+  const data=db.subjects[item.id],session=data?.sessions?.[data.active];
+  if(!session)return '';
+  const action=session.done?'View results':'Continue';
+  const info=session.done?'Results':pad(session.list.indexOf(session.current)+1)+' / '+session.list.length;
+  return row((session.done?'✓　':'→　')+action+' · '+esc(item.name),`continueSubject('${item.id}')`,info);
+ }).join('');
+}
+function switchList(id){
+ useSubject(id);go(page);
+}
+function subjectTabs(){
+ return '<div class="tools subject-tabs">'+subjects.filter(item=>item.questions.length).map(item=>{
+  const current=item===subject;
+  const count=page==='archive'?item.questions.filter(q=>{
+   const h=db.subjects[item.id]?.records?.[q.id];return h?.errors&&!h.archiveHidden;
+  }).length:item.questions.length;
+  return `<button class="btn ${current?'hot':''}" aria-pressed="${current}" onclick="switchList('${item.id}')">${esc(item.name)} <span>${count}</span></button>`;
+ }).join('')+'</div>';
+}
 function home(){
  return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><img alt="" src="assets/star.svg"></div>
  <div class="bar label">Subjects</div>
  <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><span class="tile-meta">${a.questions.length?'':'<span class="coming-soon">Coming soon</span>'}<small>0${j+1}.</small></span><div>${a.title} ${a.questions.length?'<i><span class="diagonal" aria-hidden="true"></span></i>':''}</div></button>`).join('')}</div>
- ${s?row(s.done?'✓　View results':'→　Continue '+s.mode,`resume(progress.active)`,pad(position()+1)+' / '+s.list.length):''}
+ ${sessionRows()}
  ${row('↺　Mistake Archive',"go('archive')") +row('▤　Question Library',"go('library')")}`
 }
 function summary(list=ids,status=last){
  let count=v=>list.filter(i=>status(i)===v).length;
  let c=count('Correct'),w=count('Incorrect'),u=count('Unanswered'),r=count('Revealed'),a=count('Assisted');
- let values={'Completed':(list.length-u)+' / '+list.length,Completion:pct(list.length-u,list.length),Correct:c,Incorrect:w,Revealed:r,Unanswered:u,Accuracy:pct(c,c+w),Mastery:pct(list.filter(i=>rec(i).mastered).length,list.length)};
+ let values={'Completed':(list.length-u)+' / '+list.length,Completion:pct(list.length-u,list.length),Correct:c,Incorrect:w,Revealed:r,Unanswered:u,Accuracy:pct(c,isCyber()&&s?.mode==='Exam'&&list===s.list?list.length:c+w),Mastery:pct(list.filter(i=>rec(i).mastered).length,list.length)};
  if(a)values.Assisted=a;
  return `<div class="stats">${Object.entries(values).map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`
 }
@@ -26,7 +52,7 @@ function reviews(){
  ${button('Not Mastered · '+missing().length,"retry('missing')",'btn',!missing().length)}
  ${button('Unanswered · '+unanswered().length,"retry('unanswered')",'btn',!unanswered().length)}
  ${button('Bookmarks · '+stars().length,"retry('stars')",'btn',!stars().length)}
- ${nav('By topic','topics')+nav('Exam Mode','setup')+nav('Home','home')}</div>`
+ ${nav(isCyber()?'By module':'By topic','topics')+nav('Exam Mode','setup')+nav('Home','home')}</div>`
 }
 function settings(){
  return `<div class="tools">${['Questions','Answers'].map((v,j)=>`<label><input type="checkbox" ${db[j?'mixA':'mixQ']?'checked':''} onchange="db.${j?'mixA':'mixQ'}=this.checked;save()"> Shuffle ${v}</label>`).join('')}</div><small>Applies to new sessions.</small>`
@@ -43,7 +69,9 @@ function hub(){
  <div class="subject-reset"><button class="reset-progress" onclick="resetAll(true)" title="Reset all progress for this subject">Reset progress <span aria-hidden="true">&#8635;</span></button></div>
  <div class="bar label">Study modes</div>
  ${button(`${continuing?'Continue studying':'Start studying'}<small>${continuing?positionText(study):ids.length+' questions'}</small>`,continuing?"resume('study')":"start()",'row hot primary-study')}
- ${row('Practice by Topic',"go('topics')")}
+ ${isCyber()?csTracks():''}
+ ${row(isCyber()?'Practice by Module':'Practice by Topic',"go('topics')")}
+ ${isCyber()?row('Quick Recall',"go('recall')", (progress.recall?.known?.length||0)+' / '+ids.filter(i=>bank[i].term).length):''}
  ${row('Exam Mode',"go('setup')")}
  <div class="bar label">Review</div>
  ${review.map(([label,key,list])=>button(`${label}<small>${list.length}</small>`,`retry('${key}')`,'row',!list.length)).join('')}
@@ -59,12 +87,13 @@ function hub(){
  </div></section>`
 }
 function topicPage(){
- return `<h2>Practice by Topic</h2>${topics().map((t,j)=>{
+ return `<h2>Practice by ${isCyber()?'Module':'Topic'}</h2>${topics().map((t,j)=>{
  let a=group(t),n=a.filter(i=>rec(i).last).length;
  return row(esc(t),`practiceTopic(${j})`,n+' / '+a.length+' completed · '+a.filter(i=>rec(i).mastered).length+' mastered')+track(n,a.length)
  }).join('')}${nav('All modes','hub')}`
 }
 function setup(){
+ if(isCyber())return csExamSetup();
  return `<h2>Exam Mode</h2><p>Answers are graded at the end.</p>
  <label>Questions <input id="size" required type="number" min="1" max="${ids.length}" value="${ids.length}"> / ${ids.length}</label>
  ${settings()}<div class="tools">${button('Start exam <span class="diagonal" aria-hidden="true"></span>','newExam()','btn hot')+nav('Back','hub')}</div>
@@ -93,7 +122,7 @@ function practiceTopic(j){
 }
 function filters(prefix){
  let isGrid=prefix==='g';
- return `<div class="tools"><input type="search" aria-label="Search" placeholder="${isGrid?'Position':'Search or #source number'}" id="${prefix}query" oninput="filterList('${prefix}')">
+ return `<div class="tools"><input type="search" aria-label="Search" placeholder="${isGrid?'Position':isCyber()?'Search or #number':'Search or #source number'}" id="${prefix}query" oninput="filterList('${prefix}')">
  <select aria-label="Topic" id="${prefix}topic" onchange="filterList('${prefix}')"><option value="-1">All topics</option>${topics().map((t,j)=>`<option value="${j}" ${!isGrid&&j===selectedTopic?'selected':''}>${esc(t)}</option>`).join('')}</select>
  <select aria-label="Status" id="${prefix}status" onchange="filterList('${prefix}')">${['All statuses',...(isGrid&&exam()?['Answered','Unanswered']:['Correct','Incorrect','Revealed','Unanswered','Assisted','Not Mastered'])].map(x=>`<option>${x}</option>`).join('')}</select>
  <label><input type="checkbox" id="${prefix}star" onchange="filterList('${prefix}')"> ★ Bookmarks</label>
@@ -109,7 +138,7 @@ function filterList(p){
   if(!str)return true;
   if(str.startsWith('#'))return q.n===Number(str.slice(1));
   if(/^\d+$/.test(str))return j+1===+str||!g&&q.n===+str;
-  return [q.q,q.t,q.u,...q.o,...q.pre,...q.p||[]].join(' ').toLowerCase().includes(str)
+  return [q.q,q.t,q.u,...q.o,...q.pre,...q.p||[],q.full||''].join(' ').toLowerCase().includes(str)
  });
  let html=a.length?'':'<small>No matches</small>';
  if(g){
@@ -124,7 +153,7 @@ function filterList(p){
   window.practiceSelection=()=>t&&a.length===group(t).length?practiceTopic(topics().indexOf(t)):start(t||'Selection',a,'selection');
   html+=a.map(id=>{
    let q=bank[id],h=rec(id);
-   return button(`<small>${pad(ids.indexOf(id)+1)} · Source #${q.n} · ${esc(q.t)} · ${last(id)} ${h.star?'★':''}${page==='archive'?` · ${h.errors} errors · ${h.mastered?'Mastered':'Not mastered'}`:''}</small>${esc(q.q)}`,`openQuestion('${id}')`,'item')+(page==='archive'?button('Retry <span class="diagonal" aria-hidden="true"></span>',`start('Retry',['${id}'],'retry')`,'link'):'')
+   return button(`<small>${pad(ids.indexOf(id)+1)} · ${isCyber()?q.level:'Source #'+q.n} · ${esc(q.t)} · ${last(id)} ${h.star?'★':''}${page==='archive'?` · ${h.errors} errors · ${h.mastered?'Mastered':'Not mastered'}`:''}</small>${esc(q.q)}`,`openQuestion('${id}')`,'item')+(page==='archive'?button('Retry <span class="diagonal" aria-hidden="true"></span>',`start('Retry',['${id}'],'retry')`,'link'):'')
   }).join('')
  }
  $(p+'items').innerHTML=html
@@ -136,21 +165,21 @@ function clearMastered(){
  });
  if(!mastered.length)return;
  const count=mastered.length;
- confirmAction('Clear mastered?',`Hide ${count} mastered ${count===1?'question':'questions'} from the entire archive? Your progress, bookmarks and history stay saved. New mistakes will appear here again.`,'Clear mastered',()=>{
+ confirmAction('Clear mastered?',`Hide ${count} mastered ${count===1?'question':'questions'} from the ${subject.name} archive? Your progress, bookmarks and history stay saved. New mistakes will appear here again.`,'Clear mastered',()=>{
   for(const id of mastered)rec(id).archiveHidden=true;
   render(true);
  });
 }
 function library(){
- return `<h2>${page==='archive'?'Mistake Archive':'Question Library'}</h2>${page==='archive'?button('Retry mistakes',"retry('errors')",'btn',!mistakes().length):nav('Practice by Topic','topics')} ${nav('All modes','hub')}${filters('l')}`
+ return `<h2>${page==='archive'?'Mistake Archive':'Question Library'}</h2>${subjectTabs()}${page==='archive'?button('Retry mistakes',"retry('errors')",'btn',!mistakes().length):nav(isCyber()?'Practice by Module':'Practice by Topic','topics')} ${nav('All modes','hub')}${filters('l')}`
 }
 function results(){
  const status=i=>state(i).status||'Unanswered',score=a=>a.filter(i=>status(i)==='Correct').length;
  let n=score(s.list),ts=topics().map(t=>[t,s.list.filter(i=>bank[i].t===t)]).filter(x=>x[1].length).sort((a,b)=>score(a[1])/a[1].length-score(b[1])/b[1].length);
- return `<section class="result"><div class="big pink">${pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${s.mode} · ${s.list.length-n} to review</section>
+ return `<section class="result"><div class="big pink">${isCyber()&&s.mode==='Exam'?n+' / '+s.list.length:pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${esc(s.mode)} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
- <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+button('Restart all','start()')}</div>${reviews()}
- <h3>Weakest topics first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
+ <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):button('Restart all','start()'))}</div>${reviews()}
+ <h3>Weakest ${isCyber()?'modules':'topics'} first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
  <h3>Answers</h3>${s.list.map((id,j)=>button(`<small>${j+1} · ${status(id)}</small>${esc(bank[id].q)}`,`jump('${id}')`,'item')).join('')}`
 }
 

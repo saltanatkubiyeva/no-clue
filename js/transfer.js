@@ -2,6 +2,7 @@ const progressTransfer=(()=>{
  const file=$('progress-file'),dialog=$('import-dialog');
  let pending;
  function download(){
+  refreshOtherSubjects();
   const blob=new Blob([JSON.stringify({format:'no-clue-progress',version:1,created:new Date().toISOString(),data:db})],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='no-clue-progress.json';
@@ -26,7 +27,12 @@ const progressTransfer=(()=>{
    const subject=subjects.find(x=>x.id===id);
    requireValid(subject&&object(p.records)&&object(p.sessions)&&Array.isArray(p.results)&&typeof p.active==='string'&&!Object.hasOwn(Object.prototype,p.active));
    const questions=new Map(subject.questions.map(q=>[q.id,q]));
-   const modes=['Study','Exam','Mistake Review','Not Mastered','Unanswered','Bookmarks','Retry','Selection',...subject.questions.map(q=>q.t)];
+   if(p.recall){
+    const r=p.recall;
+    requireValid(Number.isInteger(r.group)&&r.group>=0&&r.group<9&&Number.isInteger(r.module)&&r.module>=0&&r.module<=27);
+    for(const list of [r.queue,r.known,r.again])requireValid(Array.isArray(list)&&list.every(id=>questions.get(id)?.term));
+   }
+   const modes=['Study','Exam','Mistake Review','Not Mastered','Unanswered','Bookmarks','Retry','Selection','Core','Details','Tricky',...subject.questions.map(q=>q.t)];
    requireValid(!p.recentLines||Array.isArray(p.recentLines));
    for(const h of Object.values(p.records)){
     requireValid(Array.isArray(h.history)&&Number.isInteger(h.errors)&&(!h.last||statuses.includes(h.last)));
@@ -36,6 +42,7 @@ const progressTransfer=(()=>{
    for(const session of Object.values(p.sessions)){
     requireValid(modes.includes(session.mode)&&Number.isFinite(session.uid)&&object(session.answers)&&object(session.order));
     requireValid(Array.isArray(session.list)&&session.list.includes(session.current)&&session.list.every(k=>questions.has(k)));
+    if(session.deadline!=null)requireValid(Number.isFinite(session.deadline));
     if(session.run)requireValid(Array.isArray(session.run.seen));
     for(const [k,r] of Object.entries(session.answers)){
      requireValid(questions.has(k)&&picks(r.pick)&&(!r.status||statuses.includes(r.status))&&(!r.line||typeof r.line==='string'));
@@ -65,7 +72,7 @@ const progressTransfer=(()=>{
  function apply(){
   if(!pending)return;
   const p=pending.subjects[pending.active],session=p.sessions[p.active];
-  try{localStorage.setItem(storageKey,JSON.stringify(pending))}
+  try{persistAll(pending)}
   catch{showNotice('Could not save progress','Check available browser storage.');return}
   history.replaceState(session?{page:session.done?'results':'quiz',subject:pending.active,key:p.active,uid:session.uid,question:session.current}:{page:'hub',subject:pending.active},'');
   location.reload();

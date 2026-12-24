@@ -15,6 +15,23 @@ export function validate(html) {
     unique(subject.id);
     assert(existsSync(subject.art),subject.art);
     const nums = new Set();
+    if(subject.id==='cyber'&&subject.questions.length){
+      const prompts=new Set(),cards=new Set(),modules=new Map();
+      for(const q of subject.questions){
+        const prompt=q.q.toLowerCase().replace(/[^a-z0-9]/g,'');
+        assert(!prompts.has(prompt),q.id+' duplicate question');
+        prompts.add(prompt);
+        assert(q.o.length===4&&new Set(q.o).size===4&&q.a.length===1,q.id+' ABCD');
+        assert(['Core','Details','Tricky'].includes(q.level),q.id+' level');
+        if(q.term){
+          assert(!cards.has(q.term)&&q.term===q.o[q.a[0]]&&q.meaning&&q.category,q.id+' recall');
+          cards.add(q.term);
+        }
+        if(!modules.has(q.module))modules.set(q.module,new Set());
+        if(!q.courseOnly)modules.get(q.module).add(q.family);
+      }
+      for(let m=1;m<=27;m++)assert(modules.get(m)?.size>=2,'Missing module '+m);
+    }
     for (const q of subject.questions) {
       unique(q.id);
       assert(Number.isInteger(q.n) && !nums.has(q.n),q.id+' source number');
