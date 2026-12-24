@@ -56,7 +56,7 @@ function feedback(q,r){
  const [intro,...items]=q.ru.split('\n- ');
  const format=text=>esc(text).replace(/\*\*([^*]+)\*\*|\b([A-Z][A-Z0-9-]{1,})\b/g,(_,name,abbr)=>`<strong>${name||abbr}</strong>`);
  const reason=q.module?csFeedback(q,format,intro,items):`<p lang="ru">${format(intro)}</p>`+(items.length?`<ul lang="ru" class="comparisons">${items.map(text=>`<li>${format(text)}</li>`).join('')}</ul>`:'');
- return `<section class="note" aria-live="polite">${label?`<b>${esc(label)}</b>`:''}${reason}
+ return `<section class="note" aria-live="polite">${label?`<div class="quip"><canvas data-face="${r.face||mascot.mood(r)}"></canvas><b>${esc(label)}</b></div>`:''}${reason}
  ${q.p&&q.im.length?`<details><summary>Source solution</summary>${exhibits(q)}</details>`:''}</section>`
 }
 function stepButtons(j,total){

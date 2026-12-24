@@ -84,7 +84,9 @@ function grade(id,reveal=false){
  if(liveStudy()&&reveal)r.hinted=true;
  const assisted=liveStudy()?r.hinted:rec(id).revealedIn===s.uid;
  r.status=reveal?'Revealed':ok?(assisted?'Assisted':'Correct'):'Incorrect';
+ const before=s.run?.hits||0;
  r.line=reactions.assign(s,progress,id,r);
+ if(!exam())r.face=r.status==='Incorrect'&&before>=10?'drop':mascot.mood(r);
  record(id,r)
 }
 function check(reveal=false){

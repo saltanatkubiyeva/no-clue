@@ -18,7 +18,7 @@ function render(stay=false,fields=stay?readFields():{},persist=true){
  ${button('Export progress','progressTransfer.download()')}
  <button class="btn" onclick="document.getElementById('progress-file').click()">Import progress</button></div>
  <div class="tools">${button('Reset All Progress','resetAll()')}</div>`;
- app.innerHTML=pages[page]();
+ app.innerHTML=pages[page]();mascot.mount();
  applyFields(fields);
  if(page==='quiz'&&exam()&&s.deadline){examTick();if(page!=='quiz')return}
  if(page==='library'||page==='archive')filterList('l');
@@ -64,7 +64,7 @@ window.addEventListener('storage',event=>{
  }
  refreshOtherSubjects();
  // Refresh the visible selectors without saving this tab's state back.
- if(page==='home')app.innerHTML=home();
+ if(page==='home'){app.innerHTML=home();mascot.mount()}
  if(page==='archive'||page==='library')app.querySelector('.subject-tabs').outerHTML=subjectTabs();
 });
 

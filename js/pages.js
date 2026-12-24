@@ -34,9 +34,9 @@ function subjectTabs(){
  }).join('')+'</div>';
 }
 function home(){
- return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><img alt="" src="assets/star.svg"></div>
+ return `<div class="hero"><h1>academic<br>comeback<br><span>pending<i class="ellipsis">...</i></span></h1><button class="mascot-home" aria-label="Make the character jump" onclick="mascot.replay()"><span class="halo" aria-hidden="true"><svg viewBox="0 0 480 230" preserveAspectRatio="none"><rect class="spark" x="98" y="109" width="7" height="7" fill="var(--blue)" style="animation-delay:-0.0s;filter:drop-shadow(0 0 4px var(--blue))"/><rect class="spark" x="151" y="43" width="5" height="5" fill="var(--pink)" style="animation-delay:-0.7s;filter:drop-shadow(0 0 4px var(--pink))"/><rect class="spark" x="355" y="83" width="6" height="6" fill="var(--blue)" style="animation-delay:-1.4s;filter:drop-shadow(0 0 4px var(--blue))"/><rect class="spark" x="327" y="175" width="4" height="4" fill="var(--pink)" style="animation-delay:-2.0999999999999996s;filter:drop-shadow(0 0 4px var(--pink))"/><rect class="spark" x="119" y="166" width="4" height="4" fill="var(--blue)" style="animation-delay:-2.8s;filter:drop-shadow(0 0 4px var(--blue))"/><rect class="spark" x="277" y="30" width="4" height="4" fill="var(--pink)" style="animation-delay:-3.5s;filter:drop-shadow(0 0 4px var(--pink))"/></svg></span><canvas data-face="home"></canvas></button></div>
  <div class="bar label">Subjects</div>
- <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="useSubject('${a.id}');go('hub')"`:'disabled title="Not available yet"'}><span class="tile-meta">${a.questions.length?'':'<span class="coming-soon">Coming soon</span>'}<small>0${j+1}.</small></span><div>${a.title} ${a.questions.length?'<i><span class="diagonal" aria-hidden="true"></span></i>':''}</div></button>`).join('')}</div>
+ <div class="tiles">${subjects.map((a,j)=>`<button class="tile" ${a.questions.length?`onclick="enterTile(this,'${a.id}')"`:'disabled title="Not available yet"'}><span class="tile-meta">${a.questions.length?'':'<span class="coming-soon">Coming soon</span>'}<small>0${j+1}.</small></span><span class="count">${a.questions.length} questions</span><div>${a.title} ${a.questions.length?'<i><span class="diagonal" aria-hidden="true"></span></i>':''}</div></button>`).join('')}</div>
  ${sessionRows()}
  ${row('↺　Mistake Archive',"go('archive')") +row('▤　Question Library',"go('library')")}`
 }
@@ -176,7 +176,7 @@ function library(){
 function results(){
  const status=i=>state(i).status||'Unanswered',score=a=>a.filter(i=>status(i)==='Correct').length;
  let n=score(s.list),ts=topics().map(t=>[t,s.list.filter(i=>bank[i].t===t)]).filter(x=>x[1].length).sort((a,b)=>score(a[1])/a[1].length-score(b[1])/b[1].length);
- return `<section class="result"><div class="big pink">${isCyber()&&s.mode==='Exam'?n+' / '+s.list.length:pct(n,s.list.length)}</div><h2>${reactions.result(n,s.list.length)}</h2>${esc(s.mode)} · ${s.list.length-n} to review</section>
+ return `<section class="result"><div class="big pink">${isCyber()&&s.mode==='Exam'?n+' / '+s.list.length:pct(n,s.list.length)}${s.mode==='Exam'? `<canvas data-face="score" data-reaction="${n===s.list.length?'perfect':n/s.list.length>=.8?'impressed':n/s.list.length>=.5?'unsure':'tired'}" aria-hidden="true" ></canvas>` : ''}</div><h2>${reactions.result(n,s.list.length)}</h2>${esc(s.mode)} · ${s.list.length-n} to review</section>
  ${summary(s.list,status)}
  <div class="tools">${button('Review answers','jump(s.list[0])','btn hot')+(isCyber()&&s.mode==='Exam'?button('New exam','launchCyberExam()'):sharedStudy()?button('Restart session','restart()'):isCyber()?button('Study','openQuestion(s.list[0])'):button('Restart all','start()'))}</div>${reviews()}
  <h3>Weakest ${isCyber()?'modules':'topics'} first</h3>${ts.map(([name,a])=>row(esc(name),`practiceTopic(${topics().indexOf(name)})`,score(a)+' / '+a.length+' · '+pct(score(a),a.length))).join('')}
